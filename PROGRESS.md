@@ -1,0 +1,61 @@
+# experience-designer 开发进度
+
+最后更新：2026-11-30（Kiro IDE · Claude Opus 5.5）
+
+执行依据：[第一阶段开发方案 v2.3](docs/plans/2026-11-28-phase1-development-plan.md)。本文件只记状态与指向，格式见方案附录 C。
+
+## 当前
+
+- 当前任务：任务 5 · 盘古3.0 与信小递（环境实测完成，需求待用户确认）
+- 状态：等待用户确认两条需求的验收条件
+- 下一步：确认后进入任务 6（先盘古3.0 的确认单，再信小递的确认单），各自在确认单处停下
+
+## 待用户提供 / 确认
+
+| 项 | 用途 | 请求日期 | 状态 |
+|---|---|---|---|
+| 是否补充其他集团规范来源（视觉规范“主题化”“响应式设计”、交互设计指南各篇、VI 手册） | 任务 3 缺口 | 2026-11-28 | 可延后 |
+| D-09 新产品场景来源 | 任务 7 | 2026-11-28 | 待确认 |
+| D-10 未达 Target 时的处理 | 任务 8 | 2026-11-28 | 待确认 |
+| AskHR 需求候选「从招聘漏斗发起瓶颈分析」 | 任务 5.1 | 2026-11-30 | [场景与验收条件](tests/cases/askhr-iteration.md)已备，待采纳 |
+| 远端仓库地址（私有） | 推送前 | 2026-11-28 | 可延后 |
+
+## 已完成步骤
+
+| 步骤 | 产出位置 | 自检结果 | 日期 |
+|---|---|---|---|
+| 5.x 盘古3.0 与信小递：需求入案例文件；盘古3.0 脚手架副本 install/gate/dev 通过；信小递校验脚本正负例；接入卡与 releases/README 更新 | `tests/cases/pangea-iteration.md`、`xinxiaodi-iteration.md`、`tests/runs/20261201-pangea-env/`、`20261201-xinxiaodi-env/` | gate 0；dev 200；verify 正例 0、负例 1 | 2026-12-01 |
+| 6.6b F-003 修复：`ProgressiveFlow` 加 `panorama-` 判定，发送后播放运行中状态；重跑 gate、4 组合流程、回归全部通过 | `conversation-section.tsx`；`tests/runs/20261130-askhr-01/v2-*.log` | gate 0；无新增 warning | 2026-12-01 |
+| 6.3–6.6 AskHR：实现（3 个文件 +31 −5，未提交）、gate 通过、4 组合流程 17/17、键盘与 700px、回归对比、走查 1 条应改 + 1 条建议 | `tests/runs/20261130-askhr-01/`、`~/Code/HR-Portal`（工作区） | gate 退出码 0；无新增 warning | 2026-12-01 |
+| 6.1–6.2 AskHR：隔离子智能体按入口 Skill 出确认单（81 行）与任务记录；复核其关键发现属实；记录 7 条对通用层的修改建议（暂不改） | `tests/runs/20261130-askhr-01/` | AskHR 仓库无改动；EV-11 阶段一通过 | 2026-11-30 |
+| 5.x AskHR 截图补测：定位为 dev server 被挂起，重启后原脚本 8/8 成功；撤回对 shoot.mjs 的修改 | `tests/runs/20261130-askhr-env/shots/` | AskHR 仓库 git status 0 | 2026-11-30 |
+| 5.1–5.4 AskHR：需求采纳为 EV-01、基线与数据口径核对、gate 与 dev 实测、本机产品位置登记、接入卡与环境说明更新 | `tests/cases/askhr-iteration.md`、`tests/runs/20261130-askhr-env/`、`~/.experience-designer/products.md`、`releases/README.md`、`references/products/askhr.md` | gate 退出码 0；dev 200；截图失败 2 次 | 2026-11-30 |
+| 4.1–4.5 七个方法正文（42–68 行，出处：实施指南、CloudAI-UI、VibeDesign Playbook v2、UEDJudge 检查项）；5 个书面演练；按演练修 5 处（走查输出、规则差异、产品字段去重、任务记录简要记录、响应式依据） | `methods/`、`assets/templates/`、三张接入卡、`tests/cases/routing-dryrun.md` | check-package 通过（0 错误、0 警告）；局部修改记录样例 29 行；通用文件产品名只出现在标明的合成示例中 | 2026-11-30 |
+| D-21 借鉴 CloudAI-UI 6 项：确认单 9 节、问题记录三档、走查先机检、对用户的说法、新产品缺规范上报、P-I2 口径、接入规范写法建议 | `assets/templates/`、`methods/`、`SKILL.md`（99 行）、`task-routing.md`、`docs/product-skill-contract.md`、`scripts/check-package.mjs` | check-package 通过（0 错误、0 警告） | 2026-11-30 |
+| 3.6 规则批准与冲突裁决：73 条状态更新，质量基线强制 26 条；盘古3.0、信小递标明不适用智能体规则 | `references/rule-index.md`、`quality-baseline.md`、两张接入卡 | check-package 通过（0 错误、0 警告） | 2026-11-29 |
+| 3.x 补充智能体指南（23 条 A-*）与自查清单快照，Vercel 注明为上游 | `references/rule-index.md` 第 2、5、7 节、`references/checklists/agent-self-check.md`、`methods/interaction.md`、`design-review.md`、`acceptance.md` | check-package 通过（0 错误、1 警告：待批准规则） | 2026-11-29 |
+| 3.1–3.5 规则索引（58 条，均待批准）、公共资产索引、质量基线草稿、冲突与推荐裁决 | `references/rule-index.md`、`public-assets.md`、`quality-baseline.md` | check-package 通过（0 错误，1 条警告：58/58 待批准）；颜色 token 表已核对，发现冲突 ⑦ | 2026-11-28 |
+| 2.1–2.6 三个产品读取资产、写接入卡与映射表、产品目录、产品矩阵、`docs/product-skill-contract.md` 草案、check-package 检查 | `references/products/askhr.md`、`pangea-vue.md`、`references/product-catalog.md`、`tests/cases/product-matrix.md` | check-package 通过（0 错误、7 警告：4 条待负责人确认节 + 3 个规则文件占位）；信小递 commit 72d230c 克隆成功；产品词检查见矩阵 | 2026-11-28 |
+| 1.1–1.7 入口、七个方法、路由、三个模板、check-package.mjs、书面推演 | `skills/experience-designer/`、`scripts/`、`tests/cases/skeleton-walkthrough.md` | check-package 通过（0 错误、5 警告）；临时副本负例均按预期失败；推演发现 G1–G3 已修；产品词检查无命中 | 2026-11-28 |
+| 1.8 骨架精简：任务记录必填/按需分层，确认单精简规则 | `assets/templates/`、`SKILL.md`、`check-package.mjs` | check-package 通过（0 错误） | 2026-11-28 |
+| 0.2b D-15、D-16 写入方案与台账 | 方案 v2.3、PROJECT_CONTEXT | 已核对 | 2026-11-28 |
+| 0.2 D-02/03/04 写入方案与台账 | 方案第 3 节、PROJECT_CONTEXT | 已核对 | 2026-11-28 |
+| 0.3（提前执行） 建仓、治理文件、迁移方案与调研 | 仓库根目录、`docs/` | 方案内相对链接已更新；`git init` 完成、未提交 | 2026-11-28 |
+
+## 阻塞
+
+| 事项 | 影响任务 | 恢复条件 |
+|---|---|---|
+| — | — | — |
+
+## 对方案的修订建议（待用户批准）
+
+| 建议 | 理由 | 状态 |
+|---|---|---|
+| D-16 通用层接管流程，产品 Skill 经映射读取，并产出接入规范 | 用户选择 B + 规范 | 已批准并写入方案 v2.3（2026-11-28） |
+
+## 2026-12-01 任务 6：盘古3.0 与信小递
+- 两份确认单已由用户确认（Q 全按推荐），已实现并自检：`tests/projects/meeting-room-booking/`、`tests/projects/xinxiaodi-sign/`；记录在 `tests/runs/20261201-pangea-01/`、`20261201-xinxiaodi-01/`（含 summary.md）。
+- 待办：用户签收两个产品；订正盘古确认单 A8 断点措辞与信小递 A1 卡片措辞；之后汇总评估通用层建议 S1–S12 + S-P*/S-X*。
+- 2026-12-01 盘古3.0、信小递均由用户签收；验收措辞已订正。任务 6 三个产品全部完成。下一步：汇总评估通用层建议 S1–S12 + S-P*/S-X*，再进任务 7。
+- 2026-12-01 通用层修订 0.1.1 完成（G1–G11），check-package 0/0。G15（信小递产品缺口）已写入接入卡，是否转达产品由用户决定。下一步：任务 7。

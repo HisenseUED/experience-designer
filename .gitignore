@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+dist/
+*.log
+!docs/research/**/evidence/*.log
+releases/*.zip
+# 测试用例、测试工程与结果只保存在本地（D-15）
+/tests/
+.env
+.env.*
