@@ -10,7 +10,7 @@
 | 形态 | 通用 B 端/中后台 Web 前端：Vue 3 + Vite + TypeScript + Arco Design Vue + Pangea 主题包；纯前端，不涉及后端；不是某个具体业务产品 |
 | 端/角色范围 | PC 端。使用者两类：PM（mock 数据的高保真 demo）与开发工程师（对接既有接口） |
 | 来源仓库 | https://github.com/ysredcity/pangea-design-skill ；Skill 路径 `skills/pangea-design-vue` |
-| 固定 commit | `112189a39cae66f419f4925c9899f38e5ff7610f`（2026-12-02），分支 main，已推送，与远端一致；在 `c20be4a`（2026-10-11，与远端一致）之上只改了共享组件 `FilterBar`（见 CHANGELOG [Unreleased] Changed）；CHANGELOG 最新发布 1.4.4（2026-10-10）；SKILL.md 无 metadata.version。读取时有 1 个未提交改动：`PROJECT_CONTEXT.md`（仓库台账，与 Skill 内容无关） |
+| 固定 commit | `004978f13c69c10ccc437ec505a51dc30df17627`（2026-12-03），分支 main，已推送，与远端一致；在 `c20be4a`（2026-10-11）之上有 3 次提交：共享组件 `FilterBar` 修正；台账；G7 键盘检查、新增共享组件 `ActionLink`、示例页行内动作改为可键盘操作、脚手架全局焦点环（见其 CHANGELOG [Unreleased]）；CHANGELOG 最新发布 1.4.4（2026-10-10）；SKILL.md 无 metadata.version。读取时工作区干净 |
 | 本机位置 | `~/Code/pangea-design-skill`（D-18，直接读取现有工作副本）；登记到 `~/.experience-designer/products.md` 由任务 5.3 完成 |
 | 依赖的其他 Skill | 无硬依赖。**非智能体产品：不参照 `pangea-design-ai` 与《智能体产品交互设计指南》的约束**（用户 2026-11-29 明确；规则索引 A-* 不适用）。同仓库的 `pangea-design-universal`（技术栈无关版）与本 Skill 共用 `references/design-core.md`；通用 rule-index 只引用 universal 的规则正文，Vue 组件、模板、门禁留在本接入卡 |
 | 交付位置 | 由 `templates/project-starter` 复制到目标目录的完整 Vue 工程。本阶段验证对象为“会议室预约系统”，位置 `tests/projects/meeting-room-booking/`（D-15）；该系统属 Skill 自带测试场景 S3，见方案 F13 |
