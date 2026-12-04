@@ -76,3 +76,4 @@
 - 2026-12-02 7.1 续做完成：`20261201-newproduct-71`（设备巡检工单系统）按用户确认走完构建、走查（必改 4、应改 2、建议 4）、修复与验收，F-003 登记为接入卡例外。盘古3.0 接入卡固定 commit 更新为 `112189a`（产品仓库 FilterBar 修正，用户为维护人，已推送）；走查问题已回流到 pangea-design-skill 规范（G7 键盘检查、表格操作列、焦点环，**未提交**）。本仓库已提交推送 `f95f2d7`。新增通用层建议 H10–H13（见 `tests/runs/task7-summary.md`），H1–H13 后于 2026-12-03 采纳。
 - 2026-12-03 7.4 完成：核对新会话首次回复，检查表 4 项中 3 通过、1 部分通过（未核对能力包版本），新增建议 H14。任务 7 全部演练完成。
 - 2026-12-03 用户确认 H1–H14 全部采纳（H7 改为“微信小程序原型不视同 Web，须规避小程序实现不了的交互”）。已改 SKILL.md、requirements / product-assets / prototype-build / design-review、确认单与任务记录模板、rule-index（新增冲突裁决 ⑪）、quality-baseline；CHANGELOG [Unreleased] 已记。check-package 0/0；已提交推送 `138d7dd`。
+- 2026-12-03 任务 8 准备：README 补全安装与使用；新增 `docs/clean-env-verification.md`（新电脑上的验证步骤，用 WorkBuddy）；三张接入卡的本机位置改为示例，信小递检查命令改用 products.md 路径。check-package 0/0。**未提交**，新电脑需先推送才能克隆。

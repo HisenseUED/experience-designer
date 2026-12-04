@@ -11,10 +11,10 @@
 | 端/角色范围 | 司机端（司机本人执行）与管理端（业务方对司机、单据管理）。**本阶段验证范围：司机端**（用户 2026-11-28 指定） |
 | 来源仓库 | https://github.com/xueting2026/xinxiaodi_design_skill ；Skill 路径 `skills/xinxiaodi-design`（D-06 确认的权威来源） |
 | 固定 commit | `72d230c12a00509bc57c2aa6bd6675dcf35e3980`（2026-10-10，“补入管理端通用单据列表模板 admin-order-list”），浅克隆；SKILL.md 无 metadata.version，CHANGELOG 无发布版本号；读取时工作区无未提交改动 |
-| 本机位置 | `~/Code/xinxiaodi_design_skill`（D-18）；登记到 `~/.experience-designer/products.md` 由任务 5.3 完成。本机旧仓库 `~/Code/hx_design_system` 不使用（D-06） |
+| 本机位置 | 维护者本机为 `~/Code/xinxiaodi_design_skill`（D-18）；其他机器按 README 克隆并登记；登记到 `~/.experience-designer/products.md` 由任务 5.3 完成。本机旧仓库 `~/Code/hx_design_system` 不使用（D-06） |
 | 依赖的其他 Skill | 无。非智能体产品，不参照 `pangea-design-ai` 与《智能体产品交互设计指南》（规则索引 A-* 不适用） |
 | 交付位置 | 用户指定的工作目录下的原型 HTML 文件，**不写入 skill 目录**；本阶段验证的输出目录待用户指定（任务 5）。原型回指资料目录的 `references/ui.css` 与 `references/assets/` |
-| 检查命令（2026-12-01 实测：校验脚本正负例） | `node ~/Code/xinxiaodi_design_skill/skills/xinxiaodi-design/scripts/verify-prototype.mjs <原型HTML绝对路径>`（零依赖 Node，默认 `--ds references`；有 ERROR 退出码 1）。SKILL.md 中的命令路径 `.kiro/skills/xinxiaodi-design/...` 假定 Skill 已安装，按 D-16 改用资料目录路径；页面查看用浏览器在 375px 下打开 HTML，无服务可启动 |
+| 检查命令（2026-12-01 实测：校验脚本正负例） | `node <本机路径>/skills/xinxiaodi-design/scripts/verify-prototype.mjs <原型HTML绝对路径>`（`<本机路径>` 取 `~/.experience-designer/products.md` 中 xinxiaodi 一行）（零依赖 Node，默认 `--ds references`；有 ERROR 退出码 1）。SKILL.md 中的命令路径 `.kiro/skills/xinxiaodi-design/...` 假定 Skill 已安装，按 D-16 改用资料目录路径；页面查看用浏览器在 375px 下打开 HTML，无服务可启动 |
 | 产品约束摘要 | 值只取 tokens.json；颜色用语义 token；间距 4 的倍数；圆角只用既定档位；所有原型引用 ui.css 并用其 class；不自造组件和图标；不另存核心副本；默认 demo 模式；HTML 不留过程注释；产物不写进 skill 目录。全文见映射表 |
 | 维护人 | 联络线索（飞书清单登记，未联系；映射由用户确认，见 D-19） |
 | 映射确认 | 已确认（用户，团队负责人，2026-11-28） |

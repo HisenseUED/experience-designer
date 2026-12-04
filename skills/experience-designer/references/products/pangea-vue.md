@@ -11,7 +11,7 @@
 | 端/角色范围 | PC 端。使用者两类：PM（mock 数据的高保真 demo）与开发工程师（对接既有接口） |
 | 来源仓库 | https://github.com/ysredcity/pangea-design-skill ；Skill 路径 `skills/pangea-design-vue` |
 | 固定 commit | `004978f13c69c10ccc437ec505a51dc30df17627`（2026-12-03），分支 main，已推送，与远端一致；在 `c20be4a`（2026-10-11）之上有 3 次提交：共享组件 `FilterBar` 修正；台账；G7 键盘检查、新增共享组件 `ActionLink`、示例页行内动作改为可键盘操作、脚手架全局焦点环（见其 CHANGELOG [Unreleased]）；CHANGELOG 最新发布 1.4.4（2026-10-10）；SKILL.md 无 metadata.version。读取时工作区干净 |
-| 本机位置 | `~/Code/pangea-design-skill`（D-18，直接读取现有工作副本）；登记到 `~/.experience-designer/products.md` 由任务 5.3 完成 |
+| 本机位置 | 维护者本机为 `~/Code/pangea-design-skill`（D-18，直接读取现有工作副本）；其他机器按 README 克隆并登记；登记到 `~/.experience-designer/products.md` 由任务 5.3 完成 |
 | 依赖的其他 Skill | 无硬依赖。**非智能体产品：不参照 `pangea-design-ai` 与《智能体产品交互设计指南》的约束**（用户 2026-11-29 明确；规则索引 A-* 不适用）。同仓库的 `pangea-design-universal`（技术栈无关版）与本 Skill 共用 `references/design-core.md`；通用 rule-index 只引用 universal 的规则正文，Vue 组件、模板、门禁留在本接入卡 |
 | 交付位置 | 由 `templates/project-starter` 复制到目标目录的完整 Vue 工程。本阶段验证对象为“会议室预约系统”，位置 `tests/projects/meeting-room-booking/`（D-15）；该系统属 Skill 自带测试场景 S3，见方案 F13 |
 | 检查命令（2026-12-01 在脚手架原样副本实测通过：install、gate、dev） | `npm install`；`npm run gate`（check-tokens + vue-tsc --noEmit + vite build）；`npm run dev`；`npm run build:embed`（单文件 HTML，aily/妙搭 等嵌入式环境）；`npm run build:history` |

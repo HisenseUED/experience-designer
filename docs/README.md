@@ -12,6 +12,7 @@
 - [方案 v1（存档）](plans/archive/2026-11-28-phase1-development-plan.v1.md)
 - [开发准备与资产核对（2026-11-28）](research/2026-11-28-readiness/开发准备与资产核对.md)
 - [产品 Skill 接入规范](product-skill-contract.md)
+- [干净环境验证步骤（任务 8）](clean-env-verification.md)
 - [测试约定](testing.md)（`tests/` 目录不入 Git）
 - [产品目录快照（2026-11-28）](research/2026-11-28-readiness/产品目录.md)；原始证据在同目录 `evidence/`
 
