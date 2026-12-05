@@ -11,7 +11,7 @@
 | specialist_id | `ued-judge` |
 | 用途 | 体验评测：对已完成的 Web 页面做隔离盲评（6 维度 0–4 分、P0–P3 差距），改版前后成对比较，收尾核验 |
 | 来源仓库 | https://github.com/HisenseUED/UEDJudge ；Skill 路径 `skills/ued-judge`（文字报告）、`skills/ued-judge-pro`（本地交互报告，同一套评审规则） |
-| 固定版本 | ued-judge 1.5.0、ued-judge-pro 1.1.0；commit `293e064`（标签 `1.5.0` 指向 `b4196b7`，其后只改了 README 安装地址）；冻结评论员 prompt v3.1、核验员 v1 |
+| 固定版本 | ued-judge 1.5.1、ued-judge-pro 1.1.1；标签 `1.5.1`，commit `5ae5d90`（截图脚本支持页面内部滚动，由本入口的评测演练发现）；冻结评论员 prompt v3.1、核验员 v1 |
 | 本机位置 | 克隆为资料目录，登记到 `~/.experience-designer/products.md` 的“专业 Skill”段；不安装到工具的 Skill 目录，避免“评测”类请求绕过入口直接触发 |
 | 前置条件 | 工具支持在**全新上下文**中调用子智能体（评论员不能继承当前会话）；截图需要 Playwright（其 `scripts/capture.mjs`，`PLAYWRIGHT_PATH` 指定包路径） |
 | 维护人 | 用户（2026-12-05） |
@@ -47,5 +47,5 @@
 ## 已知限制与第二阶段
 
 - 规则重复：UEDJudge 硬性检查与本入口质量基线尚未合并为单一来源，第二阶段按《实施指南》第五节的专业 Skill 契约统一。
-- 截图依赖 Playwright 与浏览器；干净环境需另装。
+- 截图依赖 Playwright 与浏览器；干净环境需另装。页面同时有多个大滚动区时只截最大的一个，其余列在截图清单的 `otherScrollContainers`，报告须注明。
 - 评论员模型无法在所有工具里锁定，记录实际模型标识，不跨模型直接比较分数。

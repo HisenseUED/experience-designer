@@ -75,7 +75,7 @@ git clone https://github.com/HisenseUED/AskHR.git && git -C AskHR checkout -B ve
 git clone https://github.com/HisenseUED/pangea-design-skill.git && git -C pangea-design-skill checkout 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3
 git clone https://github.com/xueting2026/xinxiaodi_design_skill.git && git -C xinxiaodi_design_skill checkout 72d230c12a00509bc57c2aa6bd6675dcf35e3980
 ```
-`-B` 在分支已存在时会把它重置到固定 commit，**会丢掉该分支上未提交的改动**，重跑前先 `git -C AskHR status --short` 确认。体验评测（打分、改版对比）另需克隆 UEDJudge 为资料目录（可选，不要安装成 Skill）：`git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 293e064`，并在下面的登记文件加“专业 Skill”一节，格式见接入卡 `references/specialists/ued-judge.md`。
+`-B` 在分支已存在时会把它重置到固定 commit，**会丢掉该分支上未提交的改动**，重跑前先 `git -C AskHR status --short` 确认。体验评测（打分、改版对比）另需克隆 UEDJudge 为资料目录（可选，不要安装成 Skill）：`git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 1.5.1`，并在下面的登记文件加“专业 Skill”一节，格式见接入卡 `references/specialists/ued-judge.md`。
 
 AskHR 的改动要在个人分支上做（产品约束）；上面的 `verify/clean-env` 只用于验证，日常使用请建 `user/<你的名字>`。
 
