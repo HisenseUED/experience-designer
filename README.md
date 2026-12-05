@@ -41,7 +41,7 @@ experience-designer/
 
 **前提**
 - macOS、Git、Node.js 22 或 24（两者都验证过 AskHR 的 `npm ci` 与 `npm run gate`）。
-- **四个仓库都是私有的**，克隆前先完成 GitHub 认证：`gh auth login`，或用有 `repo` 权限的个人访问令牌（PAT）。令牌只在命令行临时使用，不要写进仓库或日志，用完可在 GitHub 撤销。
+- 四个仓库目前都是公开的，克隆不需要认证。如果其中某个以后改为私有，克隆前先完成 GitHub 认证：`gh auth login`，或用有 `repo` 权限的个人访问令牌（PAT）；令牌只在命令行临时使用，不要写进仓库或日志，用完可在 GitHub 撤销。
 - 克隆 `github.com` 失败（如代理返回 `CONNECT 502`）时，先检查本机代理设置；`git -c http.proxy= -c https.proxy= clone …` 可临时绕过 Git 的全局代理。
 - AskHR 的截图脚本另需 Playwright，见第 3 步“本机工具”；不需要截图可不装。
 
