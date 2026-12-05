@@ -89,8 +89,8 @@ SRM 暂无可用 Skill，本阶段不接入。原先由 SRM 承担的 Copilot �
 |---|---|---|
 | [用户体验设计 AI 实践与推进计划](https://hisense.feishu.cn/docx/RvNDdMBuRo5WRexvXpzc7VSinLg) | 11-28 读取 revision 987；第一阶段“通用 Skill + 产品 Skill”12 月底完成；入口流程为“获取通用规则与资产目录→识别产品→按需调用产品 Skill→在原型工程中生成和验证” | 确定阶段方向与里程碑 |
 | [开发实施指南](https://hisense.feishu.cn/docx/TwSqdQS2cofcmMxCGSCcHjSjnWd) | 11-28 读取 revision 20；规定两级 Skill 边界、产品 Skill 最小内容、目录、项目上下文字段与阶段退出条件 | 确定交付结构、证据与退出条件 |
-| [开发准备与资产核对](../research/2026-11-28-readiness/开发准备与资产核对.md) | 六类输入盘点、规则冲突、HiMate 实测记录 | 规则冲突清单直接作为任务 3 输入 |
-| [产品目录快照](../research/2026-11-28-readiness/产品目录.md) | 飞书清单 27 条登记，均未运行验证 | 候选目录，本阶段只启用三个产品 |
+| 开发准备与资产核对（材料已移出仓库，仅维护者本机保留） | 六类输入盘点、规则冲突、HiMate 实测记录 | 规则冲突清单直接作为任务 3 输入 |
+| 产品目录快照（材料已移出仓库，仅维护者本机保留） | 飞书清单 27 条登记，均未运行验证 | 候选目录，本阶段只启用三个产品 |
 
 ### 2.2 复核发现（影响 v1 的地方已在 v2 中修正）
 
@@ -164,7 +164,7 @@ experience-designer/
 │   ├── testing.md                # 已建：测试约定
 │   ├── product-skill-contract.md # 任务 2：《产品 Skill 接入规范》（D-16）
 │   ├── plans/                    # 本方案及后续阶段方案；archive/ 放旧版
-│   └── research/                 # 调研与资产核对（2026-11-28-readiness 已迁入）
+│   └── research/                 # 调研与资产核对（2026-12-05 起移出仓库，仅本机保留）
 ├── skills/
 │   ├── README.md                 # 已建：skill 目录说明
 │   └── experience-designer/      # 入口 Skill（目录名随 D-02），任务 1 创建

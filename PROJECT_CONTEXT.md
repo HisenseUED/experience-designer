@@ -8,7 +8,7 @@
 
 ## 2. 当前状态
 
-- ✅ 2026-11-28：准备阶段资产核对完成（`docs/research/2026-11-28-readiness/`，Codex 中完成）。
+- ✅ 2026-11-28：准备阶段资产核对完成（Codex 中完成；材料 2026-12-05 起移出仓库，仅维护者本机保留）。
 - ✅ 2026-11-28：第一阶段开发方案 v2.3 定稿待执行（`docs/plans/2026-11-28-phase1-development-plan.md`）。
 - ✅ 2026-11-28：仓库与治理文件建立，`git init`，尚无提交、无远端。
 - ⏳ 任务 0：D-05、D-07～D-11、D-15 待用户确认；任务 1 已可开始。
@@ -65,7 +65,7 @@
 - Agent 在后台启动 dev server 必须加 `< /dev/null`，否则进程被挂起（`TN`），端口监听但不响应，表现为截图超时；曾误判为系统代理。
 - AskHR“改动流程 7”要求改 skill reference 与 CONTEXT.md，与“不修改产品 Skill”冲突，已标待负责人确认。
 - 任务 1 书面推演发现：用户指定产品但无接入卡时不得构建；产品判定规则无法判定时转为待确认项；构建步骤不能默认有 Git 分支。详见 `tests/cases/skeleton-walkthrough.md`（本机，不入 Git）。
-- 调研材料 `docs/research/` 含飞书内部链接与人员信息，远端仓库必须私有。
+- 调研材料含飞书文档导出与人员信息，不入库（2026-12-05 已从仓库及历史中移除，只在维护者本机 `tests/archive/` 保留），仓库因此可以公开。
 - `tests/` 不入 Git，只在本机：阶段结论、命令退出码、签收记录必须摘录到 `releases/` 或本台账，否则无法跨机器追溯。
 
 ## 5. 文件地图
@@ -78,7 +78,6 @@ experience-designer/
 ├── docs/product-skill-contract.md                        # 《产品 Skill 接入规范》草案
 ├── docs/plans/2026-11-28-phase1-development-plan.md   # 第一阶段方案（执行依据）
 ├── docs/plans/archive/                                  # 方案旧版
-├── docs/research/2026-11-28-readiness/                  # 资产核对、产品目录快照、evidence/
 ├── skills/README.md
 ├── skills/experience-designer/                          # 入口 Skill 骨架 0.1.0（SKILL.md、methods/、references/、assets/templates/）
 ├── scripts/check-package.mjs                            # 静态结构检查，node scripts/check-package.mjs

@@ -10,7 +10,6 @@
 | `PROGRESS.md` | 当前阶段的执行 Agent | 当前任务与步骤、待用户提供项、阻塞 | 长期结论（写进 PROJECT_CONTEXT） |
 | `CHANGELOG.md` | 使用者 | 每个版本新增、变化、修复了什么 | 同一版本内的返工、根因排查、实测流水 |
 | `docs/plans/` | 维护者 | 阶段方案；方案是执行依据 | 运行证据 |
-| `docs/research/` | 维护者 | 调研、资产核对、来源快照 | 规则正文（进 Skill 的 references） |
 | `tests/`（不入 Git） | 维护者 | 用例、测试工程、运行摘要与证据 | 需长期保留的结论（摘录到 releases 或 PROJECT_CONTEXT） |
 | `docs/testing.md` | 维护者 | 测试目录约定与记录格式 | 具体运行结果 |
 
@@ -35,7 +34,7 @@
 
 - 入库：Skill、方案、调研结论与小体积证据、测试约定（`docs/testing.md`）、维护脚本、发布记录。
 - 不入库：整个 `tests/`（用例、测试工程、运行结果）、打包产物、`node_modules`、密钥与令牌。阶段结论须摘录到 `releases/` 或 PROJECT_CONTEXT。
-- `docs/research/` 含内部链接和人员信息，远端仓库必须私有。
+- 调研与资产核对材料含飞书文档导出和人员信息，不入库，只在维护者本机保留（`tests/archive/`）。入库内容不得含个人姓名、用户 ID、邮箱、令牌和未公开的内部文档正文。
 
 ## 提交与推送
 
