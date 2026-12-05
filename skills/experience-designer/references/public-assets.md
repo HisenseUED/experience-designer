@@ -6,7 +6,7 @@
 
 | 资产 | 来源与路径 | 技术栈 | 版本 | 路径核对 | 运行状态 |
 |---|---|---|---|---|---|
-| Pangea 主题取值（变量、档位） | `HisenseUED/pangea-design-skill`：`skills/pangea-design-universal/references/tokens.css`、`tokens.json`；事实源为主题包 `@arco-themes/vue-pangea-3-linear` | 与技术栈无关（CSS 变量、JSON） | 主题包 v1.0.11；仓库 `c20be4a` | 已核对（2026-11-28） | 未实测 |
+| Pangea 主题取值（变量、档位） | `HisenseUED/pangea-design-skill`：`skills/pangea-design-universal/references/tokens.css`、`tokens.json`；事实源为主题包 `@arco-themes/vue-pangea-3-linear` | 与技术栈无关（CSS 变量、JSON） | 主题包 v1.0.11；仓库 `c20be4a`（至 `5e27991` 该目录未变，2026-12-05 核对） | 已核对（2026-11-28） | 未实测 |
 | 原生 CSS 组件样式 | 同仓库：`skills/pangea-design-universal/assets/pangea-ui.css` | 原生 CSS，无 JS | `c20be4a` | 已核对 | 未实测 |
 | Hisense 标准标识（内置副本） | 同仓库：`skills/pangea-design-universal/assets/brand/`（`hisense-logo.svg`、`hisense-logo.png`、`hisense-logo-white.svg`、`hisense-logo-white.png`、`favicon.ico`） | SVG / PNG / ICO | `c20be4a` | 已核对 | 与飞书标准文件是否一致未核对 |
 | Hisense 标准标识（集团文件） | 飞书“标识”页附件 `HisenseLogoWeb.zip`（token `F1uJbBFvhoHAvExo2edcIPjxn1c`，页面 revision 24） | — | — | 未下载 | — |
