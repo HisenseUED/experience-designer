@@ -10,7 +10,7 @@
 | 形态 | 智能体产品：主对话 Agent + 业务页触发的右侧 Copilot；React 19 + TypeScript + Tailwind v4 + shadcn（Base UI）；纯前端预设数据 |
 | 端/角色范围 | 桌面端。角色与页面范围以 `references/product-map.md` 为准（本次未逐项读取） |
 | 来源仓库 | https://github.com/ysredcity/AskHR ；Skill 路径 `skills/askhr-prototype` |
-| 固定 commit | `2e201aa449a4d523041a009c01155a7287fdc1c3`（2026-11-10），分支 `user/yangshuo`；Skill 版本 0.3.0（SKILL.md metadata.version）；读取时工作区无未提交改动 |
+| 固定 commit | `06b94a652690396ca0ea88005884608741073ebe`（2026-12-05，已推送 `user/yangshuo`；在 `2e201aa` 之上 1 次提交：漏斗卡片「分析转化瓶颈」入口、卡片级快照、全景场景播放运行中状态，即任务 6 已签收的实现），分支 `user/yangshuo`；Skill 版本 0.3.0（SKILL.md metadata.version）；读取时工作区无未提交改动 |
 | 本机位置 | 维护者本机为 `~/Code/HR-Portal`（D-18，直接读取现有工作副本）；其他机器按 README 克隆并登记；登记到 `~/.experience-designer/products.md` 由任务 5.3 完成。本机三个工具目录中的已安装 askhr-prototype 都是指向该目录的软链，工作副本变化会直接影响已安装 Skill |
 | 依赖的其他 Skill | 无运行依赖。pangea-design-ai 的采纳规则已摘录进 `references/pangea-baseline.md`；需要细节时才读 pangea-design-ai 的 design.md，且不套用其新建产品流程 |
 | 交付位置 | `HR-Portal/hihr-workbench/`，在个人分支 `user/<名字>` 上改动 |
