@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-05
+仓库地址修订，不改变流程与契约。发布记录见 [releases/0.2.2.md](releases/0.2.2.md)。
+### Changed
+- AskHR 固定 commit 更新为 `0aaf603`、盘古3.0 更新为 `5e27991`（均只多文档与仓库地址更新）。
+- AskHR 与盘古3.0 两个产品仓库由 `ysredcity` 转移到 `HisenseUED` 组织（均保持公开，旧地址自动跳转）；README、接入卡、公共资产索引与规则索引中的仓库地址同步更新，固定 commit 不变。
+
 ## [0.2.1] - 2026-12-05
 修订版，不改变流程与契约。发布记录见 [releases/0.2.1.md](releases/0.2.1.md)。
 ### Changed

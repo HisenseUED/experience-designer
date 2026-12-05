@@ -84,3 +84,5 @@
 - 2026-12-05 用户签收 0.2.0；授权推送、打标签 `v0.2.0`、创建 GitHub Release，不生成 ZIP。第一阶段完成。
 - 2026-12-05 第二阶段候选两项（用户指定）：① 对照微信官方文档核实冲突裁决 ⑪ 的小程序限制清单并修订（`rule-index.md`，记入 CHANGELOG [Unreleased]；发布记录 0.2.0 的已知限制第 7 条因此已处理，发布记录原文保持签收时状态）；② AskHR 的 `CONTEXT.md`、`CHANGELOG.md` 补同步 `06b94a6`（在 `~/Code/HR-Portal` 工作区，未提交；发布记录已知限制第 10 条因此已处理）。check-package 0/0。**两处均未提交**。
 - 2026-12-05 用户确认提交与发布：AskHR 文档同步提交推送（`1b360be`）；接入卡与 README 固定 commit 更新；能力包 0.2.1，写 `releases/0.2.1.md`，打标签 `v0.2.1` 并创建 GitHub Release。
+- 2026-12-05 AskHR、盘古3.0 仓库转移到 HisenseUED 组织（用户要求，均保持公开）：转移后 Star、Release、标签保留，旧地址跳转，固定 commit 核对一致；本机 origin 已改；引用更新三仓库均**未提交**，待用户确认。待确认：Cloudflare Pages 重新授权。
+- 2026-12-05 AskHR 引用更新提交推送（`0aaf603`）、盘古3.0（`5e27991`）；用户要求 experience-designer 改为公开并发 0.2.2。0.2.2 已准备；改公开前核对发现 CONTRIBUTING 规定该仓库因 docs/research 含内部链接和人员信息必须私有，已向用户确认，未改可见性。

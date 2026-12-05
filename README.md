@@ -14,8 +14,8 @@
 
 | 产品 | product_id | 形态 | Skill 来源 |
 |---|---|---|---|
-| AskHR | `askhr` | 智能体（Agent + 业务页 Copilot） | `ysredcity/AskHR` · `skills/askhr-prototype` |
-| 盘古3.0（中后台通用） | `pangea-vue` | PC 中后台（Vue 3 + Arco） | `ysredcity/pangea-design-skill` · `skills/pangea-design-vue` |
+| AskHR | `askhr` | 智能体（Agent + 业务页 Copilot） | `HisenseUED/AskHR` · `skills/askhr-prototype` |
+| 盘古3.0（中后台通用） | `pangea-vue` | PC 中后台（Vue 3 + Arco） | `HisenseUED/pangea-design-skill` · `skills/pangea-design-vue` |
 | 信小递 | `xinxiaodi` | 移动端非智能体（HTML 原型） | `xueting2026/xinxiaodi_design_skill` · `skills/xinxiaodi-design` |
 
 产品 Skill 不复制进本仓库，入口通过 `skills/experience-designer/references/products/` 下的接入卡定位它们。
@@ -35,7 +35,7 @@ experience-designer/
 各目录的详细说明：[docs/README.md](docs/README.md)、[skills/README.md](skills/README.md)、[docs/testing.md](docs/testing.md)（测试约定）。
 
 ## 安装与使用
-> 状态：0.2.1（第一阶段交付版 0.2.0 的修订，用户已签收 0.2.0）。已在 macOS + Kiro IDE（维护者本机）和 macOS + WorkBuddy（另一台电脑，2026-12-05）上按本节安装并跑通一条 AskHR 流程。
+> 状态：0.2.2（第一阶段交付版 0.2.0 的修订，用户已签收 0.2.0）。已在 macOS + Kiro IDE（维护者本机）和 macOS + WorkBuddy（另一台电脑，2026-12-05）上按本节安装并跑通一条 AskHR 流程。
 
 **只安装入口 Skill。** 产品仓库只克隆为资料目录，不要安装成 Skill，否则产品 Skill 会按自己的描述被自动触发，绕过入口。
 
@@ -61,18 +61,18 @@ cd experience-designer && node scripts/check-package.mjs   # 应为 0 个错误
 装好后**新开一个会话**再使用。WorkBuddy 只在会话开始时扫描 Skill 目录，在已打开的会话里新装的 Skill 找不到（实测返回 `Can not find skill`）。
 
 ### 2. 克隆产品仓库为资料目录（按固定 commit）
-放在任意目录，例如 `~/experience-designer-products/`。commit 以各产品接入卡为准（`skills/experience-designer/references/products/`），下表是 2026-12-05 的值（AskHR 固定在 `1b360be`，比 `06b94a6` 只多一次文档同步）。
+放在任意目录，例如 `~/experience-designer-products/`。commit 以各产品接入卡为准（`skills/experience-designer/references/products/`），下表是 2026-12-05 的值（AskHR 与盘古3.0 的固定 commit 只比功能提交多文档与仓库地址更新）。
 
 | product_id | 仓库 | 固定 commit | Skill 路径 |
 |---|---|---|---|
-| `askhr` | `https://github.com/ysredcity/AskHR.git` | `1b360be5bb9b3af19842300807baa05f9f760074` | `skills/askhr-prototype` |
-| `pangea-vue` | `https://github.com/ysredcity/pangea-design-skill.git` | `004978f13c69c10ccc437ec505a51dc30df17627` | `skills/pangea-design-vue` |
+| `askhr` | `https://github.com/HisenseUED/AskHR.git` | `0aaf603ecf3662538029c73a11de655bb149a470` | `skills/askhr-prototype` |
+| `pangea-vue` | `https://github.com/HisenseUED/pangea-design-skill.git` | `5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3` | `skills/pangea-design-vue` |
 | `xinxiaodi` | `https://github.com/xueting2026/xinxiaodi_design_skill.git` | `72d230c12a00509bc57c2aa6bd6675dcf35e3980` | `skills/xinxiaodi-design` |
 
 ```bash
 mkdir -p ~/experience-designer-products && cd ~/experience-designer-products
-git clone https://github.com/ysredcity/AskHR.git && git -C AskHR checkout -B verify/clean-env 1b360be5bb9b3af19842300807baa05f9f760074
-git clone https://github.com/ysredcity/pangea-design-skill.git && git -C pangea-design-skill checkout 004978f13c69c10ccc437ec505a51dc30df17627
+git clone https://github.com/HisenseUED/AskHR.git && git -C AskHR checkout -B verify/clean-env 0aaf603ecf3662538029c73a11de655bb149a470
+git clone https://github.com/HisenseUED/pangea-design-skill.git && git -C pangea-design-skill checkout 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3
 git clone https://github.com/xueting2026/xinxiaodi_design_skill.git && git -C xinxiaodi_design_skill checkout 72d230c12a00509bc57c2aa6bd6675dcf35e3980
 ```
 `-B` 在分支已存在时会把它重置到固定 commit，**会丢掉该分支上未提交的改动**，重跑前先 `git -C AskHR status --short` 确认。AskHR 的改动要在个人分支上做（产品约束）；上面的 `verify/clean-env` 只用于验证，日常使用请建 `user/<你的名字>`。
@@ -85,8 +85,8 @@ git clone https://github.com/xueting2026/xinxiaodi_design_skill.git && git -C xi
 ## 产品
 | product_id | 本机路径 | Skill 路径（相对仓库） | 登记时 commit | 分支 | 登记日期 |
 |---|---|---|---|---|---|
-| askhr | <绝对路径>/AskHR | skills/askhr-prototype | 1b360be5bb9b3af19842300807baa05f9f760074 | verify/clean-env | YYYY-MM-DD |
-| pangea-vue | <绝对路径>/pangea-design-skill | skills/pangea-design-vue | 004978f13c69c10ccc437ec505a51dc30df17627 | detached | YYYY-MM-DD |
+| askhr | <绝对路径>/AskHR | skills/askhr-prototype | 0aaf603ecf3662538029c73a11de655bb149a470 | verify/clean-env | YYYY-MM-DD |
+| pangea-vue | <绝对路径>/pangea-design-skill | skills/pangea-design-vue | 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3 | detached | YYYY-MM-DD |
 | xinxiaodi | <绝对路径>/xinxiaodi_design_skill | skills/xinxiaodi-design | 72d230c12a00509bc57c2aa6bd6675dcf35e3980 | detached | YYYY-MM-DD |
 ## 本机工具
 | 工具 | 路径或说明 |

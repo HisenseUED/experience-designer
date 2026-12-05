@@ -9,8 +9,8 @@
 | aliases | AskHR、HiHR、薪酬智参（薪酬智参是其逻辑子应用）。仅在用户指定，或仓库为 HR-Portal、工程为 hihr-workbench 时匹配 |
 | 形态 | 智能体产品：主对话 Agent + 业务页触发的右侧 Copilot；React 19 + TypeScript + Tailwind v4 + shadcn（Base UI）；纯前端预设数据 |
 | 端/角色范围 | 桌面端。角色与页面范围以 `references/product-map.md` 为准（本次未逐项读取） |
-| 来源仓库 | https://github.com/ysredcity/AskHR ；Skill 路径 `skills/askhr-prototype` |
-| 固定 commit | `1b360be5bb9b3af19842300807baa05f9f760074`（2026-12-05，已推送 `user/yangshuo`；在 `2e201aa` 之上 2 次提交（`06b94a6` 功能、`1b360be` 同步更新日志与上下文）；功能部分：漏斗卡片「分析转化瓶颈」入口、卡片级快照、全景场景播放运行中状态，即任务 6 已签收的实现），分支 `user/yangshuo`；Skill 版本 0.3.0（SKILL.md metadata.version）；读取时工作区无未提交改动 |
+| 来源仓库 | https://github.com/HisenseUED/AskHR ；Skill 路径 `skills/askhr-prototype` |
+| 固定 commit | `0aaf603ecf3662538029c73a11de655bb149a470`（2026-12-05，已推送 `user/yangshuo`；在 `2e201aa` 之上 4 次提交（`06b94a6` 功能、`1b360be` 同步更新日志与上下文、其后为文档与仓库地址更新；仓库 2026-12-05 转移到 HisenseUED）；功能部分：漏斗卡片「分析转化瓶颈」入口、卡片级快照、全景场景播放运行中状态，即任务 6 已签收的实现），分支 `user/yangshuo`；Skill 版本 0.3.0（SKILL.md metadata.version）；读取时工作区无未提交改动 |
 | 本机位置 | 维护者本机为 `~/Code/HR-Portal`（D-18，直接读取现有工作副本）；其他机器按 README 克隆并登记；登记到 `~/.experience-designer/products.md` 由任务 5.3 完成。本机三个工具目录中的已安装 askhr-prototype 都是指向该目录的软链，工作副本变化会直接影响已安装 Skill |
 | 依赖的其他 Skill | 无运行依赖。pangea-design-ai 的采纳规则已摘录进 `references/pangea-baseline.md`；需要细节时才读 pangea-design-ai 的 design.md，且不套用其新建产品流程 |
 | 交付位置 | `HR-Portal/hihr-workbench/`，在个人分支 `user/<名字>` 上改动 |

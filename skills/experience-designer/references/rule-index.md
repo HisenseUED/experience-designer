@@ -24,7 +24,7 @@
 | S-TYPE | 飞书“视觉规范 · 字体” https://hisense.feishu.cn/docx/Ggswdiglwo0m41xsLf0cB8Bhn1b | revision 6 | 集团文档 |
 | S-BRAND | 飞书“视觉规范 · 标识” https://hisense.feishu.cn/docx/UoiYdwokDoNRUTxYFQqcV92Hngh | revision 24 | 集团文档；引用《海信集团VI手册》，手册本身未取得 |
 | S-GUIDE | 飞书“体验设计专家 Agent 开发实施指南” https://hisense.feishu.cn/docx/TwSqdQS2cofcmMxCGSCcHjSjnWd | revision 20 | 本项目的流程与质量要求 |
-| S-PGU | 仓库 `ysredcity/pangea-design-skill`，`skills/pangea-design-universal` | v0.2.0，commit `c20be4a`；取值事实源为主题包 `@arco-themes/vue-pangea-3-linear` v1.0.11 | 本地候选规范，集团授权范围未证实。正文：`references/design-core.md`（C1–C10）、`interaction.md`（I1–I12）、`components.md`、`brand.md`、`icons.md` |
+| S-PGU | 仓库 `HisenseUED/pangea-design-skill`，`skills/pangea-design-universal` | v0.2.0，commit `c20be4a`；取值事实源为主题包 `@arco-themes/vue-pangea-3-linear` v1.0.11 | 本地候选规范，集团授权范围未证实。正文：`references/design-core.md`（C1–C10）、`interaction.md`（I1–I12）、`components.md`、`brand.md`、`icons.md` |
 | S-AGENT | 飞书《智能体产品交互设计指南》 https://hisense.feishu.cn/wiki/RmSbwHgfuiUyMrkNoi4cJCBsnQg （文档 `ImHkdDHMKoS1A7xFrQrcxdj1nlb`） | revision 6277（2026-11-29 读取） | 集团已发布的通用指南，**智能体产品规则的权威来源**（2026-11-29 用户确认）。附录 B 自查清单的离线快照见 [checklists/agent-self-check.md](checklists/agent-self-check.md) |
 | S-PGA | 仓库 `agent-ued-guide`，`skills/pangea-design-ai/references/design.md` | v1.1.0，commit `a757dda` | **实现参考，不再作为规则来源**。它基于指南 V1.4 合并改写，早于 S-AGENT 当前版本（见冲突 ⑨）；可参考其 React 沉浸式、Copilot 的具体数值与契约。本机仓库 origin 指向本机另一目录，与飞书清单登记的 `ysredcity/pangea-design-ai` 是否一致未核对 |
 | S-VERCEL | Vercel Web Interface Guidelines https://vercel.com/design/guidelines | 持续更新的页面，2026-11-29 访问 | **不单独登记条目**。它是 S-PGU `interaction.md`（I1–I12）的上游，S-PGU 已吸收其中与技术栈无关的通用条目，并在“未采纳的条目”中写明了因冲突或不通用而不采用的部分（如 APCA、多层阴影、英文 Title Case）。仅作来源注明（2026-11-29 用户确认） |
