@@ -35,7 +35,7 @@ experience-designer/
 各目录的详细说明：[docs/README.md](docs/README.md)、[skills/README.md](skills/README.md)、[docs/testing.md](docs/testing.md)（测试约定）。
 
 ## 安装与使用
-> 状态：0.3.0（第一阶段交付版 0.2.0 之后的能力迭代；0.2.0 已签收）。已在 macOS + Kiro IDE（维护者本机）和 macOS + WorkBuddy（另一台电脑，2026-12-05）上按本节安装并跑通一条 AskHR 流程。
+> 状态：0.4.0（第一阶段交付版 0.2.0 之后的能力迭代；0.2.0 已签收）。已在 macOS + Kiro IDE（维护者本机）和 macOS + WorkBuddy（另一台电脑，2026-12-05）上按本节安装并跑通一条 AskHR 流程。
 
 **只安装入口 Skill。** 产品仓库只克隆为资料目录，不要安装成 Skill，否则产品 Skill 会按自己的描述被自动触发，绕过入口。
 
