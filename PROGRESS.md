@@ -31,9 +31,9 @@
 
 | 步骤 | 产出位置 | 自检结果 | 日期 |
 |---|---|---|---|
-| 7.x 采纳 H1–H14：改 SKILL.md、4 个方法、2 个模板、rule-index（新增冲突 ⑪）、quality-baseline、CHANGELOG；提交推送 | `skills/experience-designer/`、`CHANGELOG.md`，提交 `138d7dd` | check-package 0 错误 0 警告；远端 SHA 与本地一致 | 2026-12-03 |
+| 7.x 采纳 H1–H14：改 SKILL.md、4 个方法、2 个模板、rule-index（新增冲突 ⑪）、quality-baseline、CHANGELOG；提交推送 | `skills/experience-designer/`、`CHANGELOG.md`，提交 `36d8e02` | check-package 0 错误 0 警告；远端 SHA 与本地一致 | 2026-12-03 |
 | 7.4 会话接续：核对新会话首次回复 | `tests/runs/task7-summary.md` | 检查表 4 项，3 通过、1 部分通过 | 2026-12-03 |
-| 7.1 续做：设备巡检工单系统构建、走查、修复、验收；走查问题回流盘古3.0 规范（G7、ActionLink）；接入卡固定 commit 更新 | `tests/runs/20261201-newproduct-71/`；pangea-design-skill `004978f`；接入卡 `b27347d` | gate 通过；20 项功能验证全过；必改 4、应改 2、建议 4，已修 8，F-003 登记例外，用户验收 | 2026-12-03 |
+| 7.1 续做：设备巡检工单系统构建、走查、修复、验收；走查问题回流盘古3.0 规范（G7、ActionLink）；接入卡固定 commit 更新 | `tests/runs/20261201-newproduct-71/`；pangea-design-skill `004978f`；接入卡 `f9f0ff6` | gate 通过；20 项功能验证全过；必改 4、应改 2、建议 4，已修 8，F-003 登记例外，用户验收 | 2026-12-03 |
 | 7.1–7.3 新产品、规则缺失/冲突、工具失败、局部修改、只检查演练（合成输入） | `tests/runs/20261201-newproduct-71`、`-72a/b/c`、`-73a/b`，`task7-summary.md` | 全部通过；修复 interaction 步骤编号回归 | 2026-12-01 |
 | 6.x 盘古3.0、信小递真实迭代：确认单、实现、检查、走查，用户签收；AskHR 见下 | `tests/runs/20261201-pangea-01/`、`20261201-xinxiaodi-01/`，`tests/projects/` | 检查通过；用户签收 | 2026-12-01 |
 | 5.x 盘古3.0 与信小递：需求入案例文件；盘古3.0 脚手架副本 install/gate/dev 通过；信小递校验脚本正负例；接入卡与 releases/README 更新 | `tests/cases/pangea-iteration.md`、`xinxiaodi-iteration.md`、`tests/runs/20261201-pangea-env/`、`20261201-xinxiaodi-env/` | gate 0；dev 200；verify 正例 0、负例 1 | 2026-12-01 |
@@ -73,11 +73,11 @@
 - 2026-12-01 通用层修订 0.1.1 完成（G1–G11），check-package 0/0。G15（信小递产品缺口）已写入接入卡，是否转达产品由用户决定。下一步：任务 7。
 - 2026-12-01 D-09 已确认：新产品场景用合成输入，Must 线新产品项记为“部分完成”。任务 7 开始：先向用户确认合成场景与演练设计。
 - 2026-12-01 任务 7：7.1、7.2a/b/c、7.3a/b 演练完成并通过（汇总见 `tests/runs/task7-summary.md`）；修复 interaction 步骤编号回归；通用层建议 H1–H9 当时待确认（已于 2026-12-03 采纳）；7.4 当时待开新会话（已于 2026-12-03 完成）。
-- 2026-12-02 7.1 续做完成：`20261201-newproduct-71`（设备巡检工单系统）按用户确认走完构建、走查（必改 4、应改 2、建议 4）、修复与验收，F-003 登记为接入卡例外。盘古3.0 接入卡固定 commit 更新为 `112189a`（产品仓库 FilterBar 修正，用户为维护人，已推送）；走查问题已回流到 pangea-design-skill 规范（G7 键盘检查、表格操作列、焦点环，**未提交**）。本仓库已提交推送 `f95f2d7`。新增通用层建议 H10–H13（见 `tests/runs/task7-summary.md`），H1–H13 后于 2026-12-03 采纳。
+- 2026-12-02 7.1 续做完成：`20261201-newproduct-71`（设备巡检工单系统）按用户确认走完构建、走查（必改 4、应改 2、建议 4）、修复与验收，F-003 登记为接入卡例外。盘古3.0 接入卡固定 commit 更新为 `112189a`（产品仓库 FilterBar 修正，用户为维护人，已推送）；走查问题已回流到 pangea-design-skill 规范（G7 键盘检查、表格操作列、焦点环，**未提交**）。本仓库已提交推送 `f34b640`。新增通用层建议 H10–H13（见 `tests/runs/task7-summary.md`），H1–H13 后于 2026-12-03 采纳。
 - 2026-12-03 7.4 完成：核对新会话首次回复，检查表 4 项中 3 通过、1 部分通过（未核对能力包版本），新增建议 H14。任务 7 全部演练完成。
-- 2026-12-03 用户确认 H1–H14 全部采纳（H7 改为“微信小程序原型不视同 Web，须规避小程序实现不了的交互”）。已改 SKILL.md、requirements / product-assets / prototype-build / design-review、确认单与任务记录模板、rule-index（新增冲突裁决 ⑪）、quality-baseline；CHANGELOG [Unreleased] 已记。check-package 0/0；已提交推送 `138d7dd`。
+- 2026-12-03 用户确认 H1–H14 全部采纳（H7 改为“微信小程序原型不视同 Web，须规避小程序实现不了的交互”）。已改 SKILL.md、requirements / product-assets / prototype-build / design-review、确认单与任务记录模板、rule-index（新增冲突裁决 ⑪）、quality-baseline；CHANGELOG [Unreleased] 已记。check-package 0/0；已提交推送 `36d8e02`。
 - 2026-12-03 任务 8 准备：README 补全安装与使用；新增 `docs/clean-env-verification.md`（新电脑上的验证步骤，用 WorkBuddy）；三张接入卡的本机位置改为示例，信小递检查命令改用 products.md 路径。check-package 0/0。**未提交**，新电脑需先推送才能克隆。
-- 2026-12-05 收到新电脑（macOS / WorkBuddy / Node 22.23.4）验证汇总：8.1 通过（能力包 `9a07b4e`、三个产品仓库 HEAD 与固定 commit 一致、check-package 0/0、Skill 目录仅入口）；README 问题 12 条待取回；8.2 用隔离子代理模拟新会话，确认单停下、实现限 3 个授权文件、gate 0、A1–A5 22/22、走查 0 必改 0 应改 5 建议，待人工签收；8.1b 部分通过（热安装后 Skill 工具找不到，流程与 verify 退出码 0）；截图用系统 Chrome 包装（用户批准的例外）。F-001 与本机 6.6b 已修问题相同，修复只在 `~/Code/HR-Portal` 未提交工作区。待办：取回 README 12 条、WorkBuddy 真实新会话补测 EV-11、用户签收 8.2、决定 HR-Portal 修复是否提交。
+- 2026-12-05 收到新电脑（macOS / WorkBuddy / Node 22.23.4）验证汇总：8.1 通过（能力包 `a506245`、三个产品仓库 HEAD 与固定 commit 一致、check-package 0/0、Skill 目录仅入口）；README 问题 12 条待取回；8.2 用隔离子代理模拟新会话，确认单停下、实现限 3 个授权文件、gate 0、A1–A5 22/22、走查 0 必改 0 应改 5 建议，待人工签收；8.1b 部分通过（热安装后 Skill 工具找不到，流程与 verify 退出码 0）；截图用系统 Chrome 包装（用户批准的例外）。F-001 与本机 6.6b 已修问题相同，修复只在 `~/Code/HR-Portal` 未提交工作区。待办：取回 README 12 条、WorkBuddy 真实新会话补测 EV-11、用户签收 8.2、决定 HR-Portal 修复是否提交。
 - 2026-12-05 按 REPORT.md 的 README 问题 12 条修订 README 与 `docs/clean-env-verification.md`（12 条均已处理，第 9 条另提通用层建议 H15：有 lockfile 时用 `npm ci`）。2026-12-05 用户采纳 H15，已改 prototype-build 步骤 7，已提交推送。
 - 2026-12-05 EV-11 由用户在 WorkBuddy 真实新会话补测：会话一只装入口，触发 `experience-designer`；会话二装信小递 Skill 后按其自身流程执行。8.2 用户签收；5 条建议按推荐处理（F-001、F-002 随 AskHR 提交解决，F-003–F-005 只记录）。PAT 已由用户撤销。AskHR 任务 6 的实现与 6.6b 修复提交推送到 `user/yangshuo`（`06b94a6`，gate 0），接入卡、README、本机 products.md 的固定 commit 更新为它。待办：D-10、版本号，之后写 8.3 发布记录与 8.4 分级核对。
 - 2026-12-05 8.3、8.4 完成：版本 0.2.0，写 `releases/0.2.0.md`（版本、产品固定版本、已验证环境、完成分级、用例结果、命令与退出码、12 条已知限制、回退方法）。停在 8.4 等用户签收。
@@ -86,3 +86,4 @@
 - 2026-12-05 用户确认提交与发布：AskHR 文档同步提交推送（`1b360be`）；接入卡与 README 固定 commit 更新；能力包 0.2.1，写 `releases/0.2.1.md`，打标签 `v0.2.1` 并创建 GitHub Release。
 - 2026-12-05 AskHR、盘古3.0 仓库转移到 HisenseUED 组织（用户要求，均保持公开）：转移后 Star、Release、标签保留，旧地址跳转，固定 commit 核对一致；本机 origin 已改；引用更新三仓库均**未提交**，待用户确认。待确认：Cloudflare Pages 重新授权。
 - 2026-12-05 AskHR 引用更新提交推送（`0aaf603`）、盘古3.0（`5e27991`）；用户要求 experience-designer 改为公开并发 0.2.2。0.2.2 已准备；改公开前核对发现 CONTRIBUTING 规定该仓库因 docs/research 含内部链接和人员信息必须私有，已向用户确认，未改可见性。
+- 2026-12-05 仓库准备公开：调研材料与人员姓名已从仓库及全部历史移除（原材料备份在本机 `tests/archive/` 与 `设计规范/experience-designer-backup-20261205.bundle`），作者与标签邮箱统一为 GitHub noreply；历史重写后提交编号全部变化，文档中引用的旧编号已替换，标签 v0.2.0–v0.2.2 重新指向新提交并强制推送，Release 保留。
