@@ -7,6 +7,7 @@
 ## [Unreleased]
 
 ### Added
+- 按新电脑验证报告修订 README 安装说明：私有仓库认证与代理排障、Node 22/24、装完需新开会话、AskHR 分支命令可重复执行、Playwright 浏览器路径与终端不读 rc 的处理；验证步骤改为由用户新开会话、实现时用 `npm ci`、交互需逐条操作留证、8.1b 先校验再移除 Skill、验收须人工签收。
 - README 补全安装与使用：安装入口 Skill、按固定 commit 克隆三个产品仓库为资料目录、登记本机位置；新增 `docs/clean-env-verification.md`（干净环境验证步骤与汇报格式）。
 ### Changed
 
