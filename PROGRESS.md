@@ -5,9 +5,10 @@
 执行依据：[第一阶段开发方案 v2.3](docs/plans/2026-11-28-phase1-development-plan.md)。本文件只记状态与指向，格式见方案附录 C。
 
 ## 当前
-- 当前任务：第一阶段已完成（任务 1–8），能力包 0.2.0 已签收并发布
-- 状态：已完成
-- 下一步：第二阶段范围另行规划（候选：接入更多产品、H1–H15 专项验证、小程序限制清单对照微信官方文档核实、规范负责人裁定链接色例外）
+- 当前任务：第一阶段收尾与优化：方向 B（shadcn + Tailwind）真实构建验证
+- 状态：执行中
+- 下一步：用合成新产品场景走完确认单 → 构建 → 走查，验证方向 B；之后按用户决定推进知识线（知识维护人、首批领域、React 组件基线）
+- 方案依据：飞书《用户体验设计 AI 实践与推进计划（Agent 建设与知识治理双线版）》https://hisense.feishu.cn/docx/GjYbd5vjzobYr4xgG9bcEp4Nn8c
 ## 待用户提供 / 确认
 | 项 | 用途 | 请求日期 | 状态 |
 |---|---|---|---|
@@ -90,3 +91,4 @@
 - 2026-12-05 采纳 N1–N4（N2 并入 N1）与 UEDJudge 纳入（D-23、D-24）；UEDJudge 转移到 HisenseUED 并提交推送 README（`293e064`）。新增 `references/specialists/ued-judge.md`，改 SKILL、task-routing、product-assets、prototype-build、design-review、requirements、public-assets。演练由 Codex（`gpt-6.1-sol`，ChatGPT 内置 CLI）在隔离上下文执行，记录在 `tests/runs/20261205-n1-srm`、`-n3-url-review`、`-n4-score`：N1 判 new-product、未采用产品规则、默认单文件 HTML、停在确认单；N3 保持 review、按通用基线、浏览器被 Codex 沙箱拦截后记阻塞；N4 识别评测、读 UEDJudge 接入卡并核对 commit、截图失败后降级、未打分。演练暴露 4 处规则问题已改：检查类任务不应改成 new-product；无接入卡时验收句的依据；默认形态下 P-C2/P-C9 是否适用；UEDJudge“不得修改文件”的范围。限制：Codex 无法关闭本机已装 Skill，只能用指令约束；Chromium 在 Codex 沙箱内无法启动，评论员盲评未实际运行。**未提交**。
 - 2026-12-05 发布 0.3.0（`aa63b8e`，标签 `v0.3.0`，GitHub Release）。用户授权 Codex 无沙箱补跑 UEDJudge 完整评测（`tests/runs/20261205-n4b-score-full`）：路由到 UEDJudge、截图 9 张成功、2 次全新上下文评论员（fork_turns=none，模型标识工具未返回）、硬检查、诊断后停下；回填问题记录必改 1（菜单键盘不可达，对应已批准强制规则）、建议 6；四个仓库前后改动数一致，未越权写入。发现：路由表节号引用错误、入口第 2 步残留“产品不明时追问”与新规则矛盾，已修（未发布）；UEDJudge 截图脚本未覆盖页面内部滚动区域，主控补图但未追加评论员，分数只代表首屏；Codex 会自动读取仓库根的 AGENTS.md，演练目录放在仓库内会被注入维护者指令。
 - 2026-12-05 用户反馈两点并确认改法（D-25）：① 使用者不承担 Skill 与资产维护，删去请用户上报、提供资产、决定 commit 差异、去找批准人等说法，任务记录模板新增“维护者事项”；② 无接入卡新产品改为确认单给三个实现方向（A 借用盘古3.0/AskHR、B shadcn+Tailwind teal、C 单文件 HTML）。Codex 演练（`/tmp/ed-drills`，仓库外，避免注入维护者 AGENTS.md）：SRM 供应商准入推荐 A 盘古3.0，门店客服 Agent + 风格探索推荐 B，均列三方向、停在确认单、无维护类请求。发现给用户的回复里仍出现 SKILL.md 路径、规则批准版等内部说法，已在“对用户的说法”补明确禁止项并复跑确认；“资料失效”与无接入卡继续的措辞歧义已澄清。发布 0.4.0。
+- 2026-12-06 方案调整为双线并写成飞书文档；开始方向 B 真实构建验证。待用户：知识维护人、首批领域、React 组件基线；撤销 gh 的 delete_repo 权限、新电脑重新克隆、Cloudflare Pages 授权、公开仓库中的飞书链接是否保留。
