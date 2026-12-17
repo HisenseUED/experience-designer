@@ -35,7 +35,7 @@ experience-designer/
 各目录的详细说明：[docs/README.md](docs/README.md)、[skills/README.md](skills/README.md)、[docs/testing.md](docs/testing.md)（测试约定）。
 
 ## 安装与使用
-> 状态：0.4.0（第一阶段交付版 0.2.0 之后的能力迭代；0.2.0 已签收）。已在 macOS + Kiro IDE（维护者本机）和 macOS + WorkBuddy（另一台电脑，2026-12-05）上按本节安装并跑通一条 AskHR 流程。
+> 状态：0.5.0（第一阶段交付版 0.2.0 之后的能力迭代；0.2.0 已签收）。已在 macOS + Kiro IDE（维护者本机）和 macOS + WorkBuddy（另一台电脑，2026-12-05）上按本节安装并跑通一条 AskHR 流程。
 
 **只安装入口 Skill。** 产品仓库只克隆为资料目录，不要安装成 Skill，否则产品 Skill 会按自己的描述被自动触发，绕过入口。
 
@@ -75,7 +75,9 @@ git clone https://github.com/HisenseUED/AskHR.git && git -C AskHR checkout -B ve
 git clone https://github.com/HisenseUED/pangea-design-skill.git && git -C pangea-design-skill checkout 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3
 git clone https://github.com/xueting2026/xinxiaodi_design_skill.git && git -C xinxiaodi_design_skill checkout 72d230c12a00509bc57c2aa6bd6675dcf35e3980
 ```
-`-B` 在分支已存在时会把它重置到固定 commit，**会丢掉该分支上未提交的改动**，重跑前先 `git -C AskHR status --short` 确认。体验评测（打分、改版对比）另需克隆 UEDJudge 为资料目录（可选，不要安装成 Skill）：`git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 1.5.1`，并在下面的登记文件加“专业 Skill”一节，格式见接入卡 `references/specialists/ued-judge.md`。
+`-B` 在分支已存在时会把它重置到固定 commit，**会丢掉该分支上未提交的改动**，重跑前先 `git -C AskHR status --short` 确认。无产品的新原型选择“风格探索”方向时，需要克隆 React 通用起步工程：`git clone https://github.com/HisenseUED/hisense-common-starter.git && git -C hisense-common-starter checkout v0.1.0`，并在下面的登记文件“产品”一节后加一行 `见下方“本机工具”表格式，另起一节“公共资产”登记 hisense-common-starter 的绝对路径与 v0.1.0`。
+
+体验评测（打分、改版对比）另需克隆 UEDJudge 为资料目录（可选，不要安装成 Skill）：`git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 1.5.1`，并在下面的登记文件加“专业 Skill”一节，格式见接入卡 `references/specialists/ued-judge.md`。
 
 AskHR 的改动要在个人分支上做（产品约束）；上面的 `verify/clean-env` 只用于验证，日常使用请建 `user/<你的名字>`。
 
