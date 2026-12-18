@@ -10,7 +10,7 @@
 能力迭代：方向 B（风格探索）有了标准起步工程。发布记录见 [releases/0.5.0.md](releases/0.5.0.md)。
 
 ### Added
-- 方向 B（风格探索）改为从 React 通用起步工程 [hisense-common-starter](https://github.com/HisenseUED/hisense-common-starter) v0.1.0 复制起步：Vite + React 19 + Tailwind v3 + 18 个 shadcn 组件，teal 主题，自带 `npm run gate`；公共资产索引与 README 登记。
+- 方向 B（风格探索）改为从 React 通用起步工程 [hisense-shadcn-react](https://github.com/HisenseUED/hisense-shadcn-react) v0.1.0 复制起步：Vite + React 19 + Tailwind v3 + 18 个 shadcn 组件，teal 主题，自带 `npm run gate`；公共资产索引与 README 登记。
 
 ### Changed
 - 异常表“无接入卡”一行改为按用户选定的实现方向构建（原写“默认形态”，与三个方向的规则不一致）；停止点汇报中的规则版本等内部信息写进任务记录，对用户转述。
