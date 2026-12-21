@@ -13,8 +13,7 @@
 | 颜色 token 表 | 飞书“颜色”页附件《颜色token表.xlsx》（token `UYkAbODKRoY3coxsOrbcodvFnnd`，页面 revision 320） | 表格 | — | 已下载并核对 red-6、green-6 取值 | — |
 | 取值检查脚本 | 同仓库：`skills/pangea-design-universal/scripts/lint-tokens.mjs` | Node | `c20be4a` | 已核对 | 未实测 |
 | Vue 脚手架 | `HisenseUED/pangea-design-skill`：`skills/pangea-design-vue/templates/project-starter` | Vue 3 + Vite 5 + TypeScript + Arco + Pangea 主题包；`npm run gate`、`build:embed` | `c20be4a`（package.json 依赖 `@arco-themes/vue-pangea-3-linear ^1.0.11`、`@arco-iconbox/vue-pangea-mobile ^1.0.24`） | 已核对 | 未实测（任务 5 在原样副本中实测） |
-| React 通用起步工程 | `HisenseUED/hisense-shadcn-react`（https://github.com/HisenseUED/hisense-shadcn-react），标签 `v0.1.0`，commit `38bcb41` | Vite + React 19 + TypeScript + Tailwind CSS 3.4 + shadcn/ui（new-york，18 个组件源码随仓库）；teal 主题（主色 teal-700）；`npm run gate` 含类型检查、禁止写死色值、构建 | 0.1.0 | 已核对（2026-12-06） | 已实测：`npm ci`、`npm run gate` 退出码 0；示例页截图与键盘 Tab 抽查通过 |
-| 智能体产品脚手架 | `agent-ued-guide`：`skills/pangea-design-ai/templates/immersive-starter`、`copilot-starter` | React 19 + Vite 8 + Tailwind v4 + shadcn（Base UI） | `a757dda`（v1.1.0） | 已核对 | 未实测 |
+| React 通用原型基础 | `HisenseUED/hisense-common-shadcn`（https://github.com/HisenseUED/hisense-common-shadcn），标签 `v2.0.0`，commit `dcaa7cc`；skill 目录 `skills/hisense-common-shadcn`（旧名 `pangea-design-ai`，已更名） | Vite 8 + React 19 + TypeScript + Tailwind CSS v4 + shadcn（base-nova，Base UI）+ recharts + lucide；四套模板：`classic-starter`（传统应用）、`immersive-starter`、`copilot-starter`（AI 与混合形态）、`mobile-starter`（移动独立应用）；主色 teal-600，白字主按钮约 3.66:1 为已批准的 P-C6b 例外；各模板 `npm run gate` 含类型检查、构建、色值与对比度检查 | 2.0.0 | 已核对（2026-12-21） | 已实测：四套模板复制到仓库外 `npm ci && npm run gate` 退出码 0；classic 回归 84 项、移动端 GM 清单浏览器验证通过 |
 | 主题包与图标包 | npm 公共 registry：`@arco-themes/vue-pangea-3-linear`、`@arco-iconbox/vue-pangea-mobile`、`@arco-design/web-vue` | npm | 见脚手架 package.json | 未核验 registry 可用性 | 未实测 |
 
 产品自有资产（AskHR 的组件与场景、信小递的 `ui.css` 与组件库、盘古3.0 的页面模板与组件文档）不在本表，见各产品接入卡。

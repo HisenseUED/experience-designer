@@ -6,6 +6,9 @@
 
 ## [Unreleased]
 
+### Changed
+- 方向 B（风格探索）改为引用 [hisense-common-shadcn](https://github.com/HisenseUED/hisense-common-shadcn) v2.0.0（原 hisense-shadcn-react 与 pangea-design-ai 合并更名）：Tailwind v4 + shadcn（Base UI），按应用类型选 `classic-starter`、`immersive-starter`、`copilot-starter` 或 `mobile-starter`；主色改为 teal-600，白字主按钮对比度约 3.66:1，登记为已批准的 P-C6b 例外。公共资产、规则来源 S-PGA 与 README 克隆命令同步更新。
+
 ## [0.5.0] - 2026-12-06
 能力迭代：方向 B（风格探索）有了标准起步工程。发布记录见 [releases/0.5.0.md](releases/0.5.0.md)。
 

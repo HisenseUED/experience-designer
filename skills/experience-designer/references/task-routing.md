@@ -58,7 +58,7 @@
 | 方向 | 适用 | 做法 | 规则与限制 |
 |---|---|---|---|
 | A. 借用已接入产品的组件与工程 | 场景形态与某个已接入产品一致：中后台业务系统 → 盘古3.0（`pangea-vue`）；智能体产品 → AskHR（`askhr`）。其他已接入产品按其接入卡“形态”判断，形态不一致的不推荐 | 按该产品接入卡的脚手架或工程起步，在新的交付位置建工程（不改该产品的仓库与分支）；使用其组件、页面模板、取值和检查命令；借用 AskHR 时复制工程后删去 HR 业务场景与数据，只保留工作台框架与组件 | 该产品的技术与视觉约束照样遵守（如盘古3.0 的主题变量，P-C2、P-C9 适用）；该产品的业务规则、角色与数据口径不适用。记为“借用 <product_id> 组件，未采用其产品规则” |
-| B. 风格探索：shadcn + Tailwind | 用户想探索新风格，或场景与已接入产品都不匹配 | 以 [公共资产](public-assets.md) 登记的 React 通用起步工程（`hisense-shadcn-react`，固定版本）复制起步：Vite + React + TypeScript + Tailwind v3 + shadcn，主题 teal（F-C2，非文字色面用 teal-600 `#009689`，正文链接和白字主按钮用 teal-700 `#00786F`，满足 P-C6b）；用它预置的 shadcn 组件，缺的按其 README 补，不手写基础控件；运行它的 `npm run gate` | 不使用已接入产品的组件与规则；P-C2、P-C9 不适用；F-C1 按冲突 ① 的裁决处理；需要安装依赖，写进确认单 |
+| B. 风格探索：shadcn + Tailwind | 用户想探索新风格，或场景与已接入产品都不匹配 | 以 [公共资产](public-assets.md) 登记的 React 通用原型基础（`hisense-common-shadcn`，固定版本）复制起步：按应用类型选模板——传统应用 `classic-starter`、AI 沉浸式 `immersive-starter`、AI 助手式或混合形态 `copilot-starter`、移动独立应用 `mobile-starter`；Vite + React + TypeScript + Tailwind v4 + shadcn（Base UI），主题 teal（F-C2，主色 teal-600 `#009689`）；用模板预置的组件，缺的按其 README 从官方 registry 补，不手写基础控件；按该 skill 的选型、需求确认与质量门禁执行，运行模板的 `npm run gate` | 不使用已接入产品的组件与规则；P-C2、P-C9 不适用；F-C1 按冲突 ① 的裁决处理；主色 teal-600 上的白字对比度约 3.66:1，是 2026-12-21 批准的 P-C6b 例外（主按钮文字，见 [公共资产](public-assets.md)），其余文字仍按 P-C6b；需要安装依赖，写进确认单 |
 | C. 单文件 HTML | 用户明确要 HTML，或只要快速出一个可点的演示 | 一个 HTML 文件（内联脚本与模拟数据），取值与组件样式用 [公共资产](public-assets.md) 的 Pangea 通用取值（`tokens.css`、`pangea-ui.css`），不安装依赖 | 用了 Pangea 取值，P-C2、P-C9 适用；表单、下拉、日期、菜单等控件细节不如 A、B，确认单里写明这一点 |
 
 推荐顺序：用户说了 HTML → C；用户说要探索风格 → B；场景与已接入产品形态一致 → A；都不满足 → B。三个方向都不改变确认单、走查与验收流程；走查的机检按所选方向执行（A 用该产品的检查命令，B 用起步工程的 `npm run gate`，C 写“无产品机检”）。品牌标识在三个方向中都只用标准文件（F-B1）。
