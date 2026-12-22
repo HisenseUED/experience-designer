@@ -20,7 +20,7 @@
 
 | 产品名称 | 使用入口 | 附件 |
 |---|---|---|
-| 智能体通用 | https://github.com/HisenseUED/hisense-common-shadcn/tree/main/skills/hisense-common-shadcn（2026-12-22 由原 pangea-design-ai 地址更新） | 无 |
+| 通用原型（shadcn） | https://github.com/HisenseUED/hisense-common-shadcn/tree/main/skills/hisense-common-shadcn（2026-12-22 由“智能体通用 / pangea-design-ai”更新） | 无 |
 | 大麦卖点包装 | 未登记 | dama-packaging-ui-skill.zip |
 | 信连心 | 未登记 | hcrm-ui-skill.zip |
 | MOM工作台 | 未登记 | mom2-prototype-skill-v0.1.0.zip |
