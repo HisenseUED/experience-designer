@@ -8,6 +8,7 @@
 |---|---|---|---|---|---|---|---|
 | `askhr` | AskHR（HiHR 企业人资 AI 工作台） | 智能体（Agent + 业务页 Copilot） | [askhr](products/askhr.md) | 有缺口 | 可解析 | 未运行 | 未检查 |
 | `pangea-vue` | 盘古3.0（中后台通用） | PC 中后台 Web（Vue 3 + Arco） | [pangea-vue](products/pangea-vue.md) | 有缺口 | 可解析 | 未运行 | 未检查 |
+| `himate` | HiMate（企业 AI 工作台） | 智能体（沉浸式工作台，桌面 + 移动两端） | [himate](products/himate.md) | 有缺口 | 可解析 | 通过 | 未检查 |
 | `xinxiaodi` | 信小递（司机端 / 管理端） | 移动端微信小程序，HTML 原型 | [xinxiaodi](products/xinxiaodi.md) | 有缺口 | 可解析 | 未运行 | 未检查 |
 
 ## 暂无 Skill

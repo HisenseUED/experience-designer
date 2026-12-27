@@ -5,9 +5,14 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号规则见 [CONTRIBUTING.md](CONTRIBUTING.md#版本规则)。
 
 ## [Unreleased]
+## [0.6.0] - 2026-12-27
+能力迭代：接入 HiMate；方向 B 起步模板改为 hisense-common-shadcn。发布记录见 [releases/0.6.0.md](releases/0.6.0.md)。
+
+### Added
+- 新增 HiMate 产品接入卡（`himate`，`HisenseUED/himate` @ `ef398da`）：企业 AI 工作台，桌面与移动两端，基于 hisense-common-shadcn v2.0.2；产品目录、README 产品表与克隆命令同步。无接入卡的新智能体产品在方向 A 中优先借用 HiMate，人资领域借用 AskHR。
 
 ### Changed
-- 方向 B（风格探索）改为引用 [hisense-common-shadcn](https://github.com/HisenseUED/hisense-common-shadcn) v2.0.0（原 hisense-shadcn-react 与 pangea-design-ai 合并更名）：Tailwind v4 + shadcn（Base UI），按应用类型选 `classic-starter`、`immersive-starter`、`copilot-starter` 或 `mobile-starter`；主色改为 teal-600，白字主按钮对比度约 3.66:1，登记为已批准的 P-C6b 例外。公共资产、规则来源 S-PGA 与 README 克隆命令同步更新。
+- 方向 B（风格探索）改为引用 [hisense-common-shadcn](https://github.com/HisenseUED/hisense-common-shadcn) v2.0.2（原 hisense-shadcn-react 与 pangea-design-ai 合并更名）：Tailwind v4 + shadcn（Base UI），按应用类型选 `classic-starter`、`immersive-starter`、`copilot-starter` 或 `mobile-starter`；主色改为 teal-600，白字主按钮对比度约 3.66:1，登记为已批准的 P-C6b 例外。公共资产、规则来源 S-PGA 与 README 克隆命令同步更新。
 
 ## [0.5.0] - 2026-12-06
 能力迭代：方向 B（风格探索）有了标准起步工程。发布记录见 [releases/0.5.0.md](releases/0.5.0.md)。
