@@ -5,10 +5,16 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号规则见 [CONTRIBUTING.md](CONTRIBUTING.md#版本规则)。
 
 ## [Unreleased]
+
+## [0.9.0] - 2026-12-29
+新增三款产品，接入映射均已确认。支持范围、实测结果与限制见 [releases/0.9.0.md](releases/0.9.0.md)。
 ### Added
 - 接入数字化门店AI+（`digistore-ai`，[HisenseUED/DigiStoreAI](https://github.com/HisenseUED/DigiStoreAI) @ `a3b3642`，hidigistore-prototype v1.0.0）。支持直接预览原样 demo，页面改动先确认方案，按角色和 540px 断点检查 PC 与移动端。原版数字化门店仍为独立候选。
 - 接入海外投放助手（`hilnsight`，[HisenseUED/Hilnsight](https://github.com/HisenseUED/Hilnsight) @ `29da327`，hilnsight-prototype v1.0.0）。支持投放工作台和管理中心，包含对话内图表、全量数据与高风险操作确认。原候选“海外智能投放助手”作为别名。
 - 接入 GTM 竞价策略助手（`gtm`，[HisenseUED/GTM](https://github.com/HisenseUED/GTM) @ `81232ee`，gtm-bidding-prototype v1.1.0）。支持商品价格巡检、竞品监控、每日重点工作与 AI 问数，提供 PC 与移动 H5 模板。完整工程预览需要内网私有依赖。
+
+### Changed
+- 入口按接入卡判断页面改动是否需先确认，以及能否直接预览现有演示。《快速上手》列出八款产品并链接各自的接入卡。
 
 ## [0.8.1] - 2026-12-29
 问题修复：MSC 与信小递产品仓库修复后更新固定版本。发布记录见 [releases/0.8.1.md](releases/0.8.1.md)。
