@@ -1,5 +1,5 @@
 # 规则索引
-> 索引版本：2026-11-29 批准版（2026-12-03 补充冲突裁决 ⑪，2026-12-05 对照微信官方文档修订其限制清单；只限定适用范围，不增删规则、不改级别）。任务记录引用规则时写“rule-index 2026-11-29 批准版”；规则增删或改级别时更新此版本号并记入 CHANGELOG。
+> 索引版本：2026-12-28 维护稿，新增 W-01 待批准。既有规则沿用 2026-11-29 批准版（2026-12-03 补充冲突裁决 ⑪，2026-12-05 对照微信官方文档修订其限制清单；只限定适用范围，不增删规则、不改级别）。任务记录引用规则时注明所用版本及条目状态；规则增删或改级别时更新此版本号并记入 CHANGELOG。
 
 > 状态：2026-11-29 经批准人（用户，团队负责人，D-08）批准，冲突按推荐裁决。只有状态为“已批准（强制）”的条目可在走查中按“规则违反”定级，其余按“设计建议”。本索引只登记摘要、来源和状态，规则正文以“来源”列指向的唯一位置为准，不在此复制。
 
@@ -27,6 +27,7 @@
 | S-PGU | 仓库 `HisenseUED/pangea-design-skill`，`skills/pangea-design-universal` | v0.2.0，commit `c20be4a`；取值事实源为主题包 `@arco-themes/vue-pangea-3-linear` v1.0.11 | 本地候选规范，集团授权范围未证实。正文：`references/design-core.md`（C1–C10）、`interaction.md`（I1–I12）、`components.md`、`brand.md`、`icons.md` |
 | S-AGENT | 飞书《智能体产品交互设计指南》 https://hisense.feishu.cn/wiki/RmSbwHgfuiUyMrkNoi4cJCBsnQg （文档 `ImHkdDHMKoS1A7xFrQrcxdj1nlb`） | revision 6277（2026-11-29 读取） | 集团已发布的通用指南，**智能体产品规则的权威来源**（2026-11-29 用户确认）。附录 B 自查清单的离线快照见 [checklists/agent-self-check.md](checklists/agent-self-check.md) |
 | S-PGA | 仓库 `HisenseUED/hisense-common-shadcn`，`skills/hisense-common-shadcn/references/design.md`（由 pangea-design-ai 更名） | v2.0.2，commit `49ab67f`（2026-12-22 由 v2.0.0 升级） | **实现参考，不再作为规则来源**。它基于指南 V1.4 合并改写，早于 S-AGENT 当前版本（见冲突 ⑨）；可参考其 React 沉浸式、Copilot 的具体数值与契约。原仓库 `ysredcity/pangea-design-ai` 停止更新；飞书清单登记的仍是旧地址 |
+| S-WEB | [Web 对话框高度与抽屉](quality-baseline.md#web-对话框高度与抽屉) | 2026-12-28 维护稿 | 用户提出对话框高度上限及抽屉替代要求，具体阈值待确认 |
 | S-VERCEL | Vercel Web Interface Guidelines https://vercel.com/design/guidelines | 持续更新的页面，2026-11-29 访问 | **不单独登记条目**。它是 S-PGU `interaction.md`（I1–I12）的上游，S-PGU 已吸收其中与技术栈无关的通用条目，并在“未采纳的条目”中写明了因冲突或不通用而不采用的部分（如 APCA、多层阴影、英文 Title Case）。仅作来源注明（2026-11-29 用户确认） |
 
 来源仓库的本机位置在任务 5.3 登记到 `~/.experience-designer/products.md` 的“来源”段。产品自有规则（组件、页面、产品约束）不在本索引，见各产品接入卡。
@@ -51,6 +52,12 @@
 | F-B2 | 除联合项目（非甲乙方关系）外，不得出现海信以外的品牌标识 | S-BRAND“LOGO” | 通用 | 强制 | 已批准（强制） |
 | F-B3 | 品牌标识按《海信集团VI手册》合规使用 | S-BRAND | 通用 | 强制 | 已批准（强制）（VI 手册未取得，见缺口） |
 | F-B4 | 网站图标可按产品设计，没有特殊需求用默认 | S-BRAND“favicon.ico” | Web | 建议 | 已批准（建议） |
+
+### 跨产品 Web 交互
+
+| rule_id | 摘要 | 正文 | 适用 | 拟定级别 | 状态 |
+|---|---|---|---|---|---|
+| W-01 | 对话框完整高度超过 `min(80dvh, 640px)` 时使用抽屉 | S-WEB | Web 产品与原型，含移动 Web | 强制 | 待批准 |
 
 ## 4. 设计规则与取值（Pangea 通用版）
 

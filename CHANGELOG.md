@@ -5,6 +5,9 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号规则见 [CONTRIBUTING.md](CONTRIBUTING.md#版本规则)。
 
 ## [Unreleased]
+### Changed
+- 新增跨产品 Web 对话框高度规则 W-01，超限时用抽屉。阈值待批准，走查按设计建议记录。
+
 ## [0.6.0] - 2026-12-27
 能力迭代：接入 HiMate；方向 B 起步模板改为 hisense-common-shadcn。发布记录见 [releases/0.6.0.md](releases/0.6.0.md)。
 

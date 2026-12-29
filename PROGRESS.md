@@ -1,10 +1,11 @@
 # experience-designer 开发进度
 
-最后更新：2026-12-03（Kiro IDE · Claude Sonnet 5.5）
+最后更新：2026-12-28（Codex）
 
 执行依据：[第一阶段开发方案 v2.3](docs/plans/2026-11-28-phase1-development-plan.md)。本文件只记状态与指向，格式见方案附录 C。
 
 ## 当前
+- 维护事项：跨产品 Web 对话框高度规则 W-01 已登记，阈值待批准。
 - 当前任务：第一阶段收尾与优化：方向 B（shadcn + Tailwind）真实构建验证
 - 状态：执行中
 - 下一步：用合成新产品场景走完确认单 → 构建 → 走查，验证方向 B；之后按用户决定推进知识线（知识维护人、首批领域、React 组件基线）
@@ -98,3 +99,4 @@
 - 2026-12-18 HiMate 仓库整体转移到 HisenseUED（保持公开，`0141358` 推送地址更新）；新建 HiMate 接入卡 `references/products/himate.md`（固定 `ef398da`，Skill 0.2.0；gate 退出码 0），映射已于 2026-12-22 由用户确认，references 多数只按标题归类。方向 A 智能体优先借用 HiMate。公共资产缺口已在 0.6.0 解决。
 
 - 2026-12-27 发布 0.6.0。公共资产 React 通用原型基础由 hisense-common-shadcn v2.0.0（`dcaa7cc`）升到 v2.0.2（`49ab67f`），与 HiMate 基准一致；维护者把 v2.0.2 四套模板（classic / immersive / copilot / mobile）复制到仓库外，`npm ci && npm run gate` 均退出码 0。旧“智能体产品脚手架”（pangea-design-ai）的使用限制改为 React 通用原型基础的适用范围。HiMate 接入卡映射已确认。未用 v2.0.2 重跑方向 B 真实构建，也未实测借用 HiMate 的方向 A。
+- 2026-12-28 按用户要求将对话框超限改用抽屉写入规则索引、质量基线和走查方法。建议上限 `min(80dvh, 640px)`，待批准。
