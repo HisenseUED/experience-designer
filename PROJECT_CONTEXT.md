@@ -49,7 +49,8 @@
 | D-22 | 产品 Skill 仓库分开管理、统一放进团队组织，用户为负责人并取得写权限；转移仓库与权限由用户操作，不阻塞第一阶段 | 2026-11-30 |
 | EV-01 | AskHR 真实迭代（漏斗“分析转化瓶颈”入口，含 Copilot 场景）用户签收；F-001 按推荐口径；F-003 全局补播放执行过程；代码在 `user/yangshuo` 工作区未提交 | 2026-12-01 |
 | D-15 | 测试用例、测试工程、测试结果统一放仓库内 `tests/`，`tests/` 不入 Git；会议室预约系统工程为 `tests/projects/meeting-room-booking/`，自带本地 Git 仅用于看差异 | 2026-11-28 |
-| D-06 | 信小递 Skill 以 `xueting2026/xinxiaodi_design_skill` 为准（11-28 HEAD 72d230c），不再使用本地 `hx_design_system` | 2026-11-28 |
+| D-06 | （已由 D-26 取代）信小递 Skill 以 `xueting2026/xinxiaodi_design_skill` 为准（11-28 HEAD 72d230c），不再使用本地 `hx_design_system` | 2026-11-28 |
+| D-26 | 信小递 Skill 改以 `HisenseUED/XinXiaodi-Design`（Skill 在仓库根目录，固定 `1c2e562`）为准，旧仓库不再作为来源；管理端纳入接入范围 | 2026-12-29 |
 | D-12 | 盘古3.0 用 `project-starter` 新建“会议室预约系统”首版页面验证，走《界面架构需求文档》闸门 | 2026-11-28 |
 | D-13 | Copilot 形态由 AskHR“业务页触发 Copilot 预填、用户发送后执行”覆盖 | 2026-11-28 |
 | D-14 | SRM 暂无 Skill，本阶段不接入，目录中登记为“暂无 Skill” | 2026-11-28 |

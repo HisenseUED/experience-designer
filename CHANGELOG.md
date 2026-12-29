@@ -5,6 +5,12 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号规则见 [CONTRIBUTING.md](CONTRIBUTING.md#版本规则)。
 
 ## [Unreleased]
+## [0.8.0] - 2026-12-29
+能力迭代：接入 MSC；信小递改用新仓库并纳入管理端。发布记录见 [releases/0.8.0.md](releases/0.8.0.md)。
+### Added
+- 新增 MSC 产品接入卡（`msc`，[HisenseUED/MSC](https://github.com/HisenseUED/MSC) @ `bf8de32`，pangea-msc-vue v1.4.0）：PC 中后台（Vue 3 + Arco + Pangea，MSC 定制样式）与结算中心移动端（Vant 4），按订单、样机管理、素材、结算中心选参考模板，PM 默认交付单个 HTML。产品目录启用并移除两条 MSC 候选，盘古3.0 接入卡补充与 MSC 的区分，README 产品表与手动准备命令同步。
+### Changed
+- 信小递接入卡来源改为 [HisenseUED/XinXiaodi-Design](https://github.com/HisenseUED/XinXiaodi-Design) @ `1c2e562`（Skill 在仓库根目录，取代 `xueting2026/xinxiaodi_design_skill`）；管理端纳入接入范围，新增订单、运单、调度单、回单上传的列表、详情与弹窗底板和绿头筛选栏组件。校验命令路径改为 `scripts/verify-prototype.mjs`。README 产品表与手动准备命令同步。
 ## [0.7.0] - 2026-12-29
 能力迭代：首次资料准备由入口代做，安装简化为一步；调整新产品实现方向的顺序与名称；新增快速上手。发布记录见 [releases/0.7.0.md](releases/0.7.0.md)。
 ### Added

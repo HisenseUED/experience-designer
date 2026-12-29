@@ -6,7 +6,7 @@
 |---|---|
 | product_id | `pangea-vue` |
 | display_name | 盘古3.0（中后台通用，Pangea Design Vue） |
-| aliases | 盘古3.0、Pangea Vue、pangea-design-vue、中后台通用。仅在用户指定，或工程依赖 `@arco-themes/vue-pangea-3-linear` 时匹配；不因“中后台”字样自动匹配 |
+| aliases | 盘古3.0、Pangea Vue、pangea-design-vue、中后台通用。仅在用户指定，或工程依赖 `@arco-themes/vue-pangea-3-linear` 时匹配；不因“中后台”字样自动匹配。用户提到 MSC 及其别名、或工程含 `src/components/msc/` 时按 [MSC](msc.md) 接入卡，不按本卡 |
 | 形态 | 通用 B 端/中后台 Web 前端：Vue 3 + Vite + TypeScript + Arco Design Vue + Pangea 主题包；纯前端，不涉及后端；不是某个具体业务产品 |
 | 端/角色范围 | PC 端。使用者两类：PM（mock 数据的高保真 demo）与开发工程师（对接既有接口） |
 | 来源仓库 | https://github.com/HisenseUED/pangea-design-skill ；Skill 路径 `skills/pangea-design-vue` |

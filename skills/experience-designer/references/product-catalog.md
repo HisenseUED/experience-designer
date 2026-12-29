@@ -9,6 +9,7 @@
 | `askhr` | AskHR（HiHR 企业人资 AI 工作台） | 智能体（Agent + 业务页 Copilot） | [askhr](products/askhr.md) | 有缺口 | 可解析 | 未运行 | 未检查 |
 | `pangea-vue` | 盘古3.0（中后台通用） | PC 中后台 Web（Vue 3 + Arco） | [pangea-vue](products/pangea-vue.md) | 有缺口 | 可解析 | 未运行 | 未检查 |
 | `himate` | HiMate（企业 AI 工作台） | 智能体（沉浸式工作台，桌面 + 移动两端） | [himate](products/himate.md) | 有缺口 | 可解析 | 通过 | 未检查 |
+| `msc` | MSC（全球营销技术云平台） | PC 中后台 Web（Vue 3 + Arco + Pangea，MSC 定制）；结算中心移动端 H5（Vant 4） | [msc](products/msc.md) | 有缺口 | 可解析 | 部分通过 | 未检查 |
 | `xinxiaodi` | 信小递（司机端 / 管理端） | 移动端微信小程序，HTML 原型 | [xinxiaodi](products/xinxiaodi.md) | 有缺口 | 可解析 | 未运行 | 未检查 |
 
 ## 暂无 Skill
@@ -30,7 +31,6 @@
 | 采购资源助理-AI工作台 | 未登记 | SRM-Agent Skill.zip |
 | 海外智能投放助手 | https://github.com/xueting2026/hilnsight-prototype-skill.git | hilnsight-prototype-skill.zip |
 | 海外版访客预约 | https://github.com/infproao/Visitor-Appointment.git | overseas-visitor-appointment-components.zip |
-| MSC-结算中心（移动端） | 未登记 | msc-settlement-prototype-skill-v0.1.zip |
 | 数字化门店 | https://github.com/goodz857805-sudo/DigitalShop/tree/main/DigitalShop | skills-DigitalShop.zip |
 | 空气事业部会议大屏 | 未登记 | huiyidaping-v4.zip |
 | 订单全流程交付助手 | 未登记 | order-fulfillment-prototype-skill.zip |
@@ -41,9 +41,8 @@
 | 信天翁移动端 | 未登记 | skills.zip |
 | 海信爱家 | 未登记 | 海信爱家原型Skill.zip |
 | VOC PC端 | 未登记 | voc-skill.zip |
-| MSC | https://github.com/xueting2026/pangea-msc-vue.git | pangea-msc-vue-skill.zip |
 | HiHub | 未登记 | hihub_ui_design_skill.zip |
 | 海信商城 | 未登记 | hishop_ui_design_skill.zip |
 | 海信审计智能体 | 未登记 | hiaudit_design_skill.zip |
 
-候选条目启用前须：确认来源与版本、建立接入卡与映射表、实测工程命令。清单中登记的负责人只在维护者本机保留，不入库；登记不代表已联系或已同意接入。
+2026-12-29 起 MSC 与“MSC-结算中心（移动端）”已合并为已启用的 `msc`（`HisenseUED/MSC`），从候选移除。候选条目启用前须：确认来源与版本、建立接入卡与映射表、实测工程命令。清单中登记的负责人只在维护者本机保留，不入库；登记不代表已联系或已同意接入。

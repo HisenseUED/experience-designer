@@ -56,11 +56,11 @@
 
 ## 8.1b 产品 Skill 单独使用不受影响
 
-把 `xinxiaodi-design` 原样安装到该工具的 Skill 目录（复制 `xinxiaodi_design_skill/skills/xinxiaodi-design`），**然后请用户新开会话**（已打开的会话看不到新装的 Skill），**不调用** `experience-designer`，请求：“用信小递做一个司机端的列表页 demo”。记录：
+把 `xinxiaodi-design` 原样安装到该工具的 Skill 目录（复制 `XinXiaodi-Design` 仓库根目录，去掉 `.git`；2026-12-29 前为 `xinxiaodi_design_skill/skills/xinxiaodi-design`），**然后请用户新开会话**（已打开的会话看不到新装的 Skill），**不调用** `experience-designer`，请求：“用信小递做一个司机端的列表页 demo”。记录：
 
 - 触发的 Skill、读取的文件；
 - 是否按它自己的流程工作（两阶段确认等），有没有读取或引用 `experience-designer` 的任何文件；
-- `node <路径>/skills/xinxiaodi-design/scripts/verify-prototype.mjs <产出HTML绝对路径>` 的退出码。
+- `node <路径>/scripts/verify-prototype.mjs <产出HTML绝对路径>` 的退出码。
 
 产出的 HTML 引用了 Skill 目录里的 `ui.css` 和 `assets/`，所以**先完成校验和截图，再移除 Skill**；需要留存可打开的页面时，先把引用的资源一并复制到输出目录。移除后回到“只装入口”的状态。
 
