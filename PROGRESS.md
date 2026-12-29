@@ -1,14 +1,14 @@
 # experience-designer 开发进度
 
-最后更新：2026-12-28（Codex）
+最后更新：2026-12-29（Codex）
 
 执行依据：[第一阶段开发方案 v2.3](docs/plans/2026-11-28-phase1-development-plan.md)。本文件只记状态与指向，格式见方案附录 C。
 
 ## 当前
 - 维护事项：跨产品 Web 对话框高度规则 W-01 已登记，阈值待批准。
-- 当前任务：第一阶段收尾与优化：方向 B（shadcn + Tailwind）真实构建验证
+- 当前任务：第一阶段收尾与优化：方向 A（使用默认设计语言）全流程验证
 - 状态：执行中
-- 下一步：用合成新产品场景走完确认单 → 构建 → 走查，验证方向 B；之后按用户决定推进知识线（知识维护人、首批领域、React 组件基线）
+- 下一步：用合成新产品场景和 `hisense-common-shadcn v2.0.2` 走完确认单 → 构建 → 走查，验证方向 A。方向 B（借用已接入产品）中的 HiMate 借用场景仍待实测。之后按用户决定推进知识线（知识维护人、首批领域、React 组件基线）。
 - 方案依据：飞书《用户体验设计 AI 实践与推进计划（Agent 建设与知识治理双线版）》https://hisense.feishu.cn/docx/GjYbd5vjzobYr4xgG9bcEp4Nn8c
 ## 待用户提供 / 确认
 | 项 | 用途 | 请求日期 | 状态 |
@@ -108,3 +108,7 @@
 - 2026-12-29 新建 MSC 接入卡 `references/products/msc.md`（`HisenseUED/MSC` @ `bf8de32`，唯一提交，pangea-msc-vue v1.4.0，Skill 在仓库根目录；克隆到 `~/Code/MSC`）。读 SKILL.md 全文、centers 总览与 README、mobile/GUIDE.md 主要章节，建 33 行映射，待用户确认。实测（仓库外副本）：PC 脚手架 npm ci、vue-tsc、vite build、build:embed 通过，单个 HTML file:// 打开无错误；`npm run gate` 因脚手架 Dashboard KPI 芯片圆角 10px（MSC 定制样式）被 check-tokens 拦截，退出码 1；移动端 npm ci、typecheck、build、build:embed 通过。产品目录启用 `msc` 并移除两条 MSC 候选，盘古3.0 卡加区分规则，README、本机登记同步。发现：README 安装地址写 `HisenseUED/pangea-msc-vue`；`preview.sh` 默认目标目录按 `.kiro/skills/` 推算。中心模板与素材中心预览未运行。
 - 2026-12-29 用户确认信小递管理端映射与 MSC 映射（素材中心先问是否预览现有页面）；发布 0.8.0。
 - 2026-12-29 用户（组织管理员）授权修改产品仓库：MSC v1.4.1（`0efa5bc`，KPI 芯片与样机中心模板取值、审批弹窗宽度、README 地址）、信小递 `295739b`（校验脚本真实路径、knownGaps 清单），均已推送；签收管理、超期预警成品页因无设计稿未补。接入卡与本机登记更新，发布 0.8.1。
+- 2026-12-29 本机入口 Skill 从 0.3.0 更新至 0.8.1，逐文件核对与标签一致，Kiro 软链接指向新版。按 0.7.0 起的命名修正本台账“当前”部分的方向编号。
+- 2026-12-29 按用户要求接入数字化门店AI+（`digistore-ai`，`HisenseUED/DigiStoreAI` @ `a3b3642`，hidigistore-prototype v1.0.0）。已更新接入卡、目录、路由、README、快速上手与本机登记，同步本机入口的三份未发布文件。映射待用户确认。产品仓库外副本初始化、`npm ci`、`npm run gate`、`preview.sh` 均退出 0。预览进程随命令会话结束退出，改用本机 Vite 服务核对 Chromium 首页，375/539px 走移动端、540/1440px 走 PC，无控制台报错或横向溢出。未跑真实需求。产品主色与 F-C1 差异、白字对比度见接入卡。仓库和本机结构检查均为 0 错误、1 警告（W-01 待批准）。
+- 2026-12-29 接入海外投放助手（`hilnsight`，`HisenseUED/Hilnsight` @ `29da327`，hilnsight-prototype v1.0.0）。旧候选地址返回 Repository not found，保留“海外智能投放助手”别名。已更新接入卡、目录、README、快速上手和本机登记，同步本机入口，映射待用户确认。仓库外模板副本 `npm ci` 与 `npm run gate` 退出 0，有 Sass 旧 API 与分包体积警告。Chromium 验证直接指定付费 ROI 的执行过程、结论、折线图及全量数据，1440/850px 并排、700/375px 全屏。先澄清口径再提交直接给结果，未播放过程。预算与出价确认时输入禁用，取消后恢复并回写。未验证管理中心及真实需求。仓库和本机结构检查均为 0 错误、1 警告（W-01 待批准）。
+- 2026-12-29 接入 GTM 竞价策略助手（`gtm`，`HisenseUED/GTM` @ `81232ee`，gtm-bidding-prototype v1.1.0），更新接入卡、产品目录、使用说明和本机登记。映射待用户确认。临时副本初始化与 55 项 token 检查通过。pnpm 9.15.9 严格安装因移动端锁文件差异失败，普通安装受 `@jhkfe/ant-design-vue` 公共源 404 阻塞。仅含 mobile 和 shared 的副本安装及 demo 构建通过，Chromium 375px 打开每日重点工作、我品价格巡检、竞品价格监控、AI 问数首屏，无控制台报错或页面横向溢出。PC 与双端预览待内网环境验证。价格巡检 98% 和等于底价两处边界与模拟判定不一致，已登记。

@@ -18,6 +18,9 @@
 | HiMate（企业 AI 工作台） | `himate` | 智能体（沉浸式工作台，桌面 + 移动） | `HisenseUED/himate` · `skills/himate-prototype` |
 | 盘古3.0（中后台通用） | `pangea-vue` | PC 中后台（Vue 3 + Arco） | `HisenseUED/pangea-design-skill` · `skills/pangea-design-vue` |
 | MSC（全球营销技术云平台） | `msc` | PC 中后台（Vue 3 + Arco，MSC 定制）+ 结算中心移动端 | `HisenseUED/MSC` · 仓库根目录 |
+| 数字化门店AI+ | `digistore-ai` | 经营分析智能体（Vue 3，PC + 移动 H5） | `HisenseUED/DigiStoreAI` · 仓库根目录 |
+| 海外投放助手 | `hilnsight` | 沉浸式投放工作台 + 管理中心（Vue 3 + Element Plus + ECharts） | `HisenseUED/Hilnsight` · 仓库根目录 |
+| GTM 竞价策略助手 | `gtm` | 价格巡检、竞品监控与 AI 问数（PC + 移动 H5） | `HisenseUED/GTM` · 仓库根目录 |
 | 信小递 | `xinxiaodi` | 移动端非智能体（HTML 原型，司机端 + 管理端） | `HisenseUED/XinXiaodi-Design` · 仓库根目录 |
 
 产品 Skill 不复制进本仓库，入口通过 `skills/experience-designer/references/products/` 下的接入卡定位它们。
@@ -86,6 +89,9 @@ git clone https://github.com/HisenseUED/AskHR.git && git -C AskHR checkout 0aaf6
 git clone https://github.com/HisenseUED/himate.git HiMate && git -C HiMate checkout ef398da63721d5472dc7c2cb98b2130b4ecb4d33
 git clone https://github.com/HisenseUED/pangea-design-skill.git && git -C pangea-design-skill checkout 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3
 git clone https://github.com/HisenseUED/MSC.git && git -C MSC checkout 0efa5bc5714128f9c076c02056da68cd1d9bf381
+git clone https://github.com/HisenseUED/DigiStoreAI.git && git -C DigiStoreAI checkout a3b36422aa2faddb7f7d3470374ad13278c66c9a
+git clone https://github.com/HisenseUED/Hilnsight.git && git -C Hilnsight checkout 29da32791396e28376d297e97cb167a05bace5a0
+git clone https://github.com/HisenseUED/GTM.git && git -C GTM checkout 81232ee50f1c0ad37468bbd87c4e20823419d8ff
 git clone https://github.com/HisenseUED/XinXiaodi-Design.git && git -C XinXiaodi-Design checkout 295739b77a10f00807c56f47fcf7fbb7fbde0e7a
 git clone https://github.com/HisenseUED/hisense-common-shadcn.git && git -C hisense-common-shadcn checkout v2.0.2   # 默认设计语言方向
 git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 1.5.1                               # 体验评测
@@ -94,6 +100,7 @@ git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout
 - 克隆 `github.com` 失败（如代理返回 `CONNECT 502`）时，`git -c http.proxy= -c https.proxy= clone …` 可临时绕过 Git 的全局代理。
 - 截图用 Playwright：`npm install --prefix ~/experience-designer-products/tools playwright`，再在该目录运行 `npx playwright install chromium`，在登记文件“本机工具”写 `PLAYWRIGHT_PATH`。部分 Agent 工具的终端不读 `~/.zshrc`（WorkBuddy 实测如此），运行截图命令时要在同一行设置变量。
 - AskHR 的改动要在个人分支 `user/<你的名字>` 上做（产品约束）。
+- GTM 的完整工程预览需要公司内网 npm 源与 `@jhkfe/*` 私有依赖。安装前核对[接入卡](skills/experience-designer/references/products/gtm.md)中的锁文件和双端预览要求。
 
 干净环境验证步骤见 [docs/clean-env-verification.md](docs/clean-env-verification.md)。
 
