@@ -85,7 +85,7 @@ git clone https://github.com/HisenseUED/AskHR.git && git -C AskHR checkout 0aaf6
 git clone https://github.com/HisenseUED/himate.git HiMate && git -C HiMate checkout ef398da63721d5472dc7c2cb98b2130b4ecb4d33
 git clone https://github.com/HisenseUED/pangea-design-skill.git && git -C pangea-design-skill checkout 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3
 git clone https://github.com/xueting2026/xinxiaodi_design_skill.git && git -C xinxiaodi_design_skill checkout 72d230c12a00509bc57c2aa6bd6675dcf35e3980
-git clone https://github.com/HisenseUED/hisense-common-shadcn.git && git -C hisense-common-shadcn checkout v2.0.2   # 风格探索方向
+git clone https://github.com/HisenseUED/hisense-common-shadcn.git && git -C hisense-common-shadcn checkout v2.0.2   # 默认设计语言方向
 git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 1.5.1                               # 体验评测
 ```
 

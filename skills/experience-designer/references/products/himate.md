@@ -69,7 +69,7 @@
 | 检查与截图脚本 | skills/himate-prototype/scripts/check-context.mjs、shoot.mjs、shoot.config.json | 专项工具 | 见检查命令字段；`shoot.mjs` 需要 Playwright，找不到时入口征得用户同意后安装（[资料准备](../../methods/product-assets.md)），不同意则截图记为未验证 |
 | 运营 Banner Skill | skills/himate-banner/ | 不适用 | 专家市场运营素材制作，不属于原型迭代 |
 
-## 作为“方向 A”借用时
+## 作为“方向 B”借用时
 
 无接入卡的新智能体产品选择借用 HiMate 时：按 task-routing 第 6 节在新的交付位置建工程，不改本仓库；只借用 HiMate 的工作台框架、组件与检查方式，删去其专家、推荐指令、预置会话等业务数据；业务规则（`rules/` 中的产品内容）不适用。借用时优先只取桌面端（`apps/desktop-web`），需要移动端时另行在确认单写明。
 
@@ -78,5 +78,5 @@
 1. references 与 `rules/` 多个文件只按标题归类，首次经入口任务前对用到的模块通读复核。
 2. 映射表已由用户确认（2026-12-22）。
 3. 预览服务与 `shoot.mjs` 本次未运行；`check-context.mjs` 提示“移动 Composer”参照需复核（产品侧事项）。
-4. 作为方向 A 借用的工作量（删减业务数据、只取桌面端）未经真实构建验证。
+4. 作为方向 B 借用的工作量（删减业务数据、只取桌面端）未经真实构建验证。
 5. 已解决（2026-12-22）：公共资产的 React 通用原型基础已登记 hisense-common-shadcn v2.0.2，与 HiMate 基准一致；旧“智能体产品脚手架”（pangea-design-ai）已由它取代。

@@ -30,14 +30,14 @@
 
    | 用到时 | 资料 | 来源与版本 | 目录名 | 登记到 |
    |---|---|---|---|---|
-   | 产品任务；方向 A 借用该产品 | 产品仓库 | 接入卡“来源仓库”“固定 commit” | 仓库名（himate 用 `HiMate`） | 产品 |
-   | 方向 B | React 通用原型基础 | [公共资产](../references/public-assets.md)登记的标签 | `hisense-common-shadcn` | 公共资产 |
+   | 产品任务；方向 B 借用该产品 | 产品仓库 | 接入卡“来源仓库”“固定 commit” | 仓库名（himate 用 `HiMate`） | 产品 |
+   | 方向 A（默认设计语言） | React 通用原型基础 | [公共资产](../references/public-assets.md)登记的标签 | `hisense-common-shadcn` | 公共资产 |
    | 方向 C；读取 S-PGU 规则正文 | `HisenseUED/pangea-design-skill` | pangea-vue 接入卡的固定 commit（与 pangea-vue 共用一份） | `pangea-design-skill` | 产品（pangea-vue）、规则来源（S-PGU，路径加 `skills/pangea-design-universal`） |
    | 体验评测 | UEDJudge | [UEDJudge 接入卡](../references/specialists/ued-judge.md)的固定版本 | `UEDJudge` | 专业 Skill |
    | 截图 | Playwright | 当前稳定版 | `tools/` | 本机工具（`PLAYWRIGHT_PATH`） |
 
    - 当前工作区就是所需仓库（远端地址与来源一致）时，直接登记当前路径与 commit，不再下载。
-   - 否则先问用户一次：说明要下载什么、放在哪、下载后有什么不同，例如“这个产品的规范还没下载，我下载到 `~/experience-designer-products/`，这次就能按它的规范做。可以吗？”然后结束本轮回复，等答复。确认单里已写明并经用户确认的下载（如方向 B），以及同一会话里用户已同意过的准备，不再重复问。
+   - 否则先问用户一次：说明要下载什么、放在哪、下载后有什么不同，例如“这个产品的规范还没下载，我下载到 `~/experience-designer-products/`，这次就能按它的规范做。可以吗？”然后结束本轮回复，等答复。确认单里已写明并经用户确认的下载（如方向 A），以及同一会话里用户已同意过的准备，不再重复问。
    - 用户同意后，在 `~/experience-designer-products/` 下执行 `git clone <来源仓库>.git <目录名>`，再 `git -C <目录名> checkout <固定 commit 或标签>`。目录已存在时不覆盖：是同一仓库就核对 commit 后登记；不是就换个目录名，并告诉用户。连接 `github.com` 失败（如代理返回 502）时，只在这条命令上加 `-c http.proxy= -c https.proxy=` 重试一次，不改全局配置。Playwright 用 `npm install --prefix ~/experience-designer-products/tools playwright`，再在该目录运行 `npx playwright install chromium`。
    - 写入本机位置文件：文件不存在时按下面的格式新建；只追加或更新本次准备的行，不改其他行；分支写 `detached`，日期写当天。
    - 产品要求在个人分支上改动时（如 AskHR），准备时不建分支；到原型构建“确认位置”时按产品约束建分支，分支名里的名字向用户问。
