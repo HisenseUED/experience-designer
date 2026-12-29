@@ -117,3 +117,4 @@
 - 2026-12-29 方向 A 验证（EV-04），沿用“门店巡店”合成输入，按 0.9.0 重新出确认单。公共资产仓库 HEAD 为 `3debf8a`，指定标签 v2.0.2 为 `49ab67f`，按标签取用。记录在 `tests/runs/20261229-new-product-01/`，待确认后构建。
 - 2026-12-29 用户确认方案后执行方向 A，初轮 v2.0.2 结果保存在 `tests/runs/20261229-new-product-01/`。用户修正版本为 v2.0.7，重新按标签 `2c1ac69` 创建独立工程 `tests/projects/store-inspection-a-v2.0.7/`，确认模板树一致。安装、gate、Chromium 六组走查通过，模板三条 lint 警告。实测低分整改、失败重试、只读回跳、纯键盘、亮暗主题和五档宽度。记录在 `tests/runs/20261229-new-product-02/`。按 D-09 仍为合成输入，待人工验收。公共资产默认登记仍为 v2.0.2。
 - 2026-12-29 推送 hisense-common-shadcn main 的 `3debf8a`，根 `npm run gate` 通过。更新本机独立安装及 Kiro，校验 571 个文件。方向 A 默认资产及 S-PGA 实现参考改用标签 v2.0.7（`2c1ac69`），四套模板仓库外独立 `npm ci` 和 `npm run gate` 均退出 0。同步 README、本机登记和入口副本。
+- 2026-12-29 hisense-common-shadcn 发布 v2.0.8（`7fcbd3f`），创建 GitHub Release 并附安装包。方向 A 默认资产、S-PGA 实现参考与 README 克隆命令改用 v2.0.8；四套模板从标签导出到仓库外，`npm ci` 与 `npm run gate` 均退出 0。门店巡店走查仍是 v2.0.7 的结果，未针对 v2.0.8 重跑；HiMate 未升级。
