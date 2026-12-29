@@ -5,6 +5,8 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号规则见 [CONTRIBUTING.md](CONTRIBUTING.md#版本规则)。
 
 ## [Unreleased]
+### Changed
+- 方向 A 默认起步模板更新为 hisense-common-shadcn v2.0.7（`2c1ac69`）。传统应用新增顶栏演示设置、基础表单和结果页。四套模板已独立安装并通过构建检查。
 
 ## [0.9.0] - 2026-12-29
 新增三款产品，接入映射均已确认。支持范围、实测结果与限制见 [releases/0.9.0.md](releases/0.9.0.md)。

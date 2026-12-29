@@ -93,7 +93,7 @@ git clone https://github.com/HisenseUED/DigiStoreAI.git && git -C DigiStoreAI ch
 git clone https://github.com/HisenseUED/Hilnsight.git && git -C Hilnsight checkout 29da32791396e28376d297e97cb167a05bace5a0
 git clone https://github.com/HisenseUED/GTM.git && git -C GTM checkout 81232ee50f1c0ad37468bbd87c4e20823419d8ff
 git clone https://github.com/HisenseUED/XinXiaodi-Design.git && git -C XinXiaodi-Design checkout 295739b77a10f00807c56f47fcf7fbb7fbde0e7a
-git clone https://github.com/HisenseUED/hisense-common-shadcn.git && git -C hisense-common-shadcn checkout v2.0.2   # 默认设计语言方向
+git clone https://github.com/HisenseUED/hisense-common-shadcn.git && git -C hisense-common-shadcn checkout v2.0.7   # 默认设计语言方向
 git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 1.5.1                               # 体验评测
 ```
 
