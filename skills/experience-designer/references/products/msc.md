@@ -10,11 +10,11 @@
 | 形态 | PC 中后台 Web（Vue 3 + Vite + TypeScript + Arco Design Vue + Pangea 主题包，在标准 Pangea 上叠加 MSC 定制样式）；结算中心另有移动端 H5（Vue 3 + Vant 4，`--m-*` token）。非智能体产品，纯前端 mock |
 | 端/角色范围 | 按中心划分：订单中心、样机管理中心、素材中心、结算中心（PC 暂无代码模板），其他新中心走通用流程。移动端只支持结算中心。使用者两类：PM（mock 高保真 demo，默认交付单个 HTML）与开发工程师（对接既有接口） |
 | 来源仓库 | https://github.com/HisenseUED/MSC ；Skill 在仓库根目录（`SKILL.md` 的 name 为 `pangea-msc-vue`）。取代产品目录候选中的 `xueting2026/pangea-msc-vue` 与“MSC-结算中心（移动端）”（后者已并入本仓库 v1.4.0） |
-| 固定 commit | `bf8de326daa0c080dcf31d4c92f66ae9e3850d09`（2026-12-29，`main`，仓库唯一提交，Skill 版本 v1.4.0，见其 CHANGELOG；SKILL.md 无 metadata.version）；读取时工作区无未提交改动 |
+| 固定 commit | `0efa5bc5714128f9c076c02056da68cd1d9bf381`（2026-12-29，`main`，标签 `v1.4.1`，见其 CHANGELOG；SKILL.md 无 metadata.version）。在 v1.4.0 `bf8de32` 之上只修了取值检查不通过与 README 地址，由维护者经组织管理员授权修改；读取时工作区无未提交改动 |
 | 本机位置 | 维护者本机为 `~/Code/MSC`；其他机器由入口在首次使用时征得用户同意后下载并登记（[资料准备](../../methods/product-assets.md)） |
 | 依赖的其他 Skill | 无运行依赖，自包含。由 `pangea-design-vue`（盘古3.0）派生并叠加 MSC 定制样式；脚手架拿不到本地副本时的备选下载地址指向 `HisenseUED/pangea-design-skill`。两张卡不同时采用：MSC 任务只按本卡 |
 | 交付位置 | 用户指定的目标目录：PC 从 `templates/project-starter/` 复制完整工程；结算中心移动端从 `mobile/templates/project-starter/` 复制。PM 场景默认再交付单个 HTML（`npm run build:embed` 产出的 `dist/index.html` 复制为 `<目标目录>/<需求名>.html`）。不写入资料目录 |
-| 检查命令（2026-12-29 @bf8de32 在仓库外副本实测） | PC：`npm ci`；`npm run gate`（check-tokens + vue-tsc --noEmit + vite build）；交付 `npm run build:embed`，再用浏览器 `file://` 打开逐个路由点一遍；预览 `npm run dev`。移动端：`npm ci`；`npm run typecheck`；`npm run build:embed`；无取值机检。素材中心预览：`bash <本机路径>/centers/material-center/preview.sh <目标目录>`（必须传目标目录，默认值按 `.kiro/skills/` 安装位置推算） |
+| 检查命令（2026-12-29 在仓库外副本实测，gate 为 @0efa5bc） | PC：`npm ci`；`npm run gate`（check-tokens + vue-tsc --noEmit + vite build）；交付 `npm run build:embed`，再用浏览器 `file://` 打开逐个路由点一遍；预览 `npm run dev`。移动端：`npm ci`；`npm run typecheck`；`npm run build:embed`；无取值机检。素材中心预览：`bash <本机路径>/centers/material-center/preview.sh <目标目录>`（必须传目标目录，默认值按 `.kiro/skills/` 安装位置推算） |
 | 产品约束摘要 | 颜色只用语义 token / 调色板变量，圆角用 `var(--border-radius-*)`，主色 `#00AAA6`；只用 Arco Vue 组件，业务图标从 `@arco-iconbox/vue-pangea-mobile` 命名导入，组件内建图标不替换；页面是全局 Layout 的子路由，不重写 Layout；MSC 定制样式默认套用；对话框宽度只用 520/720/1000（确认类 400）；表单附件上传用 `MscAttachmentUpload`；模板内不写 TS 注解，派生用 `computed`；纯前端不写后端；移动端只用 Vant 4 与 `--m-*`，不与 PC 混用。全文见映射表 |
 | 维护人 | 联络线索（飞书清单登记，不入库）；映射由用户确认（D-19） |
 | 映射确认 | 已确认（用户，2026-12-29） |
@@ -26,7 +26,7 @@
 |---|---|---|
 | 资料 | 有缺口 | SKILL.md 全文、`centers/_index.md`、订单中心与结算中心 README、素材中心 `preview.sh`、`mobile/GUIDE.md` 主要章节已读；`references/` 的组件、模式、design.md、design-tokens.md，各模板卡片 `template.md`，结算中心业务资料只按标题归类 |
 | 资源 | 可解析 | 路径存在；未在目标工具中加载验证 |
-| 工程 | 部分通过 | PC 脚手架：`npm ci`、`vue-tsc --noEmit`、`vite build`、`build:embed` 退出码 0，单个 HTML（约 1.4 MB）用 `file://` 打开正常、无脚本错误；但 `npm run gate` 退出码 1，`check-tokens` 拦截脚手架自带 `src/pages/Dashboard/index.vue:420` 的 `border-radius: 10px`（MSC 定制样式规定 KPI 图标芯片圆角 10px，与机检冲突），见缺口。移动端脚手架：`npm ci`、`npm run typecheck`、`npm run build`、`build:embed` 退出码 0，单个 HTML 用 `file://` 打开无脚本错误。中心模板与素材中心预览未运行 |
+| 工程 | 通过 | PC 脚手架（@0efa5bc）：`npm ci`、`npm run gate`（check-tokens + vue-tsc + build）、`build:embed` 退出码 0，单个 HTML（约 1.4 MB）用 `file://` 打开正常、无脚本错误；把订单中心 3 个模板与样机管理中心模板（另装 `@visactor/vchart`）套进脚手架后取值检查通过，样机管理中心整套 gate 通过。移动端脚手架：`npm ci`、`npm run typecheck`、`npm run build`、`build:embed` 退出码 0，单个 HTML 用 `file://` 打开无脚本错误。素材中心预览与结算中心移动端模板未运行 |
 | 体验 | 未检查 | 尚无任务 |
 
 ## 逐节映射表
@@ -66,13 +66,13 @@
 | 移动端：定位与技术栈 | mobile/GUIDE.md“定位与边界”“技术栈铁律”“设计 Token”“页面骨架” | 产品约束 | 仅结算中心；Vant 4 全量注册、hash 路由、直接写 px、只用 `--m-*` 变量、图标只用 Arco 图标与 Figma 导出 SVG；视觉听 Figma、流程字段听原型、业务口径听 PRD，冲突写进待确认。Figma fileKey 为产品提供的参考，入口无 Figma 访问时记为未核对 |
 | 移动端：组件与模板 | mobile/GUIDE.md“组件选型决策”“页面模板”；mobile/references/ | 资产索引 | 先用 M* 公共组件，没有才用 Vant 原生；12 个页面模式 |
 | 移动端：生成流程与易错点 | mobile/GUIDE.md“生成流程”“关键约定”“PM Demo 模式”；mobile/scripts/ | 专项工具 | 复制脚手架 → typecheck → 三宽度截图与关键流程点击 → `build:embed` 单个 HTML；弹层不 teleport 到 body、单一滚动区、金额用 `MAmount`、按钮高 ≥44 等易错点按原文遵守 |
-| 仓库说明 | README.md；CHANGELOG.md | 不适用 | 面向维护者。README 的安装地址写的是 `HisenseUED/pangea-msc-vue`，与实际仓库不符，见缺口 |
+| 仓库说明 | README.md；CHANGELOG.md | 不适用 | 面向维护者 |
 
 ## 缺口
 
 1. references 下的组件、模式、design.md、design-tokens.md 与各模板卡片只按标题归类，首次经入口任务前对用到的部分通读复核。
-2. PC 脚手架 `npm run gate` 不通过：MSC 定制的 KPI 图标芯片圆角 10px 不在 token 档位，被产品自带的 `check-tokens` 拦截。走查时这一处按产品已定的定制样式处理，不记为本次改动的问题；其余页面仍以 gate 为准（属产品侧事项）。
-3. README 写的仓库地址 `HisenseUED/pangea-msc-vue` 与实际 `HisenseUED/MSC` 不一致；`preview.sh` 与 SKILL.md 里的路径假定安装在 `.kiro/skills/pangea-msc-vue/`，资料目录模式下按检查命令字段改写。
+2. 已解决（v1.4.1）：脚手架与样机管理中心模板的取值检查不通过、README 仓库地址不符。
+3. `preview.sh` 与 SKILL.md 里的路径假定安装在 `.kiro/skills/pangea-msc-vue/`，资料目录模式下按检查命令字段改写。
 4. 移动端没有取值机检；Figma 参考未核对。
-5. 中心模板、素材中心预览、结算中心移动端模板均未实际运行；未经入口做过真实任务。
+5. 素材中心预览、结算中心移动端模板未运行；订单中心模板只做了取值检查；未经入口做过真实任务。
 6. 与盘古3.0 都依赖 `@arco-themes/vue-pangea-3-linear`，工程依赖不能区分两者，以 aliases 中的判定为准。

@@ -5,6 +5,11 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号规则见 [CONTRIBUTING.md](CONTRIBUTING.md#版本规则)。
 
 ## [Unreleased]
+## [0.8.1] - 2026-12-29
+问题修复：MSC 与信小递产品仓库修复后更新固定版本。发布记录见 [releases/0.8.1.md](releases/0.8.1.md)。
+### Fixed
+- MSC 接入卡固定到 `0efa5bc`（v1.4.1）：起步工程与样机管理中心模板的取值检查恢复通过，README 仓库地址更正。
+- 信小递接入卡固定到 `295739b`：校验脚本在 `/tmp` 下不再误报图标越界；管理端场景路由的成品页清单与实际文件一致。
 ## [0.8.0] - 2026-12-29
 能力迭代：接入 MSC；信小递改用新仓库并纳入管理端。发布记录见 [releases/0.8.0.md](releases/0.8.0.md)。
 ### Added

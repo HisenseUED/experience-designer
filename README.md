@@ -2,7 +2,7 @@
 
 企业内部 AI 与数字化应用的体验设计能力包。第一阶段形态是“通用入口 Skill + 产品 Skill”两级结构：用户只调用一个入口，入口识别任务和产品，按需加载产品 Skill，在产品原工程中完成原型生成、检查与验收记录。
 
-> 当前状态：0.8.0（第一阶段交付版 0.2.0 已签收，之后为能力迭代）。进度见 [PROGRESS.md](PROGRESS.md)。
+> 当前状态：0.8.1（第一阶段交付版 0.2.0 已签收，之后为能力迭代）。进度见 [PROGRESS.md](PROGRESS.md)。
 
 ## 背景与方案
 
@@ -39,7 +39,7 @@ experience-designer/
 ## 安装与使用
 > 第一次使用先看 [快速上手](快速上手.md)：定位、架构、能力清单、安装与注意事项。
 
-> 状态：0.8.0。已在 macOS + Kiro IDE（维护者本机）和 macOS + WorkBuddy（另一台电脑，2026-12-05）上安装并跑通 AskHR 流程；首次资料准备于 2026-12-29 在无登记文件的环境实测（Codex，HiMate 走查）。
+> 状态：0.8.1。已在 macOS + Kiro IDE（维护者本机）和 macOS + WorkBuddy（另一台电脑，2026-12-05）上安装并跑通 AskHR 流程；首次资料准备于 2026-12-29 在无登记文件的环境实测（Codex，HiMate 走查）。
 
 **前提**：macOS、Git、Node.js 22 或 24。相关仓库目前都是公开的，克隆不需要认证。
 
@@ -85,8 +85,8 @@ mkdir -p ~/experience-designer-products && cd ~/experience-designer-products
 git clone https://github.com/HisenseUED/AskHR.git && git -C AskHR checkout 0aaf603ecf3662538029c73a11de655bb149a470
 git clone https://github.com/HisenseUED/himate.git HiMate && git -C HiMate checkout ef398da63721d5472dc7c2cb98b2130b4ecb4d33
 git clone https://github.com/HisenseUED/pangea-design-skill.git && git -C pangea-design-skill checkout 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3
-git clone https://github.com/HisenseUED/MSC.git && git -C MSC checkout bf8de326daa0c080dcf31d4c92f66ae9e3850d09
-git clone https://github.com/HisenseUED/XinXiaodi-Design.git && git -C XinXiaodi-Design checkout 1c2e5627f94619e917109e3fed909948b08dd9a4
+git clone https://github.com/HisenseUED/MSC.git && git -C MSC checkout 0efa5bc5714128f9c076c02056da68cd1d9bf381
+git clone https://github.com/HisenseUED/XinXiaodi-Design.git && git -C XinXiaodi-Design checkout 295739b77a10f00807c56f47fcf7fbb7fbde0e7a
 git clone https://github.com/HisenseUED/hisense-common-shadcn.git && git -C hisense-common-shadcn checkout v2.0.2   # 默认设计语言方向
 git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 1.5.1                               # 体验评测
 ```
