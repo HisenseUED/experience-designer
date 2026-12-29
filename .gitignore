@@ -7,3 +7,6 @@ releases/*.zip
 /tests/
 .env
 .env.*
+
+# 本机过程材料：备份、会话记录、草稿，含内部信息，不入库
+/_local/

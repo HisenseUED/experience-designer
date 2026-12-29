@@ -90,6 +90,8 @@
 
 ## 5. 文件地图
 
+`_local/`（本机、不入库）：仓库备份、会话记录、实施指南本地稿与草稿。含内部信息，不要移出忽略范围。
+
 ```text
 experience-designer/
 ├── README.md / AGENTS.md / PROJECT_CONTEXT.md / PROGRESS.md / CHANGELOG.md / CONTRIBUTING.md / .gitignore
