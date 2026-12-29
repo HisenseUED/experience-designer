@@ -2,7 +2,7 @@
 
 企业内部 AI 与数字化应用的体验设计能力包。第一阶段形态是“通用入口 Skill + 产品 Skill”两级结构：用户只调用一个入口，入口识别任务和产品，按需加载产品 Skill，在产品原工程中完成原型生成、检查与验收记录。
 
-> 当前状态：第一阶段，入口 Skill 0.1.1 已实现，正在做干净环境安装验证（任务 8）。进度见 [PROGRESS.md](PROGRESS.md)。
+> 当前状态：0.7.0（第一阶段交付版 0.2.0 已签收，之后为能力迭代）。进度见 [PROGRESS.md](PROGRESS.md)。
 
 ## 背景与方案
 
@@ -36,22 +36,28 @@ experience-designer/
 各目录的详细说明：[docs/README.md](docs/README.md)、[skills/README.md](skills/README.md)、[docs/testing.md](docs/testing.md)（测试约定）。
 
 ## 安装与使用
-> 状态：0.6.0（第一阶段交付版 0.2.0 之后的能力迭代；0.2.0 已签收）。已在 macOS + Kiro IDE（维护者本机）和 macOS + WorkBuddy（另一台电脑，2026-12-05）上按本节安装并跑通一条 AskHR 流程。
+> 第一次使用先看 [快速上手](快速上手.md)：定位、架构、能力清单、安装与注意事项。
 
-**只安装入口 Skill。** 产品仓库只克隆为资料目录，不要安装成 Skill，否则产品 Skill 会按自己的描述被自动触发，绕过入口。
+> 状态：0.7.0。已在 macOS + Kiro IDE（维护者本机）和 macOS + WorkBuddy（另一台电脑，2026-12-05）上安装并跑通 AskHR 流程；首次资料准备于 2026-12-29 在无登记文件的环境实测（Codex，HiMate 走查）。
 
-**前提**
-- macOS、Git、Node.js 22 或 24（两者都验证过 AskHR 的 `npm ci` 与 `npm run gate`）。
-- 四个仓库目前都是公开的，克隆不需要认证。如果其中某个以后改为私有，克隆前先完成 GitHub 认证：`gh auth login`，或用有 `repo` 权限的个人访问令牌（PAT）；令牌只在命令行临时使用，不要写进仓库或日志，用完可在 GitHub 撤销。
-- 克隆 `github.com` 失败（如代理返回 `CONNECT 502`）时，先检查本机代理设置；`git -c http.proxy= -c https.proxy= clone …` 可临时绕过 Git 的全局代理。
-- AskHR 的截图脚本另需 Playwright，见第 3 步“本机工具”；不需要截图可不装。
+**前提**：macOS、Git、Node.js 22 或 24。相关仓库目前都是公开的，克隆不需要认证。
 
-### 1. 克隆能力包并安装入口 Skill
+### 1. 安装入口 Skill（只装这一个）
+
+让 Agent 帮你装时，把下面这段话发给它：
+
+```text
+请把 https://github.com/HisenseUED/experience-designer 里的 skills/experience-designer 安装为你的用户级 Skill，只装这一个。装好后告诉我。
+```
+
+自己装：
+
 ```bash
 git clone https://github.com/HisenseUED/experience-designer.git
 cd experience-designer && node scripts/check-package.mjs   # 应为 0 个错误
 ```
-把 `skills/experience-designer/` 整个目录复制或软链到你所用工具的 Skill 目录，目录名保持 `experience-designer`：
+
+把 `skills/experience-designer/` 整个目录复制或软链到工具的 Skill 目录，目录名保持 `experience-designer`：
 
 | 工具 | 用户级 Skill 目录 |
 |---|---|
@@ -59,53 +65,35 @@ cd experience-designer && node scripts/check-package.mjs   # 应为 0 个错误
 | WorkBuddy | `~/.workbuddy/skills/`（也会读 `~/.agents/skills/`；以工具文档为准） |
 | 其他 | 查阅该工具对 Agent Skills（`<name>/SKILL.md`）的说明 |
 
-装好后**新开一个会话**再使用。WorkBuddy 只在会话开始时扫描 Skill 目录，在已打开的会话里新装的 Skill 找不到（实测返回 `Can not find skill`）。
+装好后**新开一个会话**再使用。WorkBuddy 只在会话开始时扫描 Skill 目录，已打开的会话里找不到新装的 Skill（实测返回 `Can not find skill`）。
 
-### 2. 克隆产品仓库为资料目录（按固定 commit）
-放在任意目录，例如 `~/experience-designer-products/`。commit 以各产品接入卡为准（`skills/experience-designer/references/products/`），下表是 2026-12-05 的值（AskHR 与盘古3.0 的固定 commit 只比功能提交多文档与仓库地址更新）。
+### 2. 使用
 
-| product_id | 仓库 | 固定 commit | Skill 路径 |
-|---|---|---|---|
-| `askhr` | `https://github.com/HisenseUED/AskHR.git` | `0aaf603ecf3662538029c73a11de655bb149a470` | `skills/askhr-prototype` |
-| `himate` | `https://github.com/HisenseUED/himate.git` | `ef398da63721d5472dc7c2cb98b2130b4ecb4d33` | `skills/himate-prototype` |
-| `pangea-vue` | `https://github.com/HisenseUED/pangea-design-skill.git` | `5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3` | `skills/pangea-design-vue` |
-| `xinxiaodi` | `https://github.com/xueting2026/xinxiaodi_design_skill.git` | `72d230c12a00509bc57c2aa6bd6675dcf35e3980` | `skills/xinxiaodi-design` |
+直接描述任务并说明产品，例如“在 AskHR 的团队洞察页加一个入口……”。
+
+第一次用到某个产品、起步模板、评测工具或截图工具时，入口会问你能否下载。同意后，它按固定版本下载到 `~/experience-designer-products/`，并把位置记在本机文件 `~/.experience-designer/products.md`。之后再用不会重复询问。不同意时按通用规范继续，并告诉你这次没有用到该产品的规范。
+
+新增页面或流程、新产品会先给你一份方案并停下，确认后才动手。已知限制与验证状态见 [PROGRESS.md](PROGRESS.md)。
+
+### 手动准备（可选：离线环境，或想提前准备）
+
+产品仓库只克隆为资料目录，**不要安装成 Skill**，否则产品 Skill 会被自动触发，绕过入口。固定 commit 以各产品接入卡为准（`skills/experience-designer/references/products/`）；登记文件格式见 [产品资产读取](skills/experience-designer/methods/product-assets.md) 的“资料准备”。
 
 ```bash
 mkdir -p ~/experience-designer-products && cd ~/experience-designer-products
-git clone https://github.com/HisenseUED/AskHR.git && git -C AskHR checkout -B verify/clean-env 0aaf603ecf3662538029c73a11de655bb149a470
-git clone https://github.com/HisenseUED/pangea-design-skill.git && git -C pangea-design-skill checkout 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3
+git clone https://github.com/HisenseUED/AskHR.git && git -C AskHR checkout 0aaf603ecf3662538029c73a11de655bb149a470
 git clone https://github.com/HisenseUED/himate.git HiMate && git -C HiMate checkout ef398da63721d5472dc7c2cb98b2130b4ecb4d33
+git clone https://github.com/HisenseUED/pangea-design-skill.git && git -C pangea-design-skill checkout 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3
 git clone https://github.com/xueting2026/xinxiaodi_design_skill.git && git -C xinxiaodi_design_skill checkout 72d230c12a00509bc57c2aa6bd6675dcf35e3980
-```
-`-B` 在分支已存在时会把它重置到固定 commit，**会丢掉该分支上未提交的改动**，重跑前先 `git -C AskHR status --short` 确认。无产品的新原型选择“风格探索”方向时，需要克隆 React 通用原型基础：`git clone https://github.com/HisenseUED/hisense-common-shadcn.git && git -C hisense-common-shadcn checkout v2.0.2`，并在下面的登记文件“产品”一节后加一行 `见下方“本机工具”表格式，另起一节“公共资产”登记 hisense-common-shadcn 的绝对路径与 v2.0.2`。
-
-体验评测（打分、改版对比）另需克隆 UEDJudge 为资料目录（可选，不要安装成 Skill）：`git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 1.5.1`，并在下面的登记文件加“专业 Skill”一节，格式见接入卡 `references/specialists/ued-judge.md`。
-
-AskHR 的改动要在个人分支上做（产品约束）；上面的 `verify/clean-env` 只用于验证，日常使用请建 `user/<你的名字>`。
-
-### 3. 登记本机位置
-新建 `~/.experience-designer/products.md`，只在本机，不入任何仓库。入口按 `product_id` 查路径，并核对 commit 与接入卡一致，不一致会停下问你。
-
-```markdown
-# experience-designer 本机产品资料位置
-## 产品
-| product_id | 本机路径 | Skill 路径（相对仓库） | 登记时 commit | 分支 | 登记日期 |
-|---|---|---|---|---|---|
-| askhr | <绝对路径>/AskHR | skills/askhr-prototype | 0aaf603ecf3662538029c73a11de655bb149a470 | verify/clean-env | YYYY-MM-DD |
-| himate | <绝对路径>/HiMate | skills/himate-prototype | ef398da63721d5472dc7c2cb98b2130b4ecb4d33 | detached | YYYY-MM-DD |
-| pangea-vue | <绝对路径>/pangea-design-skill | skills/pangea-design-vue | 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3 | detached | YYYY-MM-DD |
-| xinxiaodi | <绝对路径>/xinxiaodi_design_skill | skills/xinxiaodi-design | 72d230c12a00509bc57c2aa6bd6675dcf35e3980 | detached | YYYY-MM-DD |
-## 本机工具
-| 工具 | 路径或说明 |
-|---|---|
-| Playwright（截图，可选） | PLAYWRIGHT_PATH=<Playwright 包绝对路径>；浏览器不在默认位置时另写 PLAYWRIGHT_BROWSERS_PATH=<浏览器目录> |
+git clone https://github.com/HisenseUED/hisense-common-shadcn.git && git -C hisense-common-shadcn checkout v2.0.2   # 风格探索方向
+git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 1.5.1                               # 体验评测
 ```
 
-**Playwright（可选，AskHR 截图用）**：先装 Playwright 包和它的浏览器（`npx playwright install chromium`），把包路径填进上表，入口会据此判断能不能截图。没有配置时，截图类检查记为“未验证”，不会自动安装。部分 Agent 工具的终端不读 `~/.zshrc`（WorkBuddy 实测如此），运行截图命令时要在同一行设置变量，例如 `PLAYWRIGHT_PATH=… node shoot.mjs`，或先 `source` 存放变量的文件。
+- 克隆 `github.com` 失败（如代理返回 `CONNECT 502`）时，`git -c http.proxy= -c https.proxy= clone …` 可临时绕过 Git 的全局代理。
+- 截图用 Playwright：`npm install --prefix ~/experience-designer-products/tools playwright`，再在该目录运行 `npx playwright install chromium`，在登记文件“本机工具”写 `PLAYWRIGHT_PATH`。部分 Agent 工具的终端不读 `~/.zshrc`（WorkBuddy 实测如此），运行截图命令时要在同一行设置变量。
+- AskHR 的改动要在个人分支 `user/<你的名字>` 上做（产品约束）。
 
-### 4. 使用
-在会话里直接描述任务并说明产品，例如“在 AskHR 的团队洞察页加一个入口……”。新增页面或流程、新产品会先给你一份方案并停下等你确认，确认后才动手。已知限制与验证状态见 [PROGRESS.md](PROGRESS.md)。干净环境验证步骤见 [docs/clean-env-verification.md](docs/clean-env-verification.md)。
+干净环境验证步骤见 [docs/clean-env-verification.md](docs/clean-env-verification.md)。
 
 ## 维护
 

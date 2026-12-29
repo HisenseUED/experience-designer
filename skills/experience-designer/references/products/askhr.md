@@ -11,7 +11,7 @@
 | 端/角色范围 | 桌面端。角色与页面范围以 `references/product-map.md` 为准（本次未逐项读取） |
 | 来源仓库 | https://github.com/HisenseUED/AskHR ；Skill 路径 `skills/askhr-prototype` |
 | 固定 commit | `0aaf603ecf3662538029c73a11de655bb149a470`（2026-12-05，已推送 `user/yangshuo`；在 `2e201aa` 之上 4 次提交（`06b94a6` 功能、`1b360be` 同步更新日志与上下文、其后为文档与仓库地址更新；仓库 2026-12-05 转移到 HisenseUED）；功能部分：漏斗卡片「分析转化瓶颈」入口、卡片级快照、全景场景播放运行中状态，即任务 6 已签收的实现），分支 `user/yangshuo`；Skill 版本 0.3.0（SKILL.md metadata.version）；读取时工作区无未提交改动 |
-| 本机位置 | 维护者本机为 `~/Code/HR-Portal`（D-18，直接读取现有工作副本）；其他机器按 README 克隆并登记；登记到 `~/.experience-designer/products.md` 由任务 5.3 完成。本机三个工具目录中的已安装 askhr-prototype 都是指向该目录的软链，工作副本变化会直接影响已安装 Skill |
+| 本机位置 | 维护者本机为 `~/Code/HR-Portal`（D-18，直接读取现有工作副本）；其他机器由入口在首次使用时征得用户同意后下载并登记（[资料准备](../../methods/product-assets.md)）；登记到 `~/.experience-designer/products.md` 由任务 5.3 完成。本机三个工具目录中的已安装 askhr-prototype 都是指向该目录的软链，工作副本变化会直接影响已安装 Skill |
 | 依赖的其他 Skill | 无运行依赖。pangea-design-ai 的采纳规则已摘录进 `references/pangea-baseline.md`；需要细节时才读 pangea-design-ai 的 design.md，且不套用其新建产品流程 |
 | 交付位置 | `HR-Portal/hihr-workbench/`，在个人分支 `user/<名字>` 上改动 |
 | 检查命令（2026-11-30 实测通过） | `cd hihr-workbench && npm run gate`（lint、check:tokens、check:scripts、check:askhr、tsc 与构建）；预览 `npm run dev -- --host 127.0.0.1 --port 5174`；截图 `node ../skills/askhr-prototype/scripts/shoot.mjs --only <页面>`。已知：lint 有 2 条既有 warning，不得新增 |
@@ -71,7 +71,7 @@
 | 提交约定 | references/release.md“提交” | 产品约束 | 只在用户明确要求时 commit；只 add 本次改动文件，不用 `git add -A`；不提交 node_modules、dist、截图、凭据。合并后同步 CHANGELOG/CONTEXT 的要求见“改动流程 7”，待负责人确认 |
 | 发版 | references/release.md“发版” | 不适用 | 只在用户明确要求发版时由管理员执行，通用入口不执行发版 |
 | 检查脚本 check-askhr | scripts/check-askhr.mjs；`npm run check:askhr` | 专项工具 | Glass 选择器挂载、已撤回功能与禁用文案；已包含在 `npm run gate` 中 |
-| 截图脚本 shoot | scripts/shoot.mjs | 专项工具 | 需要 Playwright，通过环境变量 `PLAYWRIGHT_PATH` 或全局安装提供；找不到时只提示，不自动安装 |
+| 截图脚本 shoot | scripts/shoot.mjs | 专项工具 | 需要 Playwright，通过环境变量 `PLAYWRIGHT_PATH` 或全局安装提供；找不到时入口征得用户同意后安装（[资料准备](../../methods/product-assets.md)），不同意则截图记为未验证 |
 
 ## 缺口
 

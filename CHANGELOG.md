@@ -5,7 +5,11 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号规则见 [CONTRIBUTING.md](CONTRIBUTING.md#版本规则)。
 
 ## [Unreleased]
+### Added
+- 首次资料准备：第一次用到某个产品、方向 B 起步模板、UEDJudge 或截图工具而本机没有时，入口先征得用户同意，再按固定版本下载到 `~/experience-designer-products/` 并写入本机登记文件；用户不再需要手动克隆和登记。不同意或下载失败时按通用规范继续。
+- 新增 [快速上手](快速上手.md)：定位、架构、能力清单、安装指南与注意事项。
 ### Changed
+- README 安装步骤缩为“安装入口 Skill → 使用”，并给出可直接发给 Agent 的安装提示词，手动克隆与登记移到可选的“手动准备”。
 - 新增跨产品 Web 对话框高度规则 W-01，超限时用抽屉。阈值待批准，走查按设计建议记录。
 
 ## [0.6.0] - 2026-12-27

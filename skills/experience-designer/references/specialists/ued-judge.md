@@ -12,7 +12,7 @@
 | 用途 | 体验评测：对已完成的 Web 页面做隔离盲评（6 维度 0–4 分、P0–P3 差距），改版前后成对比较，收尾核验 |
 | 来源仓库 | https://github.com/HisenseUED/UEDJudge ；Skill 路径 `skills/ued-judge`（文字报告）、`skills/ued-judge-pro`（本地交互报告，同一套评审规则） |
 | 固定版本 | ued-judge 1.5.1、ued-judge-pro 1.1.1；标签 `1.5.1`，commit `5ae5d90`（截图脚本支持页面内部滚动，由本入口的评测演练发现）；冻结评论员 prompt v3.1、核验员 v1 |
-| 本机位置 | 克隆为资料目录，登记到 `~/.experience-designer/products.md` 的“专业 Skill”段；不安装到工具的 Skill 目录，避免“评测”类请求绕过入口直接触发 |
+| 本机位置 | 克隆为资料目录，登记到 `~/.experience-designer/products.md` 的“专业 Skill”段；本机还没有时，入口征得用户同意后按 [产品资产读取](../../methods/product-assets.md)的“资料准备”代为下载登记；不安装到工具的 Skill 目录，避免“评测”类请求绕过入口直接触发 |
 | 前置条件 | 工具支持在**全新上下文**中调用子智能体（评论员不能继承当前会话）；截图需要 Playwright（其 `scripts/capture.mjs`，`PLAYWRIGHT_PATH` 指定包路径） |
 | 维护人 | 用户（2026-12-05） |
 

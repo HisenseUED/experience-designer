@@ -11,7 +11,7 @@
 | 端/角色范围 | 桌面与移动（含飞书宿主预览）两端；页面与到达路径以 `skills/himate-prototype/references/product-map.md` 为准 |
 | 来源仓库 | https://github.com/HisenseUED/himate ；Skill 路径 `skills/himate-prototype`（同仓库另有运营用 `skills/himate-banner`，本入口不使用） |
 | 固定 commit | `ef398da63721d5472dc7c2cb98b2130b4ecb4d33`（2026-12-18，`main`，已推送；共享层对齐 hisense-common-shadcn v2.0.2）；Skill 版本 0.2.0（SKILL.md metadata.version）；读取时工作区无未提交改动 |
-| 本机位置 | 维护者本机为 `~/Code/HiMate`；其他机器按 README 克隆并登记到 `~/.experience-designer/products.md` |
+| 本机位置 | 维护者本机为 `~/Code/HiMate`；其他机器由入口在首次使用时征得用户同意后下载并登记（[资料准备](../../methods/product-assets.md)） |
 | 依赖的其他 Skill | 基准 hisense-common-shadcn v2.0.2（https://github.com/HisenseUED/hisense-common-shadcn ，版本见仓库根 `base-version.json`）。共享层由 `npm run sync:base` 同步；入口不加载基准 Skill，也不执行其需求确认流程，需要通用规则细节时按 `references/base-relation.md` 指向的文件读取 |
 | 交付位置 | 本仓库 `apps/desktop-web/`、`apps/mobile/`。维护者在本地仓库工作；贡献者在个人分支 `user/<名字>`，不推送 main |
 | 检查命令（2026-12-18 实测 @ef398da） | 根目录 `npm run gate`（治理检查、`check:base` 共享层一致性、桌面 gate、移动 gate），退出码 0；接手时 `node skills/himate-prototype/scripts/check-context.mjs`（通过，列出需复核的参照）；预览桌面 `npm run dev -- --host 127.0.0.1 --port 5173`、移动 `npm run dev:mobile`（5174，占用时 `-- --port 5175`）；截图 `node skills/himate-prototype/scripts/shoot.mjs`（需 Playwright） |
@@ -66,7 +66,7 @@
 | 基准关系 | references/base-relation.md | 产品约束 | 调用时机、同步边界、沿用基准、产品例外、升级基准；入口只读，不执行升级 |
 | 已撤回方向 | references/do-not-restore.md | 判定规则 | 同铁律 5 |
 | 验证规范 | references/verification.md | 专项工具 | 每次都做的检查、截图宽度、必看宽度、必走链路、未验证项写法；design-review 以此定覆盖范围 |
-| 检查与截图脚本 | skills/himate-prototype/scripts/check-context.mjs、shoot.mjs、shoot.config.json | 专项工具 | 见检查命令字段；`shoot.mjs` 需要 Playwright，找不到时只提示，不自动安装 |
+| 检查与截图脚本 | skills/himate-prototype/scripts/check-context.mjs、shoot.mjs、shoot.config.json | 专项工具 | 见检查命令字段；`shoot.mjs` 需要 Playwright，找不到时入口征得用户同意后安装（[资料准备](../../methods/product-assets.md)），不同意则截图记为未验证 |
 | 运营 Banner Skill | skills/himate-banner/ | 不适用 | 专家市场运营素材制作，不属于原型迭代 |
 
 ## 作为“方向 A”借用时
