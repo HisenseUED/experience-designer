@@ -1,6 +1,6 @@
 # experience-designer 项目上下文
 
-更新于 2026-12-30。当前版本为 v0.14.0。后续执行从 [当前进度](PROGRESS.md) 开始，按 [仓库约定](AGENTS.md) 和[第一阶段方案](docs/plans/2026-11-28-phase1-development-plan.md)第 0、3 节执行。用户当轮指令优先。
+更新于 2026-12-30。当前版本为 v0.14.1。后续执行从 [当前进度](PROGRESS.md) 开始，按 [仓库约定](AGENTS.md) 和[第一阶段方案](docs/plans/2026-11-28-phase1-development-plan.md)第 0、3 节执行。用户当轮指令优先。
 
 ## 当前目标
 
@@ -20,7 +20,7 @@
 
 本机产品表已登记两端资料。Codex 与 Kiro 共用的入口已同步识别索引和接入卡，结构检查通过。信天翁接入随 [v0.14.0](releases/0.14.0.md) 发布。
 
-信天翁产品仓库已发布 `v1.0.0`，标签指向 `aff8bbe`。本机入口以 v0.14.0 为基线同步接入卡。接入与升级按[产品接入规范](docs/product-skill-contract.md)核对远端版本标签和固定提交。
+信天翁产品仓库已发布 `v1.0.0`，标签指向 `aff8bbe`。[v0.14.1](releases/0.14.1.md) 纳入版本标签。本机 Codex 与 Kiro 共用的入口按发布标签更新，更新前备份旧版。接入与升级按[产品接入规范](docs/product-skill-contract.md)核对远端版本标签和固定提交。
 
 ## 核心约束
 
