@@ -10,7 +10,7 @@
 - 实施指南：[体验设计专家 Agent 开发实施指南](https://hisense.feishu.cn/docx/TwSqdQS2cofcmMxCGSCcHjSjnWd)
 - 第一阶段开发方案：[docs/plans/2026-11-28-phase1-development-plan.md](docs/plans/2026-11-28-phase1-development-plan.md)
 
-## 第一阶段接入的代表产品
+## 已接入产品
 
 | 产品 | product_id | 形态 | Skill 来源 |
 |---|---|---|---|
