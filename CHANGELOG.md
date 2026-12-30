@@ -5,6 +5,8 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号规则见 [CONTRIBUTING.md](CONTRIBUTING.md#版本规则)。
 
 ## [Unreleased]
+- 方向 A 的 React 通用原型基础与 S-PGA 实现参考更新至 hisense-common-shadcn v2.1.0（`cf53efe`）。
+
 ## [0.11.0] - 2026-12-30
 能力迭代：每个会话检查新版本并征得同意后更新，产品资料按需对齐固定版本。发布记录见 [releases/0.11.0.md](releases/0.11.0.md)。
 ### Added
