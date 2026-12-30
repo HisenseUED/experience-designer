@@ -90,10 +90,10 @@ mkdir -p ~/experience-designer-products && cd ~/experience-designer-products
 git clone https://github.com/HisenseUED/AskHR.git && git -C AskHR checkout 0aaf603ecf3662538029c73a11de655bb149a470
 git clone https://github.com/HisenseUED/himate.git HiMate && git -C HiMate checkout 98621e36840b427a26f5e091edcd29e425d7cee5
 git clone https://github.com/HisenseUED/pangea-design-skill.git && git -C pangea-design-skill checkout 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3
-git clone https://github.com/HisenseUED/MSC.git && git -C MSC checkout 0efa5bc5714128f9c076c02056da68cd1d9bf381
-git clone https://github.com/HisenseUED/DigiStoreAI.git && git -C DigiStoreAI checkout a3b36422aa2faddb7f7d3470374ad13278c66c9a
-git clone https://github.com/HisenseUED/Hilnsight.git && git -C Hilnsight checkout 29da32791396e28376d297e97cb167a05bace5a0
-git clone https://github.com/HisenseUED/GTM.git && git -C GTM checkout 81232ee50f1c0ad37468bbd87c4e20823419d8ff
+git clone https://github.com/HisenseUED/MSC.git && git -C MSC checkout 6c3c8f3e21d2a42b05cca751a049acc8ffe6a4b9
+git clone https://github.com/HisenseUED/DigiStoreAI.git && git -C DigiStoreAI checkout 18a0f43604ccda487dcba7d0c761fe1878d480ad
+git clone https://github.com/HisenseUED/Hilnsight.git && git -C Hilnsight checkout 2ef4865ebdd55bb6d8c2b63767705b2851caa6c4
+git clone https://github.com/HisenseUED/GTM.git && git -C GTM checkout 13682d4be0ced8acdd5e43cbadb1395ce2d6c0c5
 git clone https://github.com/HisenseUED/XinXiaodi-Design.git && git -C XinXiaodi-Design checkout 295739b77a10f00807c56f47fcf7fbb7fbde0e7a
 git clone https://github.com/HisenseUED/hisense-common-shadcn.git && git -C hisense-common-shadcn checkout v2.1.0   # 默认设计语言方向
 git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 1.5.1                               # 体验评测

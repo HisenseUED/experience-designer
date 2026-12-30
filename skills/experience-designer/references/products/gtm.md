@@ -6,8 +6,8 @@
 | display_name | GTM 竞价策略助手 |
 | 形态 | 营销中心价格监测与经营分析应用，含业务看板、查询列表和 AI 问数。Vue 3 + TypeScript + Vite，PC 用 Naive UI、Arco 图标，移动 H5 用 Vant 4，两端用 ECharts 和共享数据层 |
 | 端/角色范围 | PC 与移动端双工程，默认双端。产品经理看交互演示，开发人员复用页面和样式。覆盖我品价格巡检、竞品价格监控、重点产品表现、竞品上新、每日重点工作和 AI 问数 |
-| 来源仓库 | https://github.com/HisenseUED/GTM ，Skill 在仓库根目录，名称 `gtm-bidding-prototype` |
-| 固定 commit | `81232ee50f1c0ad37468bbd87c4e20823419d8ff`（分支 `main`，标签 `v1.1.0`） |
+| 来源仓库 | https://github.com/HisenseUED/GTM ，Skill 在仓库根目录，名称 `gtm` |
+| 固定 commit | `13682d4be0ced8acdd5e43cbadb1395ce2d6c0c5`（分支 `main`，标签 `v1.1.0`） |
 | 依赖的其他 Skill | 无。Node ≥18、pnpm 9，PC 依赖内网私有包 `@jhkfe/ant-design-vue`、`@jhkfe/op-ui` |
 | 交付位置 | 用户指定的独立工作目录，完整复制 `assets/templates/gtm-starter/`。已有工程按授权范围迭代。交付可运行工程与页面直达链接 |
 | 检查命令 | 从资料目录运行 `bash scripts/scaffold.sh <目标目录> --no-install`，在工程内锁定安装并运行 `node scripts/gen-gtm-tokens.mjs --check`。从资料目录执行 `bash scripts/preview.sh <工程目录> both`，按范围改用 `pc` 或 `mobile`。依赖限制见下表 |

@@ -28,3 +28,7 @@
 ## 2026-12-30 补发布标签
 
 维护者要求给固定版本打标签：`v1.0.0` 指向当前固定提交，已推送并核对。只打标签，未建 GitHub Release，未改产品 CHANGELOG 与版本号。
+
+## 2026-12-30 更新固定版本
+
+远端标签 `v1.0.0` 现指向 `18a0f43604ccda487dcba7d0c761fe1878d480ad`，与 main 一致。接入卡从 `a3b3642` 更新到该提交。Skill 名由 `hidigistore-prototype` 改为 `digistoreai`，Kiro 安装目录为 `.kiro/skills/digistoreai/`。

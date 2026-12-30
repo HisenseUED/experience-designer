@@ -6,8 +6,8 @@
 | display_name | 数字化门店AI+（数字化门店的 AI 版本） |
 | 形态 | 经营分析智能体，PC Web 与移动 H5 共用 Vue 3 + Vite + TypeScript + Pinia 工程。PC 有业务页和对话面板，移动端有独立问答页。按实际页面判定内容形态 |
 | 端/角色范围 | ≥540px 为 PC，<540px 为移动端。默认演示角色为营销中心总经理。按角色和端分流首页，其他页面按路由表确认可见范围 |
-| 来源仓库 | https://github.com/HisenseUED/DigiStoreAI ，Skill 在仓库根目录，名称 `hidigistore-prototype` |
-| 固定 commit | `a3b36422aa2faddb7f7d3470374ad13278c66c9a`（分支 `main`，标签 `v1.0.0`） |
+| 来源仓库 | https://github.com/HisenseUED/DigiStoreAI ，Skill 在仓库根目录，名称 `digistoreai` |
+| 固定 commit | `18a0f43604ccda487dcba7d0c761fe1878d480ad`（分支 `main`，标签 `v1.0.0`） |
 | 依赖的其他 Skill | 无。Node ≥20，模板自带 lockfile 与本地模拟数据 |
 | 交付位置 | 用户指定的工程目录。仅预览新副本时默认工作区根目录下 `hidigistore/`。已有工程按授权范围修改，初始化目标非空时先确认，不覆盖。资料目录只读 |
 | 检查命令 | 从资料目录执行 `bash scripts/init-project.sh <目标目录>`。目标工程内执行 `npm ci`、`npm run gate`，修改带 spec 的组件时加 `npm test`。预览与双端检查见下表 |

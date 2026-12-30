@@ -28,3 +28,7 @@
 ## 2026-12-30 补发布标签
 
 维护者要求给固定版本打标签：`v1.0.0` 指向当前固定提交，已推送并核对。只打标签，未建 GitHub Release，未改产品 CHANGELOG 与版本号。
+
+## 2026-12-30 更新固定版本
+
+远端标签 `v1.0.0` 现指向 `2ef4865ebdd55bb6d8c2b63767705b2851caa6c4`，与 main 一致。接入卡从 `29da327` 更新到该提交。Skill 名由 `hilnsight-prototype` 改为 `hilnsight`，Kiro 安装目录为 `.kiro/skills/hilnsight/`。
