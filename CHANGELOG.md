@@ -5,6 +5,9 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号规则见 [CONTRIBUTING.md](CONTRIBUTING.md#版本规则)。
 
 ## [Unreleased]
+
+## [0.13.0] - 2026-12-30
+同步数字化门店AI+、GTM、海外投放助手和 MSC 的固定提交与 Skill 名称，保留旧名识别。发布记录见 [releases/0.13.0.md](releases/0.13.0.md)。
 ### Changed
 - 更新四个产品的固定提交和 Skill 名称。数字化门店AI+（`digistoreai`）、GTM 竞价策略助手（`gtm`）、海外投放助手（`hilnsight`）和 MSC（`msc`）仍支持旧名称。MSC 素材中心预览路径同步改为 `.kiro/skills/msc/`。
 
