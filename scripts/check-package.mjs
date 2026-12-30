@@ -151,7 +151,8 @@ function checkTemplates() {
 }
 
 // ---------- 5. 产品接入卡 ----------
-const CARD_FIELDS = ['product_id', 'display_name', 'aliases', '形态', '端/角色范围', '来源仓库', '固定 commit', '本机位置', '依赖的其他 Skill', '交付位置', '检查命令', '产品约束摘要', '维护人', '映射确认', '核验日期', '资料', '资源', '工程', '体验', '缺口'];
+const CARD_FIELDS = ['product_id', 'display_name', '形态', '端/角色范围', '来源仓库', '固定 commit', '依赖的其他 Skill', '交付位置', '检查命令', '产品约束摘要', '缺口'];
+const RECORD_FIELDS = ['本机位置', '维护人', '映射确认', '核验日期', '资料', '资源', '工程', '体验'];
 const MAP_CATEGORIES = ['流程（替代）', '产品字段模板', '判定规则', '产品约束', '资产索引', '专项工具', '不适用', '待负责人确认'];
 
 function checkCards() {
@@ -185,7 +186,53 @@ function checkCards() {
   }
 }
 
-// ---------- 6. 占位文件与规则状态 ----------
+// ---------- 6. 识别索引、维护记录与固定版本一致性 ----------
+function checkProducts() {
+  const dir = path.join(ENTRY, 'references', 'products');
+  const catalog = path.join(ENTRY, 'references', 'product-catalog.md');
+  if (!exists(dir) || !exists(catalog)) return;
+  const ids = fs.readdirSync(dir).filter((n) => n.endsWith('.md')).map((n) => n.slice(0, -3));
+  const rows = read(catalog).split('\n')
+    .filter((l) => /^\| \[`[a-z0-9-]+`\]/.test(l))
+    .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+  const rowIds = rows.map((c) => /`([a-z0-9-]+)`/.exec(c[0])[1]);
+  for (const id of ids) if (!rowIds.includes(id)) err(catalog, `识别索引缺少产品：${id}`);
+  for (const id of rowIds) if (!ids.includes(id)) err(catalog, `识别索引中的 ${id} 没有接入卡`);
+  if (new Set(rowIds).size !== rowIds.length) err(catalog, '识别索引有重复的 product_id');
+
+  const words = new Map();
+  for (const [i, c] of rows.entries()) {
+    if (c.length !== 6) { err(catalog, `${rowIds[i]} 应有 6 列，实际 ${c.length}`); continue; }
+    if (!c[2]) err(catalog, `${rowIds[i]} 缺少识别词`);
+    if (!/^(是|否|部分)/.test(c[5])) err(catalog, `${rowIds[i]} 的“智能体”列应以 是 / 否 / 部分 开头`);
+    for (const w of c[2].split('、').map((x) => x.trim().toLowerCase()).filter(Boolean)) {
+      if (words.has(w)) err(catalog, `识别词「${w}」同时属于 ${words.get(w)} 和 ${rowIds[i]}`);
+      else words.set(w, rowIds[i]);
+    }
+  }
+
+  const readmeFile = path.join(ROOT, 'README.md');
+  const readme = exists(readmeFile) ? read(readmeFile) : '';
+  for (const id of ids) {
+    const f = path.join(dir, `${id}.md`);
+    const t = read(f);
+    const record = path.join(ROOT, 'docs', 'product-records', `${id}.md`);
+    if (!exists(record)) err(record, '缺少产品维护记录');
+    else {
+      const r = read(record);
+      const missing = RECORD_FIELDS.filter((x) => !r.includes(x));
+      if (missing.length) err(record, `维护记录缺少字段：${missing.join('、')}`);
+    }
+    const pin = /^\| 固定 commit \| `([0-9a-f]{40})`/m.exec(t);
+    const repo = /^\| 来源仓库 \| https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/m.exec(t);
+    if (!pin) { err(f, '“固定 commit”应以 40 位提交号开头'); continue; }
+    if (!repo) { err(f, '“来源仓库”应以 GitHub 地址开头'); continue; }
+    const clone = readme.split('\n').find((l) => l.startsWith('git clone') && l.includes(`${repo[1]}.git`));
+    if (!clone) err(readmeFile, `手动准备缺少 ${id} 的克隆命令`);
+    else if (!clone.includes(pin[1])) err(readmeFile, `${id} 的固定版本与接入卡不一致`);
+  }
+}
+// ---------- 7. 占位文件与规则状态 ----------
 function checkPlaceholders() {
   for (const name of ['rule-index.md', 'quality-baseline.md', 'public-assets.md', 'product-catalog.md']) {
     const f = path.join(ENTRY, 'references', name);
@@ -209,6 +256,7 @@ checkMethods();
 checkLinks();
 checkTemplates();
 checkCards();
+checkProducts();
 checkPlaceholders();
 checkRules();
 

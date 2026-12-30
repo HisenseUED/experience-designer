@@ -100,9 +100,11 @@ experience-designer/
 ├── docs/product-skill-contract.md                        # 《产品 Skill 接入规范》草案
 ├── docs/plans/2026-11-28-phase1-development-plan.md   # 第一阶段方案（执行依据）
 ├── docs/plans/archive/                                  # 方案旧版
+├── docs/product-records/                                # 产品接入与实测记录、候选清单（不随 Skill 安装）
 ├── skills/README.md
 ├── skills/experience-designer/                          # 入口 Skill 骨架 0.1.0（SKILL.md、methods/、references/、assets/templates/）
-├── scripts/check-package.mjs                            # 静态结构检查，node scripts/check-package.mjs
+├── scripts/check-package.mjs                            # 静态结构与产品一致性检查
+├── scripts/check-drift.mjs                              # 固定版本是否落后（联网，发版前运行）
 ├── docs/testing.md                                      # 测试约定
 └── tests/  （不入 Git）cases/ runs/ fixtures/ projects/
 ```

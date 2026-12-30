@@ -1,34 +1,17 @@
 # HiMate 接入卡（himate）
 
-> 状态：2026-12-18 建立，映射由用户（HiMate 维护人）要求建立，未经真实任务验证。SKILL.md 全文已读，references 按标题归类，见缺口。
-
 | 字段 | 内容 |
 |---|---|
 | product_id | `himate` |
 | display_name | HiMate（企业 AI 工作台） |
-| aliases | HiMate、企业 AI 工作台、信鸿工作台（门户工作台）。仅在用户指定，或当前仓库为 `HisenseUED/himate` 时匹配 |
 | 形态 | 智能体产品：沉浸式 AI 工作台（首页 · 新对话、对话与制品、专家目录、Composer），桌面网页 `apps/desktop-web` 与独立移动网页 `apps/mobile` 两个应用，不共享源码；React 19 + TypeScript + Vite 8 + Tailwind v4 + shadcn（Base UI，base-nova）；纯前端 Mock |
 | 端/角色范围 | 桌面与移动（含飞书宿主预览）两端；页面与到达路径以 `skills/himate-prototype/references/product-map.md` 为准 |
 | 来源仓库 | https://github.com/HisenseUED/himate ；Skill 路径 `skills/himate-prototype`（同仓库另有运营用 `skills/himate-banner`，本入口不使用） |
-| 固定 commit | `ef398da63721d5472dc7c2cb98b2130b4ecb4d33`（2026-12-18，`main`，已推送；共享层对齐 hisense-common-shadcn v2.0.2）；Skill 版本 0.2.0（SKILL.md metadata.version）；读取时工作区无未提交改动 |
-| 本机位置 | 维护者本机为 `~/Code/HiMate`；其他机器由入口在首次使用时征得用户同意后下载并登记（[资料准备](../../methods/product-assets.md)） |
+| 固定 commit | `ef398da63721d5472dc7c2cb98b2130b4ecb4d33`（分支 `main`，Skill 0.2.0，共享层 hisense-common-shadcn v2.0.2） |
 | 依赖的其他 Skill | 基准 hisense-common-shadcn v2.0.2（https://github.com/HisenseUED/hisense-common-shadcn ，版本见仓库根 `base-version.json`）。共享层由 `npm run sync:base` 同步；入口不加载基准 Skill，也不执行其需求确认流程，需要通用规则细节时按 `references/base-relation.md` 指向的文件读取 |
 | 交付位置 | 本仓库 `apps/desktop-web/`、`apps/mobile/`。维护者在本地仓库工作；贡献者在个人分支 `user/<名字>`，不推送 main |
-| 检查命令（2026-12-18 实测 @ef398da） | 根目录 `npm run gate`（治理检查、`check:base` 共享层一致性、桌面 gate、移动 gate），退出码 0；接手时 `node skills/himate-prototype/scripts/check-context.mjs`（通过，列出需复核的参照）；预览桌面 `npm run dev -- --host 127.0.0.1 --port 5173`、移动 `npm run dev:mobile`（5174，占用时 `-- --port 5175`）；截图 `node skills/himate-prototype/scripts/shoot.mjs`（需 Playwright） |
+| 检查命令 | 根目录 `npm run gate`（治理检查、`check:base` 共享层一致性、桌面 gate、移动 gate），退出码 0；接手时 `node skills/himate-prototype/scripts/check-context.mjs`（通过，列出需复核的参照）；预览桌面 `npm run dev -- --host 127.0.0.1 --port 5173`、移动 `npm run dev:mobile`（5174，占用时 `-- --port 5175`）；截图 `node skills/himate-prototype/scripts/shoot.mjs`（需 Playwright） |
 | 产品约束摘要 | 纯前端 Mock；业务扩展以本端参照实现为准；两端不互相导入源码，跨端同步记入 parity；基础组件、图标、颜色沿用基准；不恢复已撤回方向；共享层只由 `sync:base` 更新，不手改；不替用户提交、推送、合并、打标签或改可见性。全文见映射表“铁律 1–7” |
-| 维护人 | 用户（HiMate 维护人，2026-12-18） |
-| 映射确认 | 已确认（2026-12-18 建立，2026-12-22 用户确认） |
-| 核验日期 | 2026-12-18 |
-
-## 接入状态
-
-| 维度 | 状态 | 说明 |
-|---|---|---|
-| 资料 | 有缺口 | SKILL.md 全文已读；`base-relation.md` 开头至“产品例外”、`product-map.md` 全文已读；其余 references 与 `rules/` 只读了标题 |
-| 资源 | 可解析 | 路径存在；未在目标工具中加载验证 |
-| 工程 | 通过 | 2026-12-18 @ef398da：根目录 `npm run gate` 退出码 0（2 条既有构建提示）；`check-context.mjs` 通过，提示“移动 Composer”自 `0141358` 后有变化需复核。预览与截图本次未运行 |
-| 体验 | 未检查 | 尚无经入口的任务 |
-
 ## 逐节映射表
 
 类别取值：流程（替代）/ 产品字段模板 / 判定规则 / 产品约束 / 资产索引 / 专项工具 / 不适用 / 待负责人确认（当前无）。
@@ -75,8 +58,5 @@
 
 ## 缺口
 
-1. references 与 `rules/` 多个文件只按标题归类，首次经入口任务前对用到的模块通读复核。
-2. 映射表已由用户确认（2026-12-22）。
-3. 预览服务与 `shoot.mjs` 本次未运行；`check-context.mjs` 提示“移动 Composer”参照需复核（产品侧事项）。
-4. 作为方向 B 借用的工作量（删减业务数据、只取桌面端）未经真实构建验证。
-5. 已解决（2026-12-22）：公共资产的 React 通用原型基础已登记 hisense-common-shadcn v2.0.2，与 HiMate 基准一致；旧“智能体产品脚手架”（pangea-design-ai）已由它取代。
+1. references 与 `rules/` 多个文件只按标题归类，做任务前对用到的模块通读。
+2. `check-context.mjs` 提示“移动 Composer”参照需复核（产品侧事项）。

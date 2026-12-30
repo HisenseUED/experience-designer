@@ -20,6 +20,6 @@
 
 ## 使用限制
 
-- Vue 脚手架只适用于 Vue 工程，不得强加给 React 工程；React 通用原型基础只用于无接入卡的新产品（方向 A，默认设计语言）；AskHR、HiMate 等已接入产品的迭代用各自工程，不使用。HiMate 的共享层也基于 hisense-common-shadcn（v2.0.2），借用 HiMate 属于方向 B。
+- Vue 脚手架只适用于 Vue 工程，不得强加给 React 工程；React 通用原型基础只用于从零新建且无接入卡的产品（方向 A，默认设计语言），不用于改已有工程；AskHR、HiMate 等已接入产品的迭代用各自工程，不使用。HiMate 的共享层也基于 hisense-common-shadcn（v2.0.2），借用 HiMate 属于方向 B。
 - 采用自有 Token 体系的产品（AskHR、信小递）不引入 `pangea-ui.css` 重建组件，见 rule-index 冲突 ③。
 - 标识只使用标准文件，不自行绘制或改色（F-B1）；内置副本与集团文件的一致性核对前，对外使用以集团文件为准。

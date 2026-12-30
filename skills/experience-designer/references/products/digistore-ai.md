@@ -1,41 +1,24 @@
 # 数字化门店AI+ 接入卡（digistore-ai）
 
-> 2026-12-29 建立。已核对产品入口、模板、脚本和路由，映射已由用户确认。
-
 | 字段 | 内容 |
 |---|---|
 | product_id | `digistore-ai` |
 | display_name | 数字化门店AI+（数字化门店的 AI 版本） |
-| aliases | 数字化门店AI+、数字化门店 AI 版、数字化门店AI、DigiStoreAI、hidigistore、hidigistore-prototype、DataMind。忽略英文大小写、空格及全半角加号。工程识别用 `package.json` 的 `hi-digistore` 与 Vite 基路径 `/hidigistore/` 共同核对。仅提到“数字化门店”、门店分析、报表、AI 问答或组件库时不匹配。原版数字化门店仍为独立候选 |
 | 形态 | 经营分析智能体，PC Web 与移动 H5 共用 Vue 3 + Vite + TypeScript + Pinia 工程。PC 有业务页和对话面板，移动端有独立问答页。按实际页面判定内容形态 |
 | 端/角色范围 | ≥540px 为 PC，<540px 为移动端。默认演示角色为营销中心总经理。按角色和端分流首页，其他页面按路由表确认可见范围 |
 | 来源仓库 | https://github.com/HisenseUED/DigiStoreAI ，Skill 在仓库根目录，名称 `hidigistore-prototype` |
-| 固定 commit | `a3b36422aa2faddb7f7d3470374ad13278c66c9a`（main，2026-12-29，CHANGELOG 记为 v1.0.0，未见版本标签） |
-| 本机位置 | 维护者本机为 `~/Code/DigiStoreAI`；其他机器按[资料准备](../../methods/product-assets.md)首次使用时下载登记 |
+| 固定 commit | `a3b36422aa2faddb7f7d3470374ad13278c66c9a`（分支 `main`，v1.0.0） |
 | 依赖的其他 Skill | 无。Node ≥20，模板自带 lockfile 与本地模拟数据 |
 | 交付位置 | 用户指定的工程目录。仅预览新副本时默认工作区根目录下 `hidigistore/`。已有工程按授权范围修改，初始化目标非空时先确认，不覆盖。资料目录只读 |
 | 检查命令 | 从资料目录执行 `bash scripts/init-project.sh <目标目录>`。目标工程内执行 `npm ci`、`npm run gate`，修改带 spec 的组件时加 `npm test`。预览与双端检查见下表 |
 | 产品约束摘要 | PC 用 Element Plus，移动用 Vant 4。沿用 `--dm-*` 与 Tailwind，数据放 `src/mock`，保留 API 签名与 SSE 协议。单工程双端，纯前端演示 |
-| 维护人 | 映射由用户确认（D-19） |
-| 映射确认 | 已确认（用户，2026-12-29） |
-| 核验日期 | 2026-12-29 |
-
-## 接入状态
-
-| 维度 | 状态 | 说明 |
-|---|---|---|
-| 资料 | 已核对 | 入口、四份 overview、三份 conventions、脚本和模板已定位。组件细则按任务读取 |
-| 资源 | 可解析 | 模板和七份引用文档均存在，已核对路由、角色、主题和组件目录 |
-| 工程 | 通过 | 仓库外副本初始化、`npm ci`、`npm run gate`、`preview.sh` 均退出 0。构建有分包体积等警告。预览脚本返回链接后，当前终端结束时后台进程退出，改用同一会话内的 Vite 本地服务完成浏览器检查 |
-| 体验 | 部分检查 | Chromium 默认角色首页 375/539px 到达 `/app-home`，540/1440px 到达 `/new-home`，无控制台错误或页面横向溢出。未验证其他角色、业务链路、单测或真实需求 |
-
 ## 逐节映射表
 
 以下路径相对产品仓库，`src/` 相对 `assets/templates/hidigistore-starter/`。
 
 | 节 | 位置 | 类别 | 处理 |
 |---|---|---|---|
-| 触发描述 | SKILL.md 头部 | 不适用 | 使用本卡别名与工程识别条件，通用业务词不能单独触发 |
+| 触发描述 | SKILL.md 头部 | 不适用 | 按产品目录的识别索引匹配，通用业务词不能单独触发 |
 | 定位与范围 | SKILL.md 定位 | 资产索引 | 完整 demo 含首页、指标、门店分析、报表、报告、预警、推送、问题跟踪和 AI 问答 |
 | 仅预览 | SKILL.md 流程 A | 判定规则 | 只要求生成或预览原样 demo 时直接按下方工具操作，已存在的授权工程可直接预览。交付链接和双端查看方式，无需确认单。涉及页面改动则进入迭代 |
 | 页面迭代 | SKILL.md 流程 B | 流程（替代） | 新增或修改页面、模块均按 `existing-iteration`。用入口的一份确认单，确认前只读分析，确认后再初始化、安装、实现和预览 |

@@ -39,7 +39,7 @@
 
 ## 4. 与入口的接口
 
-入口通过接入卡（`skills/experience-designer/references/products/<product_id>.md`）读取产品。接入卡字段与逐节映射表的格式见方案 6.2；映射类别为：流程（替代）、产品字段模板、判定规则、产品约束、资产索引、专项工具、不适用、待负责人确认。
+入口先用产品目录（`references/product-catalog.md`）认定产品，再通过接入卡（`skills/experience-designer/references/products/<product_id>.md`）读取产品。接入与实测记录放 `docs/product-records/`，格式见 CONTRIBUTING“产品接入”。接入卡字段与逐节映射表的格式见方案 6.2；映射类别为：流程（替代）、产品字段模板、判定规则、产品约束、资产索引、专项工具、不适用、待负责人确认。
 
 产品 Skill 越贴合上面第 1、2 节的划分，接入卡的映射越直接，“待负责人确认”的节越少。当前三张映射表均已确认，没有待确认的节。
 

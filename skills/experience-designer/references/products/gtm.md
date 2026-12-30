@@ -1,34 +1,17 @@
 # GTM 竞价策略助手接入卡（gtm）
 
-> 2026-12-29 建立。产品入口、脚手架、路由、组件索引和检查脚本已核对，映射已由用户确认。
-
 | 字段 | 内容 |
 |---|---|
 | product_id | `gtm` |
 | display_name | GTM 竞价策略助手 |
-| aliases | GTM 竞价策略助手、GTM竞价策略助手、竞价策略助手、gtm-bidding-prototype。英文忽略大小写。明确指向本产品的 GTM 工程、`gtm-tokens` 或 `GtmPage` 等专属资产也可识别。单独的 GTM、竞价、竞品、AI 问数等词不足以确定产品 |
 | 形态 | 营销中心价格监测与经营分析应用，含业务看板、查询列表和 AI 问数。Vue 3 + TypeScript + Vite，PC 用 Naive UI、Arco 图标，移动 H5 用 Vant 4，两端用 ECharts 和共享数据层 |
 | 端/角色范围 | PC 与移动端双工程，默认双端。产品经理看交互演示，开发人员复用页面和样式。覆盖我品价格巡检、竞品价格监控、重点产品表现、竞品上新、每日重点工作和 AI 问数 |
 | 来源仓库 | https://github.com/HisenseUED/GTM ，Skill 在仓库根目录，名称 `gtm-bidding-prototype` |
-| 固定 commit | `81232ee50f1c0ad37468bbd87c4e20823419d8ff`（main，2026-12-29，CHANGELOG 记为 v1.1.0，未见版本标签） |
-| 本机位置 | 维护者本机为 `~/Code/GTM`。其他机器按[资料准备](../../methods/product-assets.md)下载登记 |
+| 固定 commit | `81232ee50f1c0ad37468bbd87c4e20823419d8ff`（分支 `main`，v1.1.0） |
 | 依赖的其他 Skill | 无。Node ≥18、pnpm 9，PC 依赖内网私有包 `@jhkfe/ant-design-vue`、`@jhkfe/op-ui` |
 | 交付位置 | 用户指定的独立工作目录，完整复制 `assets/templates/gtm-starter/`。已有工程按授权范围迭代。交付可运行工程与页面直达链接 |
 | 检查命令 | 从资料目录运行 `bash scripts/scaffold.sh <目标目录> --no-install`，在工程内锁定安装并运行 `node scripts/gen-gtm-tokens.mjs --check`。从资料目录执行 `bash scripts/preview.sh <工程目录> both`，按范围改用 `pc` 或 `mobile`。依赖限制见下表 |
 | 产品约束摘要 | 复用既有页面、组件和 shared 数据层。PC 与移动端分别实现视图，共用筛选口径、数据请求和导出逻辑。默认 demo 模拟数据，纯前端 |
-| 维护人 | 映射由用户确认（D-19） |
-| 映射确认 | 已确认（用户，2026-12-29） |
-| 核验日期 | 2026-12-29 |
-
-## 接入状态
-
-| 维度 | 状态 | 说明 |
-|---|---|---|
-| 资料 | 已核对 | 已读入口、需求、页面目录、扩展、门禁和预览文档。设计系统按端与页面选读 |
-| 资源 | 可解析 | 已定位 62 份参考文档、脚手架、共享数据层与两端路由 |
-| 工程 | 部分通过 | 仓库外副本初始化和 55 项 token 同步检查通过。pnpm 9.15.9 严格安装因移动端锁文件差异失败，普通安装在公共源获取 `@jhkfe/ant-design-vue` 时返回 404。仅含 mobile、shared 的临时副本安装及 demo 构建通过，有 Tailwind 内容配置、分包体积等警告 |
-| 体验 | 部分检查 | Chromium 375px 验证每日重点工作、我品价格巡检、竞品价格监控及 AI 问数首屏，无控制台报错或页面横向溢出。未验证完整问答、PC、双端预览与真实需求 |
-
 ## 逐节映射表
 
 路径相对产品仓库。下表中的 `packages/` 和工程脚本相对 `assets/templates/gtm-starter/`。

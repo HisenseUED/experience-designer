@@ -1,34 +1,17 @@
 # 盘古3.0（中后台通用）接入卡（pangea-vue）
 
-> 状态：映射表已由用户（团队负责人）于 2026-11-28 确认。部分节只按标题归类，见缺口，任务 5 前复核。
-
 | 字段 | 内容 |
 |---|---|
 | product_id | `pangea-vue` |
 | display_name | 盘古3.0（中后台通用，Pangea Design Vue） |
-| aliases | 盘古3.0、Pangea Vue、pangea-design-vue、中后台通用。仅在用户指定，或工程依赖 `@arco-themes/vue-pangea-3-linear` 时匹配；不因“中后台”字样自动匹配。用户提到 MSC 及其别名、或工程含 `src/components/msc/` 时按 [MSC](msc.md) 接入卡，不按本卡 |
 | 形态 | 通用 B 端/中后台 Web 前端：Vue 3 + Vite + TypeScript + Arco Design Vue + Pangea 主题包；纯前端，不涉及后端；不是某个具体业务产品 |
 | 端/角色范围 | PC 端。使用者两类：PM（mock 数据的高保真 demo）与开发工程师（对接既有接口） |
 | 来源仓库 | https://github.com/HisenseUED/pangea-design-skill ；Skill 路径 `skills/pangea-design-vue` |
-| 固定 commit | `5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3`（2026-12-05；在 `004978f` 之上只多一次仓库地址更新，仓库已转移到 HisenseUED），分支 main，已推送，与远端一致；在 `c20be4a`（2026-10-11）之上有 3 次提交：共享组件 `FilterBar` 修正；台账；G7 键盘检查、新增共享组件 `ActionLink`、示例页行内动作改为可键盘操作、脚手架全局焦点环（见其 CHANGELOG [Unreleased]）；CHANGELOG 最新发布 1.4.4（2026-10-10）；SKILL.md 无 metadata.version。读取时工作区干净 |
-| 本机位置 | 维护者本机为 `~/Code/pangea-design-skill`（D-18，直接读取现有工作副本）；其他机器由入口在首次使用时征得用户同意后下载并登记（[资料准备](../../methods/product-assets.md)）；登记到 `~/.experience-designer/products.md` 由任务 5.3 完成 |
+| 固定 commit | `5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3`（分支 `main`） |
 | 依赖的其他 Skill | 无硬依赖。**非智能体产品：不参照 `pangea-design-ai` 与《智能体产品交互设计指南》的约束**（用户 2026-11-29 明确；规则索引 A-* 不适用）。同仓库的 `pangea-design-universal`（技术栈无关版）与本 Skill 共用 `references/design-core.md`；通用 rule-index 只引用 universal 的规则正文，Vue 组件、模板、门禁留在本接入卡 |
 | 交付位置 | 由 `templates/project-starter` 复制到目标目录的完整 Vue 工程。本阶段验证对象为“会议室预约系统”，位置 `tests/projects/meeting-room-booking/`（D-15）；该系统属 Skill 自带测试场景 S3，见方案 F13 |
-| 检查命令（2026-12-01 在脚手架原样副本实测通过：install、gate、dev） | `npm install`；`npm run gate`（check-tokens + vue-tsc --noEmit + vite build）；`npm run dev`；`npm run build:embed`（单文件 HTML，aily/妙搭 等嵌入式环境）；`npm run build:history` |
+| 检查命令 | `npm install`；`npm run gate`（check-tokens + vue-tsc --noEmit + vite build）；`npm run dev`；`npm run build:embed`（单文件 HTML，aily/妙搭 等嵌入式环境）；`npm run build:history` |
 | 产品约束摘要 | 只产出前端；基于 project-starter 起步；不重写全局 Layout；颜色只用语义 token；功能性图标用 Arco 默认、业务图标用图标包；模板里不写 TS 类型注解；先类型检查再依赖 dev server；命中模板的页面照抄模板结构。全文见映射表 |
-| 维护人 | 待指定。飞书清单联络线索（飞书清单登记，仅线索，未联系） |
-| 映射确认 | 已确认（用户，团队负责人，2026-11-28） |
-| 核验日期 | 2026-11-28 |
-
-## 接入状态
-
-| 维度 | 状态 | 说明 |
-|---|---|---|
-| 资料 | 有缺口 | SKILL.md 约 490 行：开头至“关键约定”、PM Demo 全部章节已读；“Skill 索引”只读了标题。references 只读目录与文件名，未读正文 |
-| 资源 | 可解析 | 路径存在；未在目标工具中加载验证 |
-| 工程 | 通过（脚手架原样副本） | 2026-12-01 @c20be4a：在 `tests/runs/20261201-pangea-env/starter-copy` 中 `npm install` 退出码 0（110 个包，12 条依赖漏洞提示未处理）、`npm run gate` 退出码 0、`npm run dev` HTTP 200；`build:embed`、`build:history` 未测。会议室预约系统工程尚未创建 |
-| 体验 | 未检查 | 尚无任务 |
-
 ## 逐节映射表
 
 类别取值：流程（替代）/ 产品字段模板 / 判定规则 / 产品约束 / 资产索引 / 专项工具 / 不适用 / 待负责人确认（当前无）。
@@ -36,7 +19,7 @@
 | 节 | 位置 | 类别 | 处理 |
 |---|---|---|---|
 | frontmatter 触发描述 | SKILL.md 头部 | 不适用 | 面向工具的触发描述 |
-| 两阶段强制门 | SKILL.md“最高优先级：两阶段强制门” | 流程（替代） | 由 SKILL.md“确认单与停止点”替代；“已确认”标准一致。该节第三个跳过条件“用户显式要求不用出文档直接做”入口未定义，见缺口 1（已关闭） |
+| 两阶段强制门 | SKILL.md“最高优先级：两阶段强制门” | 流程（替代） | 由 SKILL.md“确认单与停止点”替代；“已确认”标准一致。第三个跳过条件“用户显式要求不用出文档直接做”对应入口的同类条款 |
 | 定位与适用范围 | SKILL.md | 产品约束 | 面向海信集团 B 端/中后台；规范执行为先，不做规范外自由发挥；组件 API 与 Arco Design Vue 一致；取值以 references/theme 为准，不使用 Arco 默认蓝 |
 | 核心目的与受众 | SKILL.md | 资产索引 | PM（mock 数据）与开发工程师（既有接口）两类使用者，产物结构一致 |
 | 纯前端铁律 | SKILL.md | 产品约束 | 只产出前端：页面、路由、组件、样式、前端状态、mock 或既有接口；不涉及后端 |
@@ -68,11 +51,8 @@
 
 ## 缺口
 
-1. **跳过条件**：本 Skill 允许“用户显式要求不用出文档直接做”时跳过需求文档；通用层已增加同类条款（用户明确要求时可跳过，任务记录写明），该缺口已关闭。
-2. 确认单保存位置与产品建议的 `docs/requirement.md` 不一致，已按用户确认处理（按 D-07 位置保存）。
-3. references 正文（requirement-intake、quality-gates、design.md、patterns、components 等）尚未通读，映射只依据 SKILL.md 的描述与标题；任务 5 前对本次用到的模板与门禁通读复核。
-4. 产品专属业务组件目前只有 MSC，与本阶段验证无关，不会触发。
-5. 命令未实测（任务 5 已实测，见接入状态）。
+1. references 正文未通读，做任务前对用到的模板与门禁通读。
+2. 确认单按入口位置保存，不另写产品建议的 `docs/requirement.md`。
 
 ## 已批准例外（G-07）
 | 例外 | 冲突的规则 | 依据 | 范围 | 批准 |

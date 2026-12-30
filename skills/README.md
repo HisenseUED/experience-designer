@@ -11,7 +11,7 @@ experience-designer/
 ├── SKILL.md                  # 运行时第一个读取的文件，≤150 行
 ├── methods/                  # 怎么做：七个专业方法模块
 ├── references/               # 依据什么：路由、规则索引、质量基线、公共资产、产品目录与接入卡
-│   └── products/             # 每个产品一张接入卡：来源与固定版本、逐节映射表
+│   └── products/             # 每个产品一张接入卡：固定版本、检查命令、约束、逐节映射（维护记录在 docs/product-records/）
 └── assets/templates/         # 确认单 design-brief、任务记录、问题记录模板
 ```
 
@@ -20,6 +20,7 @@ experience-designer/
 | `SKILL.md` | 这个任务走哪条路径、在哪里停下确认 | 方案第 5 节 | 通用包维护人 |
 | `methods/` | 每一步怎么执行、完成标准是什么 | 方案 4.2 契约 | 通用包维护人 |
 | `references/rule-index.md` 等 | 适用哪些规则、规则在哪、是否批准 | 飞书规范、Pangea universal | 规则批准人 |
+| `references/product-catalog.md` | 这句话、这个工程对应哪个产品 | 各接入卡 | 通用包维护人 |
 | `references/products/*.md` | 产品仓库在哪、什么版本；产品 SKILL.md 每一节属于流程、字段模板、判定规则、约束、资产还是工具 | 各产品仓库 | 通用包维护人编写，团队负责人确认映射 |
 | `assets/templates/` | 记录写成什么样 | 方案 6.3 | 通用包维护人 |
 

@@ -23,6 +23,20 @@
 4. 改动影响已确认决策、规则来源或产品接入时，更新 PROJECT_CONTEXT；对使用者可感知时记入 CHANGELOG `[Unreleased]`。
 5. 已安装到本机工具目录的副本，需要同步时先备份再同步，并在 PROJECT_CONTEXT 记录。
 
+## 产品接入
+
+每个产品有三处内容，一处只写一类：
+
+| 位置 | 写什么 | 入口是否读取 |
+|---|---|---|
+| `skills/experience-designer/references/product-catalog.md` | 识别词、工程特征、不能单独认定的词、是否智能体 | 识别产品时读 |
+| `skills/experience-designer/references/products/<id>.md` | 做任务要用的：固定版本、脚手架、检查命令、约束、逐节映射、影响任务的缺口 | 认定后只读这一张 |
+| `docs/product-records/<id>.md` | 版本来历、实测记录、接入状态、映射确认、已解决事项 | 不读 |
+
+- 识别词只写能单独认定产品的词。通用业务词和模块名写进“不能单独认定”。
+- 固定版本写在接入卡，README“手动准备”的克隆命令保持一致，`check-package.mjs` 会核对。
+- 发布前运行 `node scripts/check-drift.mjs`（需联网），列出落后于产品仓库的固定版本。是否升级由维护者决定；升级要先在新版本上实测。
+
 ## 版本规则
 
 - 能力包版本 `x.y.z` 以 `skills/experience-designer/SKILL.md` 的 `metadata.version` 为唯一来源；`x` 大版本（结构或契约不兼容），`y` 能力迭代，`z` 问题修复。首版冻结前为 `0.y.z`。

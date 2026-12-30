@@ -1,34 +1,17 @@
 # 海外投放助手接入卡（hilnsight）
 
-> 2026-12-29 建立。产品入口、模板、检查命令和工作台关键交互已核对，映射已由用户确认。
-
 | 字段 | 内容 |
 |---|---|
 | product_id | `hilnsight` |
 | display_name | 海外投放助手（Hilnsight） |
-| aliases | 海外投放助手、海外智能投放助手、海外广告投放助手、广告投放 AI 助手、Hilnsight、hilnsight-prototype。英文忽略大小写。工程用 `package.json` 的 `overseas-ads-agent-starter` 和 `src/views/WorkbenchView.vue`、`src/views/AdminView.vue` 共同识别。仅提及投放平台、图表、预算或通用智能体组件时不自动匹配 |
 | 形态 | 沉浸式对话工作台，含会话侧栏、对话区、按需打开的产物面板。管理中心为独立后台视图。Vue 3 + TypeScript + Vite + Element Plus + ECharts，响应式 Web |
 | 端/角色范围 | 投放优化人员使用工作台，管理人员配置用户、智能体、权限、数据源和元数据。覆盖 Google Ads、Meta Ads、TikTok Ads 的诊断、优化和素材场景 |
 | 来源仓库 | https://github.com/HisenseUED/Hilnsight ，Skill 在仓库根目录，名称 `hilnsight-prototype`。原候选“海外智能投放助手”沿用为别名 |
-| 固定 commit | `29da32791396e28376d297e97cb167a05bace5a0`（main，2026-12-29，CHANGELOG 记为 v1.0.0，未见版本标签。模板 package 版本为 0.1.0） |
-| 本机位置 | 维护者本机为 `~/Code/Hilnsight`。其他机器按[资料准备](../../methods/product-assets.md)下载登记 |
+| 固定 commit | `29da32791396e28376d297e97cb167a05bace5a0`（分支 `main`，v1.0.0） |
 | 依赖的其他 Skill | 无。交互参考智能体指南 V1.4，按当前质量基线核对适用规则 |
 | 交付位置 | 用户指定的独立 Vue 工程。新建时复制 `assets/templates/vue-starter/`，保留完整工作台和管理中心，避免覆盖已有工程 |
 | 检查命令 | 在交付工程运行 `npm ci`、`npm run gate`、`npm run dev`。按实际输出给出预览链接。详见下表 |
 | 产品约束摘要 | 本地模拟数据，Vue 组合式 API，Element Plus 组件、Arco 图标、Pangea 映射变量、SCSS scoped、vue-echarts。写操作按风险确认。复用已有对话与数据结果组件 |
-| 维护人 | 映射由用户确认（D-19） |
-| 映射确认 | 已确认（用户，2026-12-29） |
-| 核验日期 | 2026-12-29 |
-
-## 接入状态
-
-| 维度 | 状态 | 说明 |
-|---|---|---|
-| 资料 | 已核对 | 已读入口、需求、交互、工程、扩展、门禁及页面索引，组件、主题与业务文档按任务选读 |
-| 资源 | 可解析 | 18 份参考文档、模板及检查脚本均已定位。核对了工作台、管理中心、对话剧本、图表与确认卡 |
-| 工程 | 通过 | 仓库外副本 `npm ci`、`npm run gate` 退出 0，Vite 预览正常。构建有 Sass 旧 API 和分包体积警告 |
-| 体验 | 部分检查 | Chromium 验证付费 ROI 诊断、运行态、结果、折线图和全量数据。1440/850px 面板并排，700/375px 全屏。调整预算与出价时输入禁用，取消后恢复并回写结果。无控制台错误。未验证管理中心、完整无障碍检查及真实需求 |
-
 ## 逐节映射表
 
 路径相对产品仓库，`src/` 相对 `assets/templates/vue-starter/`。

@@ -1,34 +1,17 @@
 # 信小递接入卡（xinxiaodi）
 
-> 状态：映射表已由用户（团队负责人）于 2026-11-28 确认；2026-12-29 来源改为 `HisenseUED/XinXiaodi-Design`（D-26），管理端纳入范围，管理端各节按全文重新映射，2026-12-29 用户确认。司机端规范部分节仍只按标题归类，见缺口。
-
 | 字段 | 内容 |
 |---|---|
 | product_id | `xinxiaodi` |
 | display_name | 信小递（海信物流微信小程序，司机端 + 管理端） |
-| aliases | 信小递、司机端、管理端（及管理端六模块名：订单管理、运单管理、调度单管理、签收管理、超期预警）。两端有重名入口（回单上传、拖车业务、签收、异常/预警），只提入口名而未说端时必须消歧，不得默认某一端 |
 | 形态 | 移动端微信小程序的 HTML 原型（375px 手机框 demo），非智能体产品，没有构建工程、依赖安装或 dev server；纯 HTML/CSS/JS，引用 `references/ui.css` |
-| 端/角色范围 | 司机端（司机本人执行）与管理端（业务方对司机、单据管理）。**两端都在范围内**（2026-11-28 先验证司机端；2026-12-29 用户确认纳入管理端） |
+| 端/角色范围 | 司机端（司机本人执行）与管理端（业务方对司机、单据管理）。两端都在范围内。两端有重名入口（回单上传、拖车业务、签收、异常/预警），只提入口名而未说端时必须消歧，不得默认某一端 |
 | 来源仓库 | https://github.com/HisenseUED/XinXiaodi-Design ；Skill 在仓库根目录（`SKILL.md`、`references/`、`scripts/`）。2026-12-29 起为权威来源（D-26，取代 D-06 的 `xueting2026/xinxiaodi_design_skill`，旧仓库不再作为来源）；新仓库重新建立，不含旧仓库的提交历史 |
-| 固定 commit | `295739b77a10f00807c56f47fcf7fbb7fbde0e7a`（2026-12-29，`main`；在 `1c2e562` 之上修了校验脚本的 `/tmp` 误报与管理端 knownGaps 清单，由维护者经组织管理员授权修改）；SKILL.md 无 metadata.version，`Design-admin.md` 为 version 1.1，`scenario-map-admin.json` 为 version 2；读取时工作区无未提交改动 |
-| 本机位置 | 维护者本机为 `~/Code/XinXiaodi-Design`；其他机器由入口在首次使用时征得用户同意后下载并登记（[资料准备](../../methods/product-assets.md)）。旧克隆 `~/Code/xinxiaodi_design_skill`、`~/Code/hx_design_system` 都不使用 |
+| 固定 commit | `295739b77a10f00807c56f47fcf7fbb7fbde0e7a`（分支 `main`） |
 | 依赖的其他 Skill | 无。非智能体产品，不参照 `pangea-design-ai` 与《智能体产品交互设计指南》（规则索引 A-* 不适用） |
 | 交付位置 | 用户指定的工作目录下的原型 HTML 文件，**不写入 skill 目录**。原型用相对或绝对路径回指资料目录的 `references/ui.css` 与 `references/assets/` |
-| 检查命令（2026-12-29 @295739b 实测） | `node <本机路径>/scripts/verify-prototype.mjs <原型HTML绝对路径>`（`<本机路径>` 取 `~/.experience-designer/products.md` 中 xinxiaodi 一行；零依赖 Node，默认 `--ds references`，在任意工作目录运行都可；有 ERROR 退出码 1）。SKILL.md 与 Design.md 里写的 `.kiro/skills/xinxiaodi-design/...` 假定 Skill 已安装，按 D-16 改用资料目录路径。页面查看用浏览器在 375px 下打开 HTML，无服务可启动 |
+| 检查命令 | `node <本机路径>/scripts/verify-prototype.mjs <原型HTML绝对路径>`（`<本机路径>` 取 `~/.experience-designer/products.md` 中 xinxiaodi 一行；零依赖 Node，默认 `--ds references`，在任意工作目录运行都可；有 ERROR 退出码 1）。SKILL.md 与 Design.md 里写的 `.kiro/skills/xinxiaodi-design/...` 假定 Skill 已安装，按 D-16 改用资料目录路径。页面查看用浏览器在 375px 下打开 HTML，无服务可启动 |
 | 产品约束摘要 | 值只取 tokens.json；颜色用语义 token；间距 4 的倍数；圆角只用既定档位；所有原型引用 ui.css 并用其 class；不自造组件和图标；两端共用一份核心、不另存副本；默认 demo 模式；HTML 不留过程注释；产物不写进 skill 目录。管理端另有：列表卡片必带承运司机/车牌/客户，详情页默认只读 + 审核（回单上传除外），选择类动作用 sheet 不用居中 dialog，标签色语义与司机端一致。全文见映射表 |
-| 维护人 | 联络线索（飞书清单登记，未联系；映射由用户确认，见 D-19） |
-| 映射确认 | 司机端与共用部分已确认（用户，团队负责人，2026-11-28）；管理端各节 2026-12-29 重新映射并经用户确认 |
-| 核验日期 | 2026-12-29 |
-
-## 接入状态
-
-| 维度 | 状态 | 说明 |
-|---|---|---|
-| 资料 | 有缺口 | SKILL.md、Design-admin.md 全文已读，scenario-map-admin.json 已读各节；Design.md（949 行，司机端）只读了标题和“Agent 消费速查”“Figma/PRD 还原前置流程”“产出后强制校验”；scenario-map.json（司机端）只读了顶层结构 |
-| 资源 | 可解析 | 路径存在；未在目标工具中加载验证 |
-| 工程 | 通过（校验脚本） | 2026-12-29 @295739b：`verify-prototype.mjs` 对 33 个成品页（资料目录在用户目录与 `/tmp` 下各一遍）退出码 0；仓库外原型用绝对引用、在 `/` 下运行 0 ERROR；图标指向素材目录以外时仍报 ERROR、退出码 1。2026-12-01 的负例（外链样式、自造 class、裸色值、外部图片）沿用。375px 浏览器查看未测 |
-| 体验 | 未检查 | 尚无任务 |
-
 ## 逐节映射表
 
 类别取值：流程（替代）/ 产品字段模板 / 判定规则 / 产品约束 / 资产索引 / 专项工具 / 不适用 / 待负责人确认（当前无）。
@@ -75,12 +58,9 @@
 
 ## 缺口
 
-1. 司机端 Design.md 与 scenario-map.json 多节只按标题或结构归类，首次做司机端任务前对用到的页型通读复核。
-2. SKILL.md 与 Design.md 里的校验命令写成 `.kiro/skills/...`，资料目录模式下改用检查命令字段的写法。
-3. 已解决（`295739b`）：`scenario-map-admin.json` 的 knownGaps 成品页清单已与实际 9 个文件一致；校验脚本 `/tmp` 下误报已修复。
-4. 签收管理、超期预警没有管理端自有成品页，按产品规则退回司机端底板或复用管理端订单/运单卡片；补做需要对应的 Figma 设计稿。
-5. 管理端尚未经入口做过真实任务验证。
-6. 新仓库不含 2026-10-10 之前的提交历史，旧历史只在 `xueting2026/xinxiaodi_design_skill`。
+1. 司机端 `Design.md` 与 `scenario-map.json` 多节只按标题或结构归类，做司机端任务前对用到的页型通读。
+2. SKILL.md 与 Design.md 里的校验命令写成 `.kiro/skills/...`，资料目录模式下按“检查命令”一行改写。
+3. 签收管理、超期预警没有管理端自有成品页，按产品规则退回司机端底板或复用管理端订单、运单卡片。
 
 ## 实测注意（2026-12-01，EV 信小递）
 - 文字 Token 编号与直觉相反：`--text-1` 是最浅的灰（占位符），`--text-2` 为辅助色，`--text-3` 才是主文字深色。校验脚本不会拦截误用。

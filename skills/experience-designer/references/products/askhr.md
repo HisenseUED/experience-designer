@@ -1,34 +1,17 @@
 # AskHR 接入卡（askhr）
 
-> 状态：映射表已由用户（团队负责人）于 2026-11-28 确认。部分节只按标题归类，见缺口，任务 5 前复核。
-
 | 字段 | 内容 |
 |---|---|
 | product_id | `askhr` |
 | display_name | AskHR（HiHR 企业人资 AI 工作台） |
-| aliases | AskHR、HiHR、薪酬智参（薪酬智参是其逻辑子应用）。仅在用户指定，或仓库为 HR-Portal、工程为 hihr-workbench 时匹配 |
 | 形态 | 智能体产品：主对话 Agent + 业务页触发的右侧 Copilot；React 19 + TypeScript + Tailwind v4 + shadcn（Base UI）；纯前端预设数据 |
 | 端/角色范围 | 桌面端。角色与页面范围以 `references/product-map.md` 为准（本次未逐项读取） |
 | 来源仓库 | https://github.com/HisenseUED/AskHR ；Skill 路径 `skills/askhr-prototype` |
-| 固定 commit | `0aaf603ecf3662538029c73a11de655bb149a470`（2026-12-05，已推送 `user/yangshuo`；在 `2e201aa` 之上 4 次提交（`06b94a6` 功能、`1b360be` 同步更新日志与上下文、其后为文档与仓库地址更新；仓库 2026-12-05 转移到 HisenseUED）；功能部分：漏斗卡片「分析转化瓶颈」入口、卡片级快照、全景场景播放运行中状态，即任务 6 已签收的实现），分支 `user/yangshuo`；Skill 版本 0.3.0（SKILL.md metadata.version）；读取时工作区无未提交改动 |
-| 本机位置 | 维护者本机为 `~/Code/HR-Portal`（D-18，直接读取现有工作副本）；其他机器由入口在首次使用时征得用户同意后下载并登记（[资料准备](../../methods/product-assets.md)）；登记到 `~/.experience-designer/products.md` 由任务 5.3 完成。本机三个工具目录中的已安装 askhr-prototype 都是指向该目录的软链，工作副本变化会直接影响已安装 Skill |
+| 固定 commit | `0aaf603ecf3662538029c73a11de655bb149a470`（分支 `user/yangshuo`，Skill 0.3.0） |
 | 依赖的其他 Skill | 无运行依赖。pangea-design-ai 的采纳规则已摘录进 `references/pangea-baseline.md`；需要细节时才读 pangea-design-ai 的 design.md，且不套用其新建产品流程 |
 | 交付位置 | `HR-Portal/hihr-workbench/`，在个人分支 `user/<名字>` 上改动 |
-| 检查命令（2026-11-30 实测通过） | `cd hihr-workbench && npm run gate`（lint、check:tokens、check:scripts、check:askhr、tsc 与构建）；预览 `npm run dev -- --host 127.0.0.1 --port 5174`；截图 `node ../skills/askhr-prototype/scripts/shoot.mjs --only <页面>`。已知：lint 有 2 条既有 warning，不得新增 |
+| 检查命令 | `cd hihr-workbench && npm run gate`（lint、check:tokens、check:scripts、check:askhr、tsc 与构建）；预览 `npm run dev -- --host 127.0.0.1 --port 5174`；截图 `node ../skills/askhr-prototype/scripts/shoot.mjs --only <页面>`。已知：lint 有 2 条既有 warning，不得新增 |
 | 产品约束摘要 | 纯前端预设数据；业务页触发 AI 只预填不执行；对话与产物组件一套；颜色只用语义 Token；不恢复已撤回方向；个人分支，不合并 main，commit/push 仅在用户明确要求时。全文见映射表“铁律 1–10” |
-| 维护人 | 待指定。飞书清单联络线索（飞书清单登记，仅线索，未联系） |
-| 映射确认 | 已确认（用户，团队负责人，2026-11-28） |
-| 核验日期 | 2026-11-28 |
-
-## 接入状态
-
-| 维度 | 状态 | 说明 |
-|---|---|---|
-| 资料 | 有缺口 | SKILL.md 全文已读；references 只读了标题，以及 scene-authoring“动手前先写场景说明”、release“分支/验证/截图自检/提交/发版”、pangea-baseline 开头、interaction-rules“业务页面触发 AI” |
-| 资源 | 可解析 | 路径存在；未在目标工具中加载验证 |
-| 工程 | 通过 | 2026-11-30 @2e201aa：`npm run gate` 退出码 0（lint 2 条既有 warning、chunk 体积提示）；`npm run dev -- --host 127.0.0.1 --port 5174` HTTP 200；`shoot.mjs` 8/8 张成功（需 `PLAYWRIGHT_PATH`；后台 dev server 必须加 `< /dev/null`，否则会被挂起），见 `tests/runs/20261130-askhr-env/` |
-| 体验 | 未检查 | 尚无任务 |
-
 ## 逐节映射表
 
 类别取值：流程（替代）/ 产品字段模板 / 判定规则 / 产品约束 / 资产索引 / 专项工具 / 不适用 / 待负责人确认（当前无）。
@@ -75,7 +58,4 @@
 
 ## 缺口
 
-1. references 的多个节只按标题归类、未逐条读取正文，任务 6 之前通读复核。
-2. “改动流程 7 记录”与方案“不修改产品 Skill”冲突，已按用户确认处理（只记建议，不改产品 Skill）。
-3. 个人分支：已由用户指定 `user/yangshuo`（2026-11-30），缺口关闭。
-4. 命令与 Playwright 路径未实测。
+1. references 多数只按标题归类，做任务前对用到的文件通读。

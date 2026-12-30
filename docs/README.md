@@ -4,6 +4,7 @@
 |---|---|---|
 | `plans/` | 阶段方案。当前执行依据：[2026-11-28-phase1-development-plan.md](plans/2026-11-28-phase1-development-plan.md) | `YYYY-MM-DD-<主题>.md` |
 | `plans/archive/` | 方案旧版，只读 | 同名加 `.v<n>` |
+| `product-records/` | 各产品的接入与实测记录、未接入候选清单，不随 Skill 安装 | `<product_id>.md` |
 
 ## 当前文档
 
