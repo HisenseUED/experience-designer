@@ -7,7 +7,7 @@
 | 形态 | 移动端微信小程序的 HTML 原型（375px 手机框 demo），非智能体产品，没有构建工程、依赖安装或 dev server；纯 HTML/CSS/JS，引用 `references/ui.css` |
 | 端/角色范围 | 司机端（司机本人执行）与管理端（业务方对司机、单据管理）。两端都在范围内。两端有重名入口（回单上传、拖车业务、签收、异常/预警），只提入口名而未说端时必须消歧，不得默认某一端 |
 | 来源仓库 | https://github.com/HisenseUED/XinXiaodi-Design ；Skill 在仓库根目录（`SKILL.md`、`references/`、`scripts/`）。2026-12-29 起为权威来源（D-26，取代 D-06 的 `xueting2026/xinxiaodi_design_skill`，旧仓库不再作为来源）；新仓库重新建立，不含旧仓库的提交历史 |
-| 固定 commit | `295739b77a10f00807c56f47fcf7fbb7fbde0e7a`（分支 `main`） |
+| 固定 commit | `295739b77a10f00807c56f47fcf7fbb7fbde0e7a`（分支 `main`，标签 `v1.0.0`） |
 | 依赖的其他 Skill | 无。非智能体产品，不参照 `pangea-design-ai` 与《智能体产品交互设计指南》（规则索引 A-* 不适用） |
 | 交付位置 | 用户指定的工作目录下的原型 HTML 文件，**不写入 skill 目录**。原型用相对或绝对路径回指资料目录的 `references/ui.css` 与 `references/assets/` |
 | 检查命令 | `node <本机路径>/scripts/verify-prototype.mjs <原型HTML绝对路径>`（`<本机路径>` 取 `~/.experience-designer/products.md` 中 xinxiaodi 一行；零依赖 Node，默认 `--ds references`，在任意工作目录运行都可；有 ERROR 退出码 1）。SKILL.md 与 Design.md 里写的 `.kiro/skills/xinxiaodi-design/...` 假定 Skill 已安装，按 D-16 改用资料目录路径。页面查看用浏览器在 375px 下打开 HTML，无服务可启动 |

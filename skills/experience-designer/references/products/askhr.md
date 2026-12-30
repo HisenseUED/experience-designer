@@ -7,7 +7,7 @@
 | 形态 | 智能体产品：主对话 Agent + 业务页触发的右侧 Copilot；React 19 + TypeScript + Tailwind v4 + shadcn（Base UI）；纯前端预设数据 |
 | 端/角色范围 | 桌面端。角色与页面范围以 `references/product-map.md` 为准（本次未逐项读取） |
 | 来源仓库 | https://github.com/HisenseUED/AskHR ；Skill 路径 `skills/askhr-prototype` |
-| 固定 commit | `0aaf603ecf3662538029c73a11de655bb149a470`（分支 `main`，Skill 0.3.0） |
+| 固定 commit | `0aaf603ecf3662538029c73a11de655bb149a470`（分支 `main`，标签 `v1.2.0`，Skill 0.3.0） |
 | 依赖的其他 Skill | 无运行依赖。pangea-design-ai 的采纳规则已摘录进 `references/pangea-baseline.md`；需要细节时才读 pangea-design-ai 的 design.md，且不套用其新建产品流程 |
 | 交付位置 | `HR-Portal/hihr-workbench/`，在个人分支 `user/<名字>` 上改动 |
 | 检查命令 | `cd hihr-workbench && npm run gate`（lint、check:tokens、check:scripts、check:askhr、tsc 与构建）；预览 `npm run dev -- --host 127.0.0.1 --port 5174`；截图 `node ../skills/askhr-prototype/scripts/shoot.mjs --only <页面>`。已知：lint 有 2 条既有 warning，不得新增 |

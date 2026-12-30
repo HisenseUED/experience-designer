@@ -7,7 +7,7 @@
 | 形态 | 通用 B 端/中后台 Web 前端：Vue 3 + Vite + TypeScript + Arco Design Vue + Pangea 主题包；纯前端，不涉及后端；不是某个具体业务产品 |
 | 端/角色范围 | PC 端。使用者两类：PM（mock 数据的高保真 demo）与开发工程师（对接既有接口） |
 | 来源仓库 | https://github.com/HisenseUED/pangea-design-skill ；Skill 路径 `skills/pangea-design-vue` |
-| 固定 commit | `5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3`（分支 `main`） |
+| 固定 commit | `5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3`（分支 `main`，标签 `v1.5.0`） |
 | 依赖的其他 Skill | 无硬依赖。**非智能体产品：不参照 `pangea-design-ai` 与《智能体产品交互设计指南》的约束**（用户 2026-11-29 明确；规则索引 A-* 不适用）。同仓库的 `pangea-design-universal`（技术栈无关版）与本 Skill 共用 `references/design-core.md`；通用 rule-index 只引用 universal 的规则正文，Vue 组件、模板、门禁留在本接入卡 |
 | 交付位置 | 由 `templates/project-starter` 复制到目标目录的完整 Vue 工程。本阶段验证对象为“会议室预约系统”，位置 `tests/projects/meeting-room-booking/`（D-15）；该系统属 Skill 自带测试场景 S3，见方案 F13 |
 | 检查命令 | `npm install`；`npm run gate`（check-tokens + vue-tsc --noEmit + vite build）；`npm run dev`；`npm run build:embed`（单文件 HTML，aily/妙搭 等嵌入式环境）；`npm run build:history` |

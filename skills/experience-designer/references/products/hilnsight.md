@@ -7,7 +7,7 @@
 | 形态 | 沉浸式对话工作台，含会话侧栏、对话区、按需打开的产物面板。管理中心为独立后台视图。Vue 3 + TypeScript + Vite + Element Plus + ECharts，响应式 Web |
 | 端/角色范围 | 投放优化人员使用工作台，管理人员配置用户、智能体、权限、数据源和元数据。覆盖 Google Ads、Meta Ads、TikTok Ads 的诊断、优化和素材场景 |
 | 来源仓库 | https://github.com/HisenseUED/Hilnsight ，Skill 在仓库根目录，名称 `hilnsight-prototype`。原候选“海外智能投放助手”沿用为别名 |
-| 固定 commit | `29da32791396e28376d297e97cb167a05bace5a0`（分支 `main`，v1.0.0） |
+| 固定 commit | `29da32791396e28376d297e97cb167a05bace5a0`（分支 `main`，标签 `v1.0.0`） |
 | 依赖的其他 Skill | 无。交互参考智能体指南 V1.4，按当前质量基线核对适用规则 |
 | 交付位置 | 用户指定的独立 Vue 工程。新建时复制 `assets/templates/vue-starter/`，保留完整工作台和管理中心，避免覆盖已有工程 |
 | 检查命令 | 在交付工程运行 `npm ci`、`npm run gate`、`npm run dev`。按实际输出给出预览链接。详见下表 |

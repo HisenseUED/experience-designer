@@ -42,6 +42,7 @@
 - 能力包版本 `x.y.z` 以 `skills/experience-designer/SKILL.md` 的 `metadata.version` 为唯一来源；`x` 大版本（结构或契约不兼容），`y` 能力迭代，`z` 问题修复。首版冻结前为 `0.y.z`。
 - 产品 Skill 版本按其自身版本号或“仓库 + commit”记录在接入卡，不随能力包版本变化。
 - 规则来源记录飞书 revision 或仓库 commit。
+- 发布必须打 `vX.Y.Z` 标签并推送：使用者的版本检查只认这个格式的标签。版本段标题下写一句摘要，更新提示会展示它。
 - 发布时把 `[Unreleased]` 归入版本号与日期；打包产物放 `releases/`，不入 Git。
 
 ## 入库边界

@@ -122,3 +122,5 @@
 - 2026-12-30 用户确认架构优化 1–7：已有工程无接入卡时在原工程改（SKILL.md、task-routing、prototype-build、product-assets）；信小递通用模块名不再单独认定；commit 不一致处理统一；产品目录改为识别索引（识别词、工程特征、不可单独认定、智能体）；8 张接入卡拆出维护记录到 `docs/product-records/`，卡总字符约 5 万降到 4.2 万；`check-package.mjs` 增目录、记录、识别词重复、README 固定版本一致性检查（4 个反例均报错）；新增 `check-drift.mjs`（需联网）。当次结果：HiMate 落后（`ef398da` → `98621e3`），AskHR 固定在个人分支 `user/yangshuo`、默认分支 `2e201aa`，其余 6 个产品与 shadcn v2.0.8、UEDJudge 1.5.1 一致。固定版本未升级。
 - 2026-12-30 HiMate 固定版本 `ef398da` → `98621e3`（仓库外副本 `npm ci`、`npm run gate`（指定 `HCS_BASE`）、`check-context` 通过，桌面首页打开无错误）。
 - 2026-12-30 用户要求：AskHR `user/yangshuo` 快进合并到 `main`（`0aaf603`）；发布 0.10.0。
+- 2026-12-30 实现版本检查与更新（`skills/experience-designer/scripts/update.mjs`、SKILL.md“版本检查”、product-assets“版本对齐”）。脚本 10 个场景实测通过（复制安装、软链干净/有改动/其他分支、离线、不存在版本、主目录为仓库、真实仓库 0.9.0→0.10.0）；Codex 实测旧版本先询问更新、代下载的 MSC 从 v1.4.0 切到固定版本且其他资料不动。未测：用户拒绝更新后继续、Windows、Kiro/WorkBuddy。
+- 2026-12-30 用户要求：7 个产品仓库固定版本补标签并推送（远端核对一致）；发布 0.11.0。
