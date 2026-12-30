@@ -223,9 +223,10 @@ function checkProducts() {
       const missing = RECORD_FIELDS.filter((x) => !r.includes(x));
       if (missing.length) err(record, `维护记录缺少字段：${missing.join('、')}`);
     }
-    const pin = /^\| 固定 commit \| `([0-9a-f]{40})`/m.exec(t);
+    const pin = /^\| 固定 commit \| `([0-9a-f]{40})`([^|]*)\|/m.exec(t);
     const repo = /^\| 来源仓库 \| https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/m.exec(t);
     if (!pin) { err(f, '“固定 commit”应以 40 位提交号开头'); continue; }
+    if (!/标签 `v\d+\.\d+\.\d+`/.test(pin[2])) err(f, '“固定 commit”须同时登记产品仓库标签 `vX.Y.Z`');
     if (!repo) { err(f, '“来源仓库”应以 GitHub 地址开头'); continue; }
     const clone = readme.split('\n').find((l) => l.startsWith('git clone') && l.includes(`${repo[1]}.git`));
     if (!clone) err(readmeFile, `手动准备缺少 ${id} 的克隆命令`);

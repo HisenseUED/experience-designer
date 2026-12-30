@@ -6,11 +6,15 @@
 
 | 字段 | 内容 |
 |---|---|
-| 固定 commit | `aff8bbea1dea4579fc7cca73dbf9ba1cb4990ac1`（main，首批资料，暂无版本标签） |
+| 固定 commit | `aff8bbea1dea4579fc7cca73dbf9ba1cb4990ac1`（分支 `main`，标签 `v1.0.0`） |
 | 本机位置 | `~/Code/xintianweng`，在本机产品表登记一条仓库路径和两个 Skill 目录 |
 | 维护人 | 接入映射由用户统一确认（D-19） |
 | 映射确认 | 已确认（用户，2026-12-30）。移动报表采用集团报表的指标语义与图表规则，布局和控件按移动端规范执行 |
 | 核验日期 | 2026-12-30 |
+
+## 版本核验
+
+2026-12-30 发布[信天翁 v1.0.0](https://github.com/HisenseUED/xintianweng/releases/tag/v1.0.0)。远端标签解析到 `aff8bbe`，与 `main`、接入卡和本机资料一致。该标签覆盖桌面端和移动端两个 Skill。
 
 ## 资料整理
 

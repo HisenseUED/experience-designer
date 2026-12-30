@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// 检查各产品仓库、默认起步模板与评测工具是否已超过固定版本。只读远端引用，不克隆、不修改。
+// 核对产品仓库的标签与固定提交，检查产品分支、默认起步模板与评测工具的版本差异。
 // 用法：node scripts/check-drift.mjs
-// 退出码：0 = 全部一致；1 = 有落后或分支差异；2 = 有读取失败。需要网络。
+// 退出码：0 = 全部一致；1 = 有落后或分支差异；2 = 有核验失败。需要网络。
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -32,13 +32,25 @@ for (const n of fs.readdirSync(dir).filter((x) => x.endsWith('.md')).sort()) {
   if (!url || !pinRow) { failed++; report(id, '失败', '接入卡缺少来源仓库或固定 commit'); continue; }
   const [, pin, note] = pinRow;
   const branch = /分支 `([^`]+)`/.exec(note)?.[1] ?? 'main';
+  const tag = /标签 `(v\d+\.\d+\.\d+)`/.exec(note)?.[1];
+  if (!tag) { failed++; report(id, '失败', '接入卡缺少产品版本标签'); continue; }
+  const tagRef = `refs/tags/${tag}`;
   try {
-    const refs = new Map(lsRemote([url, 'HEAD', `refs/heads/${branch}`]).map(([sha, ref]) => [ref, sha]));
+    const remote = lsRemote([url, 'HEAD', `refs/heads/${branch}`, tagRef, `${tagRef}^{}`]);
+    const refs = new Map(remote.map(([sha, ref]) => [ref, sha]));
+    // 附注标签先解引用，轻量标签直接指向提交。
+    const taggedCommit = refs.get(`${tagRef}^{}`) ?? refs.get(tagRef);
+    if (!taggedCommit) { failed++; report(id, '失败', `远端没有标签 ${tag}`); continue; }
+    if (taggedCommit !== pin) {
+      failed++;
+      report(id, '失败', `标签 ${tag} 指向 ${taggedCommit.slice(0, 7)}，固定 ${pin.slice(0, 7)}`);
+      continue;
+    }
     const tip = refs.get(`refs/heads/${branch}`);
     if (!tip) { failed++; report(id, '失败', `远端没有分支 ${branch}`); continue; }
-    if (tip !== pin) { drift++; report(id, '落后', `${branch} 已是 ${tip.slice(0, 7)}，固定 ${pin.slice(0, 7)}`); }
-    else if (refs.get('HEAD') !== pin) { drift++; report(id, '分支', `固定在 ${branch}（${pin.slice(0, 7)}），默认分支是 ${refs.get('HEAD')?.slice(0, 7)}`); }
-    else report(id, '一致', pin.slice(0, 7));
+    if (tip !== pin) { drift++; report(id, '落后', `${branch} 已是 ${tip.slice(0, 7)}，固定 ${tag}（${pin.slice(0, 7)}）`); }
+    else if (refs.get('HEAD') !== pin) { drift++; report(id, '分支', `固定在 ${branch} 的 ${tag}（${pin.slice(0, 7)}），默认分支是 ${refs.get('HEAD')?.slice(0, 7)}`); }
+    else report(id, '一致', `${tag}（${pin.slice(0, 7)}）`);
   } catch (e) { failed++; report(id, '失败', String(e.stderr || e.message).trim().split('\n').pop()); }
 }
 
@@ -57,5 +69,5 @@ for (const [repo, file, pinRe, tagRe] of tagged) {
   } catch (e) { failed++; report(repo, '失败', String(e.stderr || e.message).trim().split('\n').pop()); }
 }
 
-console.log(`\n结果：${drift} 项与固定版本不同，${failed} 项读取失败。`);
+console.log(`\n结果：${drift} 项与固定版本不同，${failed} 项核验失败。`);
 process.exit(failed ? 2 : drift ? 1 : 0);

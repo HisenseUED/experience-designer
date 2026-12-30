@@ -34,6 +34,7 @@
 | 步骤 | 产出位置 | 自检结果 | 日期 |
 |---|---|---|---|
 | 信天翁双端接入 | [接入卡](skills/experience-designer/references/products/xintianweng.md)与[接入记录](docs/product-records/xintianweng.md) | 产品资料已推送至 `HisenseUED/xintianweng` 的 `main`（`aff8bbe`）。入口仓库及本机结构检查均为 0 错误、0 警告。核对 4 个识别词、9 个排除样例和 28 处资料引用 | 2026-12-30 |
+| 信天翁版本核验 | [接入记录](docs/product-records/xintianweng.md) | 远端标签 `v1.0.0` 与固定提交 `aff8bbe` 一致。9 个产品标签均与固定提交一致，信小递主分支仅新增更新日志。标签要求已纳入接入规范和维护检查 | 2026-12-30 |
 | 信天翁发布 | [v0.14.0](releases/0.14.0.md) | 用户已确认分端映射与移动报表规则。发布前核对固定提交，信天翁与远端一致 | 2026-12-30 |
 | 7.x 采纳 H1–H14：改 SKILL.md、4 个方法、2 个模板、rule-index（新增冲突 ⑪）、quality-baseline、CHANGELOG；提交推送 | `skills/experience-designer/`、`CHANGELOG.md`，提交 `36d8e02` | check-package 0 错误 0 警告；远端 SHA 与本地一致 | 2026-12-03 |
 | 7.4 会话接续：核对新会话首次回复 | `tests/runs/task7-summary.md` | 检查表 4 项，3 通过、1 部分通过 | 2026-12-03 |
