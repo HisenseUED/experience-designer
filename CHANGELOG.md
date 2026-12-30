@@ -5,6 +5,7 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号规则见 [CONTRIBUTING.md](CONTRIBUTING.md#版本规则)。
 
 ## [Unreleased]
+- W-01 正式批准为跨产品 Web 强制规则，对话框完整高度上限为 `min(80dvh, 640px)`，超限使用抽屉。
 - 方向 A 的 React 通用原型基础与 S-PGA 实现参考更新至 hisense-common-shadcn v2.1.0（`cf53efe`）。
 
 ## [0.11.0] - 2026-12-30
