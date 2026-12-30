@@ -2,7 +2,7 @@
 
 企业内部 AI 与数字化应用的体验设计能力包。第一阶段形态是“通用入口 Skill + 产品 Skill”两级结构：用户只调用一个入口，入口识别任务和产品，按需加载产品 Skill，在产品原工程中完成原型生成、检查与验收记录。
 
-> 当前状态：0.13.0（第一阶段交付版 0.2.0 已签收，之后为能力迭代）。进度见 [PROGRESS.md](PROGRESS.md)。
+> 当前状态：0.14.0（第一阶段交付版 0.2.0 已签收，之后为能力迭代）。进度见 [PROGRESS.md](PROGRESS.md)。
 
 ## 背景与方案
 
@@ -21,6 +21,7 @@
 | 数字化门店AI+ | `digistore-ai` | 经营分析智能体（Vue 3，PC + 移动 H5） | `HisenseUED/DigiStoreAI` · 仓库根目录 |
 | 海外投放助手 | `hilnsight` | 沉浸式投放工作台 + 管理中心（Vue 3 + Element Plus + ECharts） | `HisenseUED/Hilnsight` · 仓库根目录 |
 | GTM 竞价策略助手 | `gtm` | 价格巡检、竞品监控与 AI 问数（PC + 移动 H5） | `HisenseUED/GTM` · 仓库根目录 |
+| 信天翁 | `xintianweng` | PC 业务页与报表（Vue 3）+ 移动页面与组件（HTML/CSS） | `HisenseUED/xintianweng` · `skills/` 下的两个独立 Skill |
 | 信小递 | `xinxiaodi` | 移动端非智能体（HTML 原型，司机端 + 管理端） | `HisenseUED/XinXiaodi-Design` · 仓库根目录 |
 
 产品 Skill 不复制进本仓库，入口通过 `skills/experience-designer/references/products/` 下的接入卡定位它们。
@@ -94,6 +95,7 @@ git clone https://github.com/HisenseUED/MSC.git && git -C MSC checkout 6c3c8f3e2
 git clone https://github.com/HisenseUED/DigiStoreAI.git && git -C DigiStoreAI checkout 18a0f43604ccda487dcba7d0c761fe1878d480ad
 git clone https://github.com/HisenseUED/Hilnsight.git && git -C Hilnsight checkout 2ef4865ebdd55bb6d8c2b63767705b2851caa6c4
 git clone https://github.com/HisenseUED/GTM.git && git -C GTM checkout 13682d4be0ced8acdd5e43cbadb1395ce2d6c0c5
+git clone https://github.com/HisenseUED/xintianweng.git && git -C xintianweng checkout aff8bbea1dea4579fc7cca73dbf9ba1cb4990ac1
 git clone https://github.com/HisenseUED/XinXiaodi-Design.git && git -C XinXiaodi-Design checkout 295739b77a10f00807c56f47fcf7fbb7fbde0e7a
 git clone https://github.com/HisenseUED/hisense-common-shadcn.git && git -C hisense-common-shadcn checkout v2.1.0   # 默认设计语言方向
 git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout 1.5.1                               # 体验评测
@@ -102,6 +104,7 @@ git clone https://github.com/HisenseUED/UEDJudge.git && git -C UEDJudge checkout
 - 克隆 `github.com` 失败（如代理返回 `CONNECT 502`）时，`git -c http.proxy= -c https.proxy= clone …` 可临时绕过 Git 的全局代理。
 - 截图用 Playwright：`npm install --prefix ~/experience-designer-products/tools playwright`，再在该目录运行 `npx playwright install chromium`，在登记文件“本机工具”写 `PLAYWRIGHT_PATH`。部分 Agent 工具的终端不读 `~/.zshrc`（WorkBuddy 实测如此），运行截图命令时要在同一行设置变量。
 - AskHR 的改动要在个人分支 `user/<你的名字>` 上做（产品约束）。
+- 信天翁按[接入卡](skills/experience-designer/references/products/xintianweng.md)选择桌面端或移动端资料。构建业务页面时需提供对应工程。
 - GTM 的完整工程预览需要公司内网 npm 源与 `@jhkfe/*` 私有依赖。安装前核对[接入卡](skills/experience-designer/references/products/gtm.md)中的锁文件和双端预览要求。
 
 干净环境验证步骤见 [docs/clean-env-verification.md](docs/clean-env-verification.md)。

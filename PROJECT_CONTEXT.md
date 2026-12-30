@@ -94,6 +94,8 @@
 
 - **0.13.0**（2026-12-30）：四个产品的接入卡、版本引用与识别索引随本版发布。详见 [发布记录](releases/0.13.0.md)。
 
+- **0.14.0**（2026-12-30）：信天翁两端资料已推送至 `HisenseUED/xintianweng` 的 `main`（`aff8bbe`）。[接入卡](skills/experience-designer/references/products/xintianweng.md)按端读取两个独立 Skill。桌面端交付 Vue 3 页面，移动端按现有 HTML/CSS 工程校准。用户已确认分端映射与移动报表规则，核验范围见[接入记录](docs/product-records/xintianweng.md)。 本机产品表已登记两端资料。Codex 与 Kiro 共用的入口已同步识别索引和接入卡，结构检查通过。详见[发布记录](releases/0.14.0.md)。
+
 ## 5. 文件地图
 
 `_local/`（本机、不入库）：仓库备份、会话记录、实施指南本地稿与草稿。含内部信息，不要移出忽略范围。

@@ -13,4 +13,5 @@
 | [`digistore-ai`](products/digistore-ai.md) | 数字化门店AI+ | 数字化门店AI+、数字化门店 AI 版、数字化门店AI、DigiStoreAI、hidigistore-prototype、hidigistore、DataMind | `package.json` 名为 `hi-digistore` 且 Vite 基路径为 `/hidigistore/` | 数字化门店、门店分析、报表、AI 问答 | 是 |
 | [`hilnsight`](products/hilnsight.md) | 海外投放助手 | 海外投放助手、海外智能投放助手、海外广告投放助手、广告投放 AI 助手、Hilnsight、hilnsight-prototype | `package.json` 名为 `overseas-ads-agent-starter`，且有 `src/views/WorkbenchView.vue`、`AdminView.vue` | 投放平台、图表、预算、智能体组件 | 是 |
 | [`gtm`](products/gtm.md) | GTM 竞价策略助手 | GTM 竞价策略助手、竞价策略助手、Skill 名 `gtm`、gtm-bidding-prototype | 含 `gtm-tokens` 或 `GtmPage` 等专属资产 | 业务简称 GTM、竞价、竞品、AI 问数（仅说“竞价策略”时先核对业务对象） | 部分：AI 问数与 AI 总结按智能体规则，其他页面按业务页面 |
+| [`xintianweng`](products/xintianweng.md) | 信天翁（桌面端 / 移动端） | 信天翁、Xintianweng、albatross-pangea-ui、albatross-mobile-component-system | 远端 `HisenseUED/xintianweng` 或含上述任一 Skill 的专属入口，目标端按接入卡判断 | PC、APP、移动端、商城、报表、盘古、订单 | 否 |
 | [`xinxiaodi`](products/xinxiaodi.md) | 信小递（司机端 / 管理端） | 信小递 | 远端 `HisenseUED/XinXiaodi-Design`，或原型引用其 `references/ui.css` | 司机端、管理端、订单管理、运单管理、调度单管理、签收管理、回单上传、超期预警（只在已确定是信小递后用来判端和模块） | 否 |

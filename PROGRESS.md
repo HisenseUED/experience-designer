@@ -33,6 +33,8 @@
 
 | 步骤 | 产出位置 | 自检结果 | 日期 |
 |---|---|---|---|
+| 信天翁双端接入 | [接入卡](skills/experience-designer/references/products/xintianweng.md)与[接入记录](docs/product-records/xintianweng.md) | 产品资料已推送至 `HisenseUED/xintianweng` 的 `main`（`aff8bbe`）。入口仓库及本机结构检查均为 0 错误、0 警告。核对 4 个识别词、9 个排除样例和 28 处资料引用 | 2026-12-30 |
+| 信天翁发布 | [v0.14.0](releases/0.14.0.md) | 用户已确认分端映射与移动报表规则。发布前核对固定提交，信天翁与远端一致 | 2026-12-30 |
 | 7.x 采纳 H1–H14：改 SKILL.md、4 个方法、2 个模板、rule-index（新增冲突 ⑪）、quality-baseline、CHANGELOG；提交推送 | `skills/experience-designer/`、`CHANGELOG.md`，提交 `36d8e02` | check-package 0 错误 0 警告；远端 SHA 与本地一致 | 2026-12-03 |
 | 7.4 会话接续：核对新会话首次回复 | `tests/runs/task7-summary.md` | 检查表 4 项，3 通过、1 部分通过 | 2026-12-03 |
 | 7.1 续做：设备巡检工单系统构建、走查、修复、验收；走查问题回流盘古3.0 规范（G7、ActionLink）；接入卡固定 commit 更新 | `tests/runs/20261201-newproduct-71/`；pangea-design-skill `004978f`；接入卡 `f9f0ff6` | gate 通过；20 项功能验证全过；必改 4、应改 2、建议 4，已修 8，F-003 登记例外，用户验收 | 2026-12-03 |
@@ -130,3 +132,4 @@
 - 2026-12-30 发布 0.12.0，纳入 W-01 强制规则和 hisense-common-shadcn v2.1.0 引用，详见 [发布记录](releases/0.12.0.md)。
 - 2026-12-30 按用户确认更新数字化门店AI+（`18a0f43`）、GTM（`13682d4`）、海外投放助手（`2ef4865`）和 MSC（`6c3c8f3`）的接入卡、识别索引和 README。四个标签均与各自 main 一致。同步本机 0.12.0 安装副本，资产登记指向 `~/experience-designer-products/` 下的四份独立检出。仓库和本机结构检查均为 0 错误、0 警告，27 份文件逐项一致。数字化门店AI+、海外投放助手和 MSC PC 脚手架的 `npm ci`、`npm run gate` 通过。GTM 初始化、55 项 token 检查及独立移动端 demo 构建通过，PC 端需内网依赖，本次未验证。版本检查仅信小递有预期差异，按用户要求保留 v1.0.0（`295739b`），main 的 `d00296a` 仅补充更新日志。
 - 2026-12-30 发布 0.13.0，同步四个产品的接入卡、固定提交与识别索引，详见 [发布记录](releases/0.13.0.md)。
+- 2026-12-30 用户确认信天翁双端映射。移动报表采用集团指标语义与图表规则，布局和控件按移动端规范执行。详见 [0.14.0 发布记录](releases/0.14.0.md)。

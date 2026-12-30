@@ -27,11 +27,12 @@
 | 技能平台 | 未登记 | 技能平台skill.zip |
 | 薪酬智参 | 未登记 | 薪酬AI自然语言交互skill.zip |
 | 人资领域通用skill | 未登记 | 人资B端底座skill.zip |
-| 信天翁移动端 | 未登记 | skills.zip |
 | 海信爱家 | 未登记 | 海信爱家原型Skill.zip |
 | VOC PC端 | 未登记 | voc-skill.zip |
 | HiHub | 未登记 | hihub_ui_design_skill.zip |
 | 海信商城 | 未登记 | hishop_ui_design_skill.zip |
 | 海信审计智能体 | 未登记 | hiaudit_design_skill.zip |
+
+2026-12-30 将信天翁移动端与桌面端统一登记为 [xintianweng](xintianweng.md)，从候选移除。实际业务工程待验证。
 
 2026-12-29 起 MSC 与“MSC-结算中心（移动端）”已合并为已启用的 `msc`（`HisenseUED/MSC`），从候选移除。候选条目启用前须：确认来源与版本、建立接入卡与映射表、实测工程命令。清单中登记的负责人只在维护者本机保留，不入库；登记不代表已联系或已同意接入。
