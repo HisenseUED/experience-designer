@@ -120,3 +120,4 @@
 - 2026-12-29 hisense-common-shadcn 发布 v2.0.8（`7fcbd3f`），创建 GitHub Release 并附安装包。方向 A 默认资产、S-PGA 实现参考与 README 克隆命令改用 v2.0.8；四套模板从标签导出到仓库外，`npm ci` 与 `npm run gate` 均退出 0。门店巡店走查仍是 v2.0.7 的结果，未针对 v2.0.8 重跑；HiMate 未升级。
 - 2026-12-30 整理 `设计规范/`：本项目的本机过程材料移入仓库内 `_local/`（不入库：backups、sessions、docs、drafts），其余分到仓库外的 `docs/`、`智能体规范/`、`归档/`；只移动未删除。方案与实施指南里提到的旧 `work/` 路径指 `智能体规范/work/`。
 - 2026-12-30 用户确认架构优化 1–7：已有工程无接入卡时在原工程改（SKILL.md、task-routing、prototype-build、product-assets）；信小递通用模块名不再单独认定；commit 不一致处理统一；产品目录改为识别索引（识别词、工程特征、不可单独认定、智能体）；8 张接入卡拆出维护记录到 `docs/product-records/`，卡总字符约 5 万降到 4.2 万；`check-package.mjs` 增目录、记录、识别词重复、README 固定版本一致性检查（4 个反例均报错）；新增 `check-drift.mjs`（需联网）。当次结果：HiMate 落后（`ef398da` → `98621e3`），AskHR 固定在个人分支 `user/yangshuo`、默认分支 `2e201aa`，其余 6 个产品与 shadcn v2.0.8、UEDJudge 1.5.1 一致。固定版本未升级。
+- 2026-12-30 HiMate 固定版本 `ef398da` → `98621e3`（仓库外副本 `npm ci`、`npm run gate`（指定 `HCS_BASE`）、`check-context` 通过，桌面首页打开无错误）。

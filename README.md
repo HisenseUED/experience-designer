@@ -86,7 +86,7 @@ cd experience-designer && node scripts/check-package.mjs   # 应为 0 个错误
 ```bash
 mkdir -p ~/experience-designer-products && cd ~/experience-designer-products
 git clone https://github.com/HisenseUED/AskHR.git && git -C AskHR checkout 0aaf603ecf3662538029c73a11de655bb149a470
-git clone https://github.com/HisenseUED/himate.git HiMate && git -C HiMate checkout ef398da63721d5472dc7c2cb98b2130b4ecb4d33
+git clone https://github.com/HisenseUED/himate.git HiMate && git -C HiMate checkout 98621e36840b427a26f5e091edcd29e425d7cee5
 git clone https://github.com/HisenseUED/pangea-design-skill.git && git -C pangea-design-skill checkout 5e27991db7b56cbe7ad5bc75e5f7b92227cc15e3
 git clone https://github.com/HisenseUED/MSC.git && git -C MSC checkout 0efa5bc5714128f9c076c02056da68cd1d9bf381
 git clone https://github.com/HisenseUED/DigiStoreAI.git && git -C DigiStoreAI checkout a3b36422aa2faddb7f7d3470374ad13278c66c9a

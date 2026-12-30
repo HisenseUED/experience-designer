@@ -7,10 +7,10 @@
 | 形态 | 智能体产品：沉浸式 AI 工作台（首页 · 新对话、对话与制品、专家目录、Composer），桌面网页 `apps/desktop-web` 与独立移动网页 `apps/mobile` 两个应用，不共享源码；React 19 + TypeScript + Vite 8 + Tailwind v4 + shadcn（Base UI，base-nova）；纯前端 Mock |
 | 端/角色范围 | 桌面与移动（含飞书宿主预览）两端；页面与到达路径以 `skills/himate-prototype/references/product-map.md` 为准 |
 | 来源仓库 | https://github.com/HisenseUED/himate ；Skill 路径 `skills/himate-prototype`（同仓库另有运营用 `skills/himate-banner`，本入口不使用） |
-| 固定 commit | `ef398da63721d5472dc7c2cb98b2130b4ecb4d33`（分支 `main`，Skill 0.2.0，共享层 hisense-common-shadcn v2.0.2） |
-| 依赖的其他 Skill | 基准 hisense-common-shadcn v2.0.2（https://github.com/HisenseUED/hisense-common-shadcn ，版本见仓库根 `base-version.json`）。共享层由 `npm run sync:base` 同步；入口不加载基准 Skill，也不执行其需求确认流程，需要通用规则细节时按 `references/base-relation.md` 指向的文件读取 |
+| 固定 commit | `98621e36840b427a26f5e091edcd29e425d7cee5`（分支 `main`，Skill 0.2.0，共享层 hisense-common-shadcn v2.0.6） |
+| 依赖的其他 Skill | 基准 hisense-common-shadcn v2.0.6（https://github.com/HisenseUED/hisense-common-shadcn ，版本见仓库根 `base-version.json`）。共享层由 `npm run sync:base` 同步；入口不加载基准 Skill，也不执行其需求确认流程，需要通用规则细节时按 `references/base-relation.md` 指向的文件读取 |
 | 交付位置 | 本仓库 `apps/desktop-web/`、`apps/mobile/`。维护者在本地仓库工作；贡献者在个人分支 `user/<名字>`，不推送 main |
-| 检查命令 | 根目录 `npm run gate`（治理检查、`check:base` 共享层一致性、桌面 gate、移动 gate），退出码 0；接手时 `node skills/himate-prototype/scripts/check-context.mjs`（通过，列出需复核的参照）；预览桌面 `npm run dev -- --host 127.0.0.1 --port 5173`、移动 `npm run dev:mobile`（5174，占用时 `-- --port 5175`）；截图 `node skills/himate-prototype/scripts/shoot.mjs`（需 Playwright） |
+| 检查命令 | 根目录 `npm run gate`（治理检查、`check:base` 共享层一致性、桌面 gate、移动 gate）。`check:base` 默认在工程同级目录找 `hisense-common-shadcn`（需含标签 v2.0.6），不在时用环境变量 `HCS_BASE` 指定；接手时 `node skills/himate-prototype/scripts/check-context.mjs`（通过，列出需复核的参照）；预览桌面 `npm run dev -- --host 127.0.0.1 --port 5173`、移动 `npm run dev:mobile`（5174，占用时 `-- --port 5175`）；截图 `node skills/himate-prototype/scripts/shoot.mjs`（需 Playwright） |
 | 产品约束摘要 | 纯前端 Mock；业务扩展以本端参照实现为准；两端不互相导入源码，跨端同步记入 parity；基础组件、图标、颜色沿用基准；不恢复已撤回方向；共享层只由 `sync:base` 更新，不手改；不替用户提交、推送、合并、打标签或改可见性。全文见映射表“铁律 1–7” |
 ## 逐节映射表
 
@@ -59,4 +59,4 @@
 ## 缺口
 
 1. references 与 `rules/` 多个文件只按标题归类，做任务前对用到的模块通读。
-2. `check-context.mjs` 提示“移动 Composer”参照需复核（产品侧事项）。
+2. `check-context.mjs` 通过但有 11 项参照提示需复核（产品侧事项），做任务时以实际代码为准。
